@@ -1,0 +1,2186 @@
+[
+  {
+    "cat": "anime",
+    "q_zh": "在《千与千寻》中，汤婆婆帮千寻改的“工作名字”是什么？",
+    "q_en": "In Studio Ghibli's 'Spirited Away', what new name does Yubaba give Chihiro?",
+    "q_ja": "ジブリ映画『千と千尋の神隠し』で、湯婆婆が千尋につけた新しい名前は？",
+    "opts_zh": [
+      "小千",
+      "小玲",
+      "小白",
+      "小煤"
+    ],
+    "opts_en": [
+      "Sen",
+      "Lin",
+      "Haku",
+      "Mei"
+    ],
+    "opts_ja": [
+      "千（セン）",
+      "リン",
+      "ハク",
+      "メイ"
+    ],
+    "ans": 0,
+    "note_zh": "汤婆婆夺走了“千寻”里的其他字，只留下“千（Sen）”。",
+    "note_en": "Yubaba steals the rest of her name, leaving only 'Sen'.",
+    "note_ja": "「荻野千尋」から文字を奪い、「千（セン）」だけを残しました。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《海贼王》里草帽海贼团的第一艘海贼船叫什么名字？",
+    "q_en": "What is the name of the Straw Hat Pirates' very first ship in 'One Piece'?",
+    "q_ja": "『ONE PIECE』で麦わらの一味が最初に乗っていた海賊船の名前は？",
+    "opts_zh": [
+      "黄金梅丽号",
+      "万里阳光号",
+      "莫比·迪克号",
+      "红发雷德号"
+    ],
+    "opts_en": [
+      "Going Merry",
+      "Thousand Sunny",
+      "Moby Dick",
+      "Red Force"
+    ],
+    "opts_ja": [
+      "ゴーイングメリー号",
+      "サウザンドサニー号",
+      "モビー・ディック号",
+      "レッド・フォース号"
+    ],
+    "ans": 0,
+    "note_zh": "黄金梅丽号（Going Merry）陪伴路飞一伙走过前半段航程，告别桥段看哭无数人！",
+    "note_en": "The Going Merry carried the crew until Water 7 before the Thousand Sunny took over.",
+    "note_ja": "メリー号との別れのシーンは『ONE PIECE』屈指の名場面です！"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《名侦探柯南》中，工藤新一被灌下的神秘变小药丸代号是什么？",
+    "q_en": "In 'Detective Conan', what is the code name of the poison that shrinks Shinichi Kudo?",
+    "q_ja": "『名探偵コナン』で、工藤新一が飲まされた幼児化薬のコードネームは？",
+    "opts_zh": [
+      "APTX-4869",
+      "T-Virus",
+      "NZT-48",
+      "RX-78"
+    ],
+    "opts_en": [
+      "APTX-4869",
+      "T-Virus",
+      "NZT-48",
+      "RX-78"
+    ],
+    "opts_ja": [
+      "APTX4869",
+      "T-ウイルス",
+      "NZT-48",
+      "RX-78"
+    ],
+    "ans": 0,
+    "note_zh": "APTX-4869 由灰原哀（宫野志保）研发，4869 谐音日语“夏洛克（Sherlock）”。",
+    "note_en": "APTX-4869 was created by Shiho Miyano — 4869 is Japanese wordplay for 'Sherlock'!",
+    "note_ja": "宮野志保（灰原哀）が開発。4869は「シャーロック」の語呂合わせ！"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《死亡笔记》里的死神琉克（Ryuk）最痴迷于吃人类世界的哪种水果？",
+    "q_en": "Which human-world fruit is the Shinigami Ryuk obsessed with in 'Death Note'?",
+    "q_ja": "『DEATH NOTE』の死神リュークが大好物な人間界のフルーツは？",
+    "opts_zh": [
+      "苹果",
+      "香蕉",
+      "草莓",
+      "橘子"
+    ],
+    "opts_en": [
+      "Apples",
+      "Bananas",
+      "Strawberries",
+      "Oranges"
+    ],
+    "opts_ja": [
+      "りんご",
+      "バナナ",
+      "いちご",
+      "みかん"
+    ],
+    "ans": 0,
+    "note_zh": "琉克称苹果对他来说就像人类的香烟和酒，不吃就会出现戒断反应！",
+    "note_en": "Ryuk says apples are to him what cigarettes and alcohol are to humans!",
+    "note_ja": "リュークにとってりんごは人間のタバコやお酒のような存在で、禁断症状まで出ます。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《鬼灭之刃》主角灶门炭治郎在最终选拔时最初学会的呼吸法是什么？",
+    "q_en": "What Breathing Style does Tanjiro Kamado first master in 'Demon Slayer'?",
+    "q_ja": "『鬼滅の刃』の主人公・竈門炭治郎が最初に習得した呼吸法は？",
+    "opts_zh": [
+      "水之呼吸",
+      "炎之呼吸",
+      "雷之呼吸",
+      "风之呼吸"
+    ],
+    "opts_en": [
+      "Water Breathing",
+      "Flame Breathing",
+      "Thunder Breathing",
+      "Wind Breathing"
+    ],
+    "opts_ja": [
+      "水の呼吸",
+      "炎の呼吸",
+      "雷の呼吸",
+      "風の呼吸"
+    ],
+    "ans": 0,
+    "note_zh": "炭治郎先拜鳞泷左近次为师学习水之呼吸，之后才逐步觉醒家传的火之神神乐。",
+    "note_en": "Tanjiro trained under Sakonji Urokodaki in Water Breathing before unlocking Hinokami Kagura.",
+    "note_ja": "鱗滝左近次のもとで「水の呼吸」を習得し、後にヒノカミ神楽へ覚醒します。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《新世纪福音战士（EVA）》里，碇真嗣驾驶的是哪一台机甲？",
+    "q_en": "Which Evangelion unit does Shinji Ikari pilot in 'Neon Genesis Evangelion'?",
+    "q_ja": "『新世紀エヴァンゲリオン』で碇シンジが搭乗する機体は？",
+    "opts_zh": [
+      "初号机",
+      "零号机",
+      "二号机",
+      "八号机"
+    ],
+    "opts_en": [
+      "Unit-01",
+      "Unit-00",
+      "Unit-02",
+      "Unit-08"
+    ],
+    "opts_ja": [
+      "初号機",
+      "零号機",
+      "弐号機",
+      "8号機"
+    ],
+    "ans": 0,
+    "note_zh": "紫绿配色的初号机是整个动漫史上最具辨识度的机甲设计之一。",
+    "note_en": "The iconic purple-and-green EVA Unit-01!",
+    "note_ja": "紫と緑のカラーリングが象徴的なエヴァ初号機です。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《火影忍者》主角漩涡鸣人最爱去木叶村的哪家店吃拉面？",
+    "q_en": "What is the name of Naruto Uzumaki's favorite ramen shop in Konoha?",
+    "q_ja": "『NARUTO -ナルト-』で主人公ナルトが大好きな木ノ葉隠れの里のラーメン屋は？",
+    "opts_zh": [
+      "一乐拉面",
+      "一兰拉面",
+      "拉面二郎",
+      "大蛇拉面"
+    ],
+    "opts_en": [
+      "Ichiraku Ramen",
+      "Ichiran Ramen",
+      "Ramen Jiro",
+      "Ramen Ninja"
+    ],
+    "opts_ja": [
+      "一楽（いちらく）",
+      "一蘭",
+      "ラーメン二郎",
+      "木ノ葉麺屋"
+    ],
+    "ans": 0,
+    "note_zh": "一乐拉面（Ichiraku Ramen）的灵感来自作者岸本齐史大学时期常去的一家福冈拉面店！",
+    "note_en": "Ichiraku Ramen was inspired by a real ramen shop Masashi Kishimoto visited in college!",
+    "note_ja": "作者・岸本斉史さんが大学時代に通っていた実在のラーメン店がモデルです。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《灌篮高手》主角樱木花道在湘北篮球队的球衣号码是多少？",
+    "q_en": "What jersey number does Hanamichi Sakuragi wear for Shohoku in 'Slam Dunk'?",
+    "q_ja": "『SLAM DUNK』の桜木花道が湘北高校バスケ部で着けている背番号は？",
+    "opts_zh": [
+      "10 号",
+      "11 号",
+      "4 号",
+      "7 号"
+    ],
+    "opts_en": [
+      "#10",
+      "#11",
+      "#4",
+      "#7"
+    ],
+    "opts_ja": [
+      "10番",
+      "11番",
+      "4番",
+      "7番"
+    ],
+    "ans": 0,
+    "note_zh": "樱木是 10 号，流川枫是 11 号，队长赤木刚宪是 4 号，宫城良田是 7 号。",
+    "note_en": "Sakuragi wears #10, Rukawa #11, Akagi #4, and Miyagi #7.",
+    "note_ja": "桜木は10番、流川は11番、赤木は4番、宮城は7番です！"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《哆啦A梦》最害怕以下哪种动物？",
+    "q_en": "Which animal is Doraemon terrified of?",
+    "q_ja": "『ドラえもん』が一番怖がっている動物はどれ？",
+    "opts_zh": [
+      "老鼠",
+      "蜘蛛",
+      "青蛙",
+      "野狗"
+    ],
+    "opts_en": [
+      "Mice",
+      "Spiders",
+      "Frogs",
+      "Stray Dogs"
+    ],
+    "opts_ja": [
+      "ネズミ",
+      "クモ",
+      "カエル",
+      "野良犬"
+    ],
+    "ans": 0,
+    "note_zh": "因为未来世界里他的耳朵被机器老鼠咬掉了，他甚至一度哭到全身褪色变成蓝色！",
+    "note_en": "A robotic mouse chewed off his ears in the future — he cried so hard his yellow paint washed off to blue!",
+    "note_ja": "未来でネズミに耳をかじられたトラウマがあり、泣きすぎて黄色から青になりました。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《咒术回战》中，最强咒术师五条悟标志性的眼睛被称为什么？",
+    "q_en": "What are Satoru Gojo's legendary glowing blue eyes called in 'Jujutsu Kaisen'?",
+    "q_ja": "『呪術廻戦』の最強呪術師・五条悟が持つ特殊な瞳の名前は？",
+    "opts_zh": [
+      "六眼",
+      "写轮眼",
+      "白眼",
+      "直死之魔眼"
+    ],
+    "opts_en": [
+      "Six Eyes",
+      "Sharingan",
+      "Byakugan",
+      "Mystic Eyes"
+    ],
+    "opts_ja": [
+      "六眼（りくがん）",
+      "写輪眼",
+      "白眼",
+      "直死の魔眼"
+    ],
+    "ans": 0,
+    "note_zh": "六眼（Six Eyes）赋予五条悟极致的咒力洞察力，使他能完美驾驭无下限术式。",
+    "note_en": "The Six Eyes grant Gojo atomic-level cursed energy control for his Limitless technique.",
+    "note_ja": "呪力を極めて緻密に操作できる「六眼」と無下限呪術の組み合わせで最強を誇ります。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《龙珠》系列里，集齐全部多少颗龙珠就可以召唤神龙实现愿望？",
+    "q_en": "How many Dragon Balls must be gathered to summon Shenron in 'Dragon Ball'?",
+    "q_ja": "『ドラゴンボール』で神龍（シェンロン）を呼び出すのに必要なドラゴンボールの数は？",
+    "opts_zh": [
+      "7 颗",
+      "5 颗",
+      "9 颗",
+      "12 颗"
+    ],
+    "opts_en": [
+      "7",
+      "5",
+      "9",
+      "12"
+    ],
+    "opts_ja": [
+      "7個",
+      "5個",
+      "9個",
+      "12個"
+    ],
+    "ans": 0,
+    "note_zh": "从一星球到七星球一共 7 颗，许完愿后会化作石头飞散到世界各地。",
+    "note_en": "7 Dragon Balls (1-star through 7-star), which scatter across the Earth after granting a wish.",
+    "note_ja": "一星球〜七星球までの全7個です！"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《进击的巨人》中，主角艾伦·耶格尔最初加入的是哪个兵团？",
+    "q_en": "Which military branch does Eren Yeager join in 'Attack on Titan'?",
+    "q_ja": "『進撃の巨人』でエレン・イェーガーが入団した兵団はどれ？",
+    "opts_zh": [
+      "调查兵团",
+      "驻屯兵团",
+      "宪兵团",
+      "海军兵团"
+    ],
+    "opts_en": [
+      "Survey Corps (Scout Regiment)",
+      "Garrison Regiment",
+      "Military Police",
+      "Naval Corps"
+    ],
+    "opts_ja": [
+      "調査兵団",
+      "駐屯兵団",
+      "憲兵団",
+      "海軍兵団"
+    ],
+    "ans": 0,
+    "note_zh": "调查兵团的纹章是标志性的「自由之翼」。",
+    "note_en": "The Survey Corps, symbolized by the iconic Wings of Freedom.",
+    "note_ja": "「自由の翼」を紋章に掲げる調査兵団です！"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《间谍过家家（SPY×FAMILY）》中，超能力小女孩阿尼亚最爱吃的零食是什么？",
+    "q_en": "What is Anya Forger's absolute favorite snack in 'SPY×FAMILY'?",
+    "q_ja": "『SPY×FAMILY』のアーニャ・フォージャーの大好物は？",
+    "opts_zh": [
+      "花生",
+      "胡萝卜",
+      "草莓蛋糕",
+      "章鱼烧"
+    ],
+    "opts_en": [
+      "Peanuts",
+      "Carrots",
+      "Strawberry Cake",
+      "Takoyaki"
+    ],
+    "opts_ja": [
+      "ピーナッツ",
+      "にんじん",
+      "ショートケーキ",
+      "たこ焼き"
+    ],
+    "ans": 0,
+    "note_zh": "“阿尼亚喜欢花生，讨厌胡萝卜！”",
+    "note_en": "'Anya likes peanuts!' — and she hates carrots.",
+    "note_ja": "「アーニャ、ピーナッツがすき！にんじんはきらい！」"
+  },
+  {
+    "cat": "games",
+    "q_zh": "任天堂招牌角色马里奥（Mario）最早是在哪一款 1981 年街机游戏中登场的？",
+    "q_en": "In which 1981 arcade game did Nintendo's Mario make his very first appearance?",
+    "q_ja": "任天堂のマリオが1981年に初登場したアーケードゲームはどれ？",
+    "opts_zh": [
+      "大金刚",
+      "超级马里奥兄弟",
+      "吃豆人",
+      "塞尔达传说"
+    ],
+    "opts_en": [
+      "Donkey Kong",
+      "Super Mario Bros.",
+      "Pac-Man",
+      "The Legend of Zelda"
+    ],
+    "opts_ja": [
+      "ドンキーコング",
+      "スーパーマリオブラザーズ",
+      "パックマン",
+      "ゼルダの伝説"
+    ],
+    "ans": 0,
+    "note_zh": "1981 年在《大金刚》里他当时甚至还不叫 Mario，而是叫“Jumpman（跳跃男）”！",
+    "note_en": "He debuted in 1981's 'Donkey Kong' under the original name 'Jumpman'!",
+    "note_ja": "1981年の『ドンキーコング』で当初は「ジャンプマン」という名前で登場しました！"
+  },
+  {
+    "cat": "games",
+    "q_zh": "《塞尔达传说》系列中，那位总是穿着绿衣、挥舞大师之剑的主角叫什么名字？",
+    "q_en": "What is the name of the main playable hero in 'The Legend of Zelda' series?",
+    "q_ja": "『ゼルダの伝説』シリーズでプレイヤーが操作する主人公の名前は？",
+    "opts_zh": [
+      "林克",
+      "塞尔达",
+      "加侬",
+      "马里奥"
+    ],
+    "opts_en": [
+      "Link",
+      "Zelda",
+      "Ganon",
+      "Epona"
+    ],
+    "opts_ja": [
+      "リンク",
+      "ゼルダ",
+      "ガノン",
+      "エポナ"
+    ],
+    "ans": 0,
+    "note_zh": "经典误区：塞尔达是公主的名字，主角勇者叫林克（Link）！",
+    "note_en": "Classic gaming mix-up: Zelda is the princess — the hero you play as is Link!",
+    "note_ja": "定番のひっかけ！ゼルダはお姫様で、主人公の名前は「リンク」です。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "截至目前，全球累计销量排名历史第一的电子游戏是哪一款？",
+    "q_en": "Which video game is the best-selling game of all time worldwide?",
+    "q_ja": "これまでに世界で最も売れた歴代1位のテレビゲームはどれ？",
+    "opts_zh": [
+      "我的世界 (Minecraft)",
+      "GTA V",
+      "超级马里奥兄弟",
+      "宝可梦 红/绿"
+    ],
+    "opts_en": [
+      "Minecraft",
+      "Grand Theft Auto V",
+      "Super Mario Bros.",
+      "Pokémon Red/Blue"
+    ],
+    "opts_ja": [
+      "マインクラフト",
+      "グランド・セフト・オートV",
+      "スーパーマリオブラザーズ",
+      "ポケットモンスター 赤・緑"
+    ],
+    "ans": 0,
+    "note_zh": "《Minecraft》全球全平台累计销量已突破 3 亿份，稳居历史第一！",
+    "note_en": "Minecraft has surpassed 300 million copies sold across all platforms!",
+    "note_ja": "『マインクラフト』は累計3億本以上を売り上げ歴代トップです！"
+  },
+  {
+    "cat": "games",
+    "q_zh": "在《女神异闻录5（Persona 5）》中，怪盗团主角的代号是什么？",
+    "q_en": "What is the Phantom Thieves codename of the protagonist in 'Persona 5'?",
+    "q_ja": "『ペルソナ5』で心の怪盗団のリーダー（主人公）のコードネームは？",
+    "opts_zh": [
+      "Joker",
+      "Skull",
+      "Fox",
+      "Crow"
+    ],
+    "opts_en": [
+      "Joker",
+      "Skull",
+      "Fox",
+      "Crow"
+    ],
+    "opts_ja": [
+      "ジョーカー",
+      "スカル",
+      "フォックス",
+      "クロウ"
+    ],
+    "ans": 0,
+    "note_zh": "主角代号 Joker，坂本龙司是 Skull，喜多川祐介是 Fox，明智吾郎是 Crow。",
+    "note_en": "The leader is Joker — with Skull (Ryuji), Fox (Yusuke), and Crow (Akechi) alongside him.",
+    "note_ja": "主人公はジョーカー、竜司はスカル、祐介はフォックス、明智はクロウです！"
+  },
+  {
+    "cat": "games",
+    "q_zh": "《尼尔：机械纪元（NieR: Automata）》中，标志性的黑衣蒙眼女战斗型人造人代号是？",
+    "q_en": "What is the designation of the iconic blindfolded combat android in 'NieR: Automata'?",
+    "q_ja": "『ニーア オートマタ』に登場する目隠し姿の戦闘用アンドロイドの型番は？",
+    "opts_zh": [
+      "2B",
+      "9S",
+      "A2",
+      "7G"
+    ],
+    "opts_en": [
+      "2B",
+      "9S",
+      "A2",
+      "7G"
+    ],
+    "opts_ja": [
+      "2B",
+      "9S",
+      "A2",
+      "7G"
+    ],
+    "ans": 0,
+    "note_zh": "全称 YoRHa No.2 Type B（简称 2B），搭档是扫描型人造人 9S。",
+    "note_en": "YoRHa No.2 Type B (2B), partnered with scanner unit 9S!",
+    "note_ja": "ヨルハ二号B型（2B）！相棒はスキャナーモデルの9Sです。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "在《魔兽世界（World of Warcraft）》中，以下哪个种族属于「部落（Horde）」阵营？",
+    "q_en": "In 'World of Warcraft', which of these classic races belongs to the Horde?",
+    "q_ja": "『World of Warcraft』で「ホード（Horde）」陣営に属する種族はどれ？",
+    "opts_zh": [
+      "牛头人 (Tauren)",
+      "矮人 (Dwarf)",
+      "暗夜精灵 (Night Elf)",
+      "侏儒 (Gnome)"
+    ],
+    "opts_en": [
+      "Tauren",
+      "Dwarf",
+      "Night Elf",
+      "Gnome"
+    ],
+    "opts_ja": [
+      "トーレン (Tauren)",
+      "ドワーフ (Dwarf)",
+      "ナイトエルフ (Night Elf)",
+      "ノーム (Gnome)"
+    ],
+    "ans": 0,
+    "note_zh": "为了部落（For the Horde）！牛头人、兽人、亡灵、巨魔都是经典部落种族。",
+    "note_en": "For the Horde! Tauren, Orcs, Undead, and Trolls are classic Horde races.",
+    "note_ja": "トーレンはオークやアンデッドと並ぶホードの定番種族です！"
+  },
+  {
+    "cat": "games",
+    "q_zh": "经典街机游戏《吃豆人（Pac-Man）》在 1980 年的造型灵感，据创作者说是来自什么食物？",
+    "q_en": "According to its creator, what food inspired the circular missing-wedge shape of Pac-Man?",
+    "q_ja": "1980年誕生の『パックマン』の形は、開発者が何を食べている時に思いついた？",
+    "opts_zh": [
+      "吃掉两块的披萨",
+      "切开的西瓜",
+      "缺了一角的奶酪",
+      "咬了一口的汉堡"
+    ],
+    "opts_en": [
+      "A pizza with slices missing",
+      "A sliced watermelon",
+      "A wheel of cheese",
+      "A bitten burger"
+    ],
+    "opts_ja": [
+      "一切れ食べたピザ",
+      "カットしたスイカ",
+      "欠けたホールチーズ",
+      "かじったハンバーガー"
+    ],
+    "ans": 0,
+    "note_zh": "创作者岩谷彻吃披萨拿走两块后，看到剩下的圆形直接萌生了吃豆人的经典造型！",
+    "note_en": "Creator Toru Iwatani got the idea while looking at a pizza with a couple slices removed!",
+    "note_ja": "生みの親・岩谷徹さんがピザを一切れ取った残りの形を見てひらめいたそうです！"
+  },
+  {
+    "cat": "games",
+    "q_zh": "在《俄罗斯方块（Tetris）》中，每一种基础方块由多少个小正方形组成？",
+    "q_en": "In 'Tetris', how many individual square blocks make up each standard falling piece?",
+    "q_ja": "『テトリス』で落ちてくる1つのブロック（テトリミノ）は、正方形何個でできている？",
+    "opts_zh": [
+      "4 个",
+      "3 个",
+      "5 个",
+      "6 个"
+    ],
+    "opts_en": [
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    "opts_ja": [
+      "4個",
+      "3個",
+      "5個",
+      "6個"
+    ],
+    "ans": 0,
+    "note_zh": "游戏名 Tetris 正是来源于希腊语前缀 tetra-（四）和作者喜欢的网球（tennis）！",
+    "note_en": "The name Tetris combines the Greek prefix 'tetra-' (four) with the creator's favorite sport, tennis!",
+    "note_ja": "名前の由来はギリシャ語の「テトラ（4）」と開発者が好きな「テニス」の合成語です！"
+  },
+  {
+    "cat": "games",
+    "q_zh": "索尼第一代家用游戏主机 PlayStation（PS1）最早是在哪一年于日本发售的？",
+    "q_en": "In what year did Sony launch the original PlayStation (PS1) in Japan?",
+    "q_ja": "ソニーの初代PlayStation（PS1）が日本で発売されたのは西暦何年？",
+    "opts_zh": [
+      "1994 年",
+      "1990 年",
+      "1998 年",
+      "2001 年"
+    ],
+    "opts_en": [
+      "1994",
+      "1990",
+      "1998",
+      "2001"
+    ],
+    "opts_ja": [
+      "1994年",
+      "1990年",
+      "1998年",
+      "2001年"
+    ],
+    "ans": 0,
+    "note_zh": "1994 年 12 月 3 日发售（1、2、3！），从此开启了索尼主机时代。",
+    "note_en": "December 3, 1994 (12-3!) — launching one of gaming's biggest dynasties.",
+    "note_ja": "1994年12月3日（「イチ・ニ・サン！」の語呂合わせ）に発売されました！"
+  },
+  {
+    "cat": "games",
+    "q_zh": "在《英雄联盟（League of Legends）》经典的召唤师峡谷地图中，每队常规有几名玩家？",
+    "q_en": "How many players are on each team in a standard Summoner's Rift match of 'League of Legends'?",
+    "q_ja": "『リーグ・オブ・レジェンド（LoL）』の通常マッチは1チーム何人？",
+    "opts_zh": [
+      "5 人",
+      "4 人",
+      "6 人",
+      "3 人"
+    ],
+    "opts_en": [
+      "5",
+      "4",
+      "6",
+      "3"
+    ],
+    "opts_ja": [
+      "5人",
+      "4人",
+      "6人",
+      "3人"
+    ],
+    "ans": 0,
+    "note_zh": "5v5 对战：上单、打野、中单、下路（ADC）和辅助。",
+    "note_en": "Classic 5v5: Top, Jungle, Mid, Bot (ADC), and Support.",
+    "note_ja": "トップ・ジャングル・ミッド・ボット・サポートの5対5バトルです。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "《艾尔登法环（Elden Ring）》的奇幻世界观设定是由宫崎英高与哪位奇幻大师联手打造的？",
+    "q_en": "Which bestselling fantasy author co-created the lore of 'Elden Ring' with Hidetaka Miyazaki?",
+    "q_ja": "『ELDEN RING』の世界観設定を宮崎英高氏と共同制作した世界的ファンタジー作家は？",
+    "opts_zh": [
+      "乔治·R·R·马丁",
+      "J·K·罗琳",
+      "斯蒂芬·金",
+      "布兰登·桑德森"
+    ],
+    "opts_en": [
+      "George R. R. Martin",
+      "J. K. Rowling",
+      "Stephen King",
+      "Brandon Sanderson"
+    ],
+    "opts_ja": [
+      "ジョージ・R・R・マーティン",
+      "J・K・ローリング",
+      "スティーヴン・キング",
+      "スティーヴン・スピルバーグ"
+    ],
+    "ans": 0,
+    "note_zh": "《冰与火之歌（权力的游戏）》作者乔治·R·R·马丁亲自撰写了交界地的神话背景。",
+    "note_en": "George R. R. Martin, author of 'A Song of Ice and Fire' (Game of Thrones)!",
+    "note_ja": "『ゲーム・オブ・スローンズ』の原作者ジョージ・R・R・マーティン氏です！"
+  },
+  {
+    "cat": "games",
+    "q_zh": "在《动物森友会（Animal Crossing）》中，总是热情催你还房贷的狸猫老板英文名叫什么？",
+    "q_en": "What is the English name of the raccoon landlord who charges you loans in 'Animal Crossing'?",
+    "q_ja": "『どうぶつの森』のたぬきち（ローンを請求してくるタヌキ）の英語名は？",
+    "opts_zh": [
+      "Tom Nook",
+      "Tim Cook",
+      "Mr. Resetti",
+      "K.K. Slider"
+    ],
+    "opts_en": [
+      "Tom Nook",
+      "Tim Cook",
+      "Mr. Resetti",
+      "K.K. Slider"
+    ],
+    "opts_ja": [
+      "Tom Nook",
+      "Tim Cook",
+      "Mr. Resetti",
+      "K.K. Slider"
+    ],
+    "ans": 0,
+    "note_zh": "中文叫狸克，日文叫たぬきち，英文叫 Tom Nook——不过他其实提供零利息、无期限房贷，堪称良心银行家！",
+    "note_en": "Tom Nook (Tanukichi in Japanese) — though to be fair, his loans have 0% interest and no deadline!",
+    "note_ja": "英語名はTom Nook！実は無利子・期限なしなので超良心的な大家さんです。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "《拳皇（The King of Fighters）》系列经典规则中，每支参赛队伍由几名格斗家组成？",
+    "q_en": "In classic 'The King of Fighters' (KOF) games, how many fighters make up a standard team?",
+    "q_ja": "格闘ゲーム『THE KING OF FIGHTERS（KOF）』の定番チームバトルは1チーム何人？",
+    "opts_zh": [
+      "3 人",
+      "2 人",
+      "4 人",
+      "5 人"
+    ],
+    "opts_en": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "opts_ja": [
+      "3人",
+      "2人",
+      "4人",
+      "5人"
+    ],
+    "ans": 0,
+    "note_zh": "3v3 车轮战正是 KOF 系列（尤其是经典 KOF '97 / '98）最具辨识度的招牌机制！",
+    "note_en": "Iconic 3-on-3 team elimination battles — a signature of KOF classics like '98!",
+    "note_ja": "3対3のチーム戦がKOFシリーズ（特に名作'98など）の代名詞です！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "2020 年凭借《寄生虫（Parasite）》成为史上首部拿下奥斯卡最佳影片的非英语电影，其导演是谁？",
+    "q_en": "Who directed 'Parasite', the first non-English film to win the Oscar for Best Picture?",
+    "q_ja": "非英語作品として史上初めてアカデミー作品賞を受賞した映画『パラサイト』の監督は？",
+    "opts_zh": [
+      "奉俊昊",
+      "朴赞郁",
+      "是枝裕和",
+      "李安"
+    ],
+    "opts_en": [
+      "Bong Joon-ho",
+      "Park Chan-wook",
+      "Hirokazu Kore-eda",
+      "Ang Lee"
+    ],
+    "opts_ja": [
+      "ポン・ジュノ",
+      "パク・チャヌク",
+      "是枝裕和",
+      "アン・リー"
+    ],
+    "ans": 0,
+    "note_zh": "奉俊昊（Bong Joon-ho）在颁奖礼上那句“越过一英寸高的字幕障碍”成为影史名言。",
+    "note_en": "Bong Joon-ho swept 4 Oscars that night, famously praising 'the one-inch-tall barrier of subtitles.'",
+    "note_ja": "ポン・ジュノ監督は作品賞・監督賞など4冠を達成しました！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "电影《黑客帝国（The Matrix）》中，墨菲斯让尼奥选择哪一颗药丸以“看清真实世界”？",
+    "q_en": "In 'The Matrix', which pill does Neo take to wake up and see the real world?",
+    "q_ja": "映画『マトリックス』で、ネオが「真実の世界」を知るために飲んだカプセルの色は？",
+    "opts_zh": [
+      "红色药丸",
+      "蓝色药丸",
+      "绿色药丸",
+      "白色药丸"
+    ],
+    "opts_en": [
+      "The Red Pill",
+      "The Blue Pill",
+      "The Green Pill",
+      "The White Pill"
+    ],
+    "opts_ja": [
+      "赤いカプセル",
+      "青いカプセル",
+      "緑のカプセル",
+      "白いカプセル"
+    ],
+    "ans": 0,
+    "note_zh": "吃下蓝药丸回到美梦，吃下红药丸直面残酷真相。",
+    "note_en": "Blue pill to stay in the illusion; Red pill to see how deep the rabbit hole goes.",
+    "note_ja": "青いカプセルは元の日常、赤いカプセルは真実の世界へ目覚める選択です。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "诺兰执导的《盗梦空间（Inception）》中，主角柯布用来判断自己是否在梦里的图腾是什么？",
+    "q_en": "In Christopher Nolan's 'Inception', what object is Cobb's spinning totem?",
+    "q_ja": "映画『インセプション』で主人公コブが夢か現実かを見分けるためのトーテムは？",
+    "opts_zh": [
+      "金属陀螺",
+      "骰子",
+      "国际象棋棋子",
+      "怀表"
+    ],
+    "opts_en": [
+      "A spinning top",
+      "A loaded die",
+      "A chess piece",
+      "A pocket watch"
+    ],
+    "opts_ja": [
+      "金属のコマ",
+      "サイコロ",
+      "チェスの駒",
+      "懐中時計"
+    ],
+    "ans": 0,
+    "note_zh": "电影最后一镜陀螺晃动却戛然而止，至今仍是影迷争论不休的开放结局！",
+    "note_en": "That final cut just as the top begins to wobble is still debated by movie fans today!",
+    "note_ja": "ラストシーンでコマが倒れる直前に暗転する演出は今も議論が絶えません。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "《哈利·波特》中，霍格沃茨魔法学校一共有几个学院？",
+    "q_en": "How many Hogwarts Houses are there in the 'Harry Potter' series?",
+    "q_ja": "『ハリー・ポッター』のホグワーツ魔法魔術学校にある寮の数はいくつ？",
+    "opts_zh": [
+      "4 个",
+      "3 个",
+      "5 个",
+      "6 个"
+    ],
+    "opts_en": [
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    "opts_ja": [
+      "4つ",
+      "3つ",
+      "5つ",
+      "6つ"
+    ],
+    "ans": 0,
+    "note_zh": "分别是格兰芬多、斯莱特林、拉文克劳和赫奇帕奇。",
+    "note_en": "Gryffindor, Slytherin, Ravenclaw, and Hufflepuff.",
+    "note_ja": "グリフィンドール、スリザリン、レイブンクロー、ハッフルパフの4つです。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "经典科幻片《回到未来（Back to the Future）》中，博士把哪一款跑车改造成了时光机？",
+    "q_en": "Which iconic gull-wing car is turned into a time machine in 'Back to the Future'?",
+    "q_ja": "映画『バック・トゥ・ザ・フューチャー』でタイムマシンに改造された車は？",
+    "opts_zh": [
+      "德罗宁 DMC-12",
+      "法拉利 F40",
+      "保时捷 911",
+      "兰博基尼康塔什"
+    ],
+    "opts_en": [
+      "DeLorean DMC-12",
+      "Ferrari F40",
+      "Porsche 911",
+      "Lamborghini Countach"
+    ],
+    "opts_ja": [
+      "デロリアン (DMC-12)",
+      "フェラーリ F40",
+      "ポルシェ 911",
+      "ランボルギーニ"
+    ],
+    "ans": 0,
+    "note_zh": "不锈钢车身 + 鸥翼门，只要开到时速 88 英里（约 142 km/h）就能穿越时空！",
+    "note_en": "Hit 88 miles per hour in the stainless-steel DeLorean and you're off to 1955!",
+    "note_ja": "ガルウィングドアのデロリアン！時速88マイルに達するとタイムトラベルします。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "爆火韩剧《鱿鱼游戏》第一季里，第一个致命童年游戏是什么？",
+    "q_en": "What is the very first deadly game played in Season 1 of 'Squid Game'?",
+    "q_ja": "大ヒット韓国ドラマ『イカゲーム』シーズン1の最初のゲームは？",
+    "opts_zh": [
+      "一二三木头人",
+      "抠椪糖",
+      "拔河",
+      "玻璃桥"
+    ],
+    "opts_en": [
+      "Red Light, Green Light",
+      "Dalgona Honeycomb",
+      "Tug of War",
+      "Glass Stepping Stones"
+    ],
+    "opts_ja": [
+      "だるまさんがころんだ",
+      "型抜き（カルメ焼き）",
+      "綱引き",
+      "ガラスの橋"
+    ],
+    "ans": 0,
+    "note_zh": "巨型娃娃唱的韩语童谣「无穷花开了」瞬间火遍全球！",
+    "note_en": "The giant doll's 'Red Light, Green Light' instantly became a worldwide pop-culture icon.",
+    "note_ja": "巨大ヨンヒ人形の「だるまさんがころんだ」は世界中で大流行しました！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "漫威宇宙里，灭霸的无限手套上总共需要镶嵌几颗无限宝石？",
+    "q_en": "How many Infinity Stones fit into Thanos's Infinity Gauntlet in the MCU?",
+    "q_ja": "マーベル映画でサノスのインフィニティ・ガントレットにはめ込む石の総数は？",
+    "opts_zh": [
+      "6 颗",
+      "5 颗",
+      "7 颗",
+      "8 颗"
+    ],
+    "opts_en": [
+      "6",
+      "5",
+      "7",
+      "8"
+    ],
+    "opts_ja": [
+      "6個",
+      "5個",
+      "7個",
+      "8個"
+    ],
+    "ans": 0,
+    "note_zh": "力量、空间、现实、灵魂、时间、心灵一共 6 颗宝石。",
+    "note_en": "Power, Space, Reality, Soul, Time, and Mind — 6 Infinity Stones.",
+    "note_ja": "パワー、スペース、リアリティ、ソウル、タイム、マインドの6つです！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "在《指环王（魔戒）》中，最终必须把至尊魔戒扔进哪座火山里才能彻底销毁它？",
+    "q_en": "Into which volcano must the One Ring be cast to destroy it in 'The Lord of the Rings'?",
+    "q_ja": "『ロード・オブ・ザ・リング』で「一つの指輪」を破壊するために投げ入れる火山は？",
+    "opts_zh": [
+      "末日火山",
+      "维苏威火山",
+      "富士山",
+      "孤山"
+    ],
+    "opts_en": [
+      "Mount Doom",
+      "Mount Vesuvius",
+      "Mount Fuji",
+      "Lonely Mountain"
+    ],
+    "opts_ja": [
+      "滅びの山（マウント・ドゥーム）",
+      "ヴェスヴィオ山",
+      "富士山",
+      "はなれ山"
+    ],
+    "ans": 0,
+    "note_zh": "魔戒在末日火山（Mount Doom）铸造，也只能在那里被熔毁。",
+    "note_en": "Forged in the fires of Mount Doom in Mordor, and only there can it be unmade.",
+    "note_ja": "モルドールの「滅びの山」の溶岩でしか破壊できません。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "皮克斯动画《寻梦环游记（Coco）》的故事背景设定在墨西哥的哪一个传统节日？",
+    "q_en": "Pixar's 'Coco' is centered around which traditional Mexican holiday?",
+    "q_ja": "ピクサー映画『リメンバー・ミー（Coco）』の舞台になっているメキシコの伝統行事は？",
+    "opts_zh": [
+      "亡灵节",
+      "狂欢节",
+      "感恩节",
+      "番茄节"
+    ],
+    "opts_en": [
+      "Day of the Dead (Día de los Muertos)",
+      "Carnival",
+      "Thanksgiving",
+      "La Tomatina"
+    ],
+    "opts_ja": [
+      "死者の日",
+      "カーニバル",
+      "感謝祭",
+      "トマト祭り"
+    ],
+    "ans": 0,
+    "note_zh": "“真正的死亡是被所有人遗忘。”亡灵节五彩斑斓的万寿菊花瓣美哭了！",
+    "note_en": "Día de los Muertos — filled with marigold petals and 'Remember Me.'",
+    "note_ja": "マリーゴールドの花びらが舞う「死者の日」がテーマの名作です。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "经典高分韩剧《孤单又灿烂的神—鬼怪》中，男主角“鬼怪”胸口插着一把什么武器？",
+    "q_en": "In the hit K-drama 'Goblin' (Guardian), what weapon is embedded in the Goblin's chest?",
+    "q_ja": "大ヒット韓国ドラマ『トッケビ』で、主人公の胸に刺さっているものは？",
+    "opts_zh": [
+      "一把剑",
+      "一支箭",
+      "一柄长矛",
+      "一把匕首"
+    ],
+    "opts_en": [
+      "A sword",
+      "An arrow",
+      "A spear",
+      "A dagger"
+    ],
+    "opts_ja": [
+      "一本の剣",
+      "一本の矢",
+      "一本の槍",
+      "短剣"
+    ],
+    "ans": 0,
+    "note_zh": "只有“鬼怪新娘”才能看见并拔出这把剑，让永生的金信归于安息。",
+    "note_en": "Only the Goblin's Bride can see and pull out the invisible sword!",
+    "note_ja": "「トッケビの花嫁」だけが見て抜くことができる剣です。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "经典日剧《孤独的美食家》中，总是独自走街串巷寻觅美食的大叔主角叫什么名字？",
+    "q_en": "What is the name of the solo food-loving businessman in the Japanese drama 'Solitary Gourmet'?",
+    "q_ja": "人気ドラマ『孤独のグルメ』で毎回おいしそうに食事する主人公の名前は？",
+    "opts_zh": [
+      "井之头五郎",
+      "野原广志",
+      "半泽直树",
+      "古美门研介"
+    ],
+    "opts_en": [
+      "Goro Inogashira",
+      "Hiroshi Nohara",
+      "Naoki Hanzawa",
+      "Kensuke Komikado"
+    ],
+    "opts_ja": [
+      "井之頭五郎",
+      "野原ひろし",
+      "半沢直樹",
+      "古美門研介"
+    ],
+    "ans": 0,
+    "note_zh": "“腹が、減った……”（饿了……）——松重丰饰演的五郎叔堪称全球深夜放毒之王！",
+    "note_en": "Goro Inogashira (played by Yutaka Matsushige) — ultimate late-night food craving trigger!",
+    "note_ja": "「腹が、減った…」でおなじみの井之頭五郎（松重豊）！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "经典电影《阿甘正传》中，阿甘妈妈最著名的名言把人生比作什么？",
+    "q_en": "In 'Forrest Gump', what does Forrest's mom famously compare life to?",
+    "q_ja": "映画『フォレスト・ガンプ』の名セリフで、人生は何に例えられている？",
+    "opts_zh": [
+      "一盒巧克力",
+      "一场马拉松",
+      "一艘渔船",
+      "一根羽毛"
+    ],
+    "opts_en": [
+      "A box of chocolates",
+      "A marathon",
+      "A shrimp boat",
+      "A floating feather"
+    ],
+    "opts_ja": [
+      "一箱のチョコレート",
+      "マラソン大会",
+      "エビ漁船",
+      "舞い落ちる羽"
+    ],
+    "ans": 0,
+    "note_zh": "“人生就像一盒巧克力，你永远不知道下一颗是什么味道。”",
+    "note_en": "'Life was like a box of chocolates. You never know what you're gonna get.'",
+    "note_ja": "「人生はチョコレートの箱のようなもの。開けてみるまで中身はわからない」"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "电影《星际穿越（Interstellar）》中，库珀一行人在米勒星球（巨浪星球）待 1 小时，地球上大约过去了多久？",
+    "q_en": "In 'Interstellar', 1 hour on Miller's water planet equals roughly how much time on Earth?",
+    "q_ja": "映画『インターステラー』で、水の惑星（ミラーの星）の1時間は地球の約何年分に相当する？",
+    "opts_zh": [
+      "7 年",
+      "1 年",
+      "6 个月",
+      "50 年"
+    ],
+    "opts_en": [
+      "7 years",
+      "1 year",
+      "6 months",
+      "50 years"
+    ],
+    "opts_ja": [
+      "7年",
+      "1年",
+      "半年",
+      "50年"
+    ],
+    "ans": 0,
+    "note_zh": "因为靠近超大质量黑洞卡冈图雅，强烈的引力时间膨胀让那里的 1 小时等于地球 7 年！",
+    "note_en": "Due to Gargantua's extreme gravity, every tick of the soundtrack's clock represented an Earth day!",
+    "note_ja": "ブラックホールの重力による時間の遅れで、1時間＝地球の7年！BGMの秒針音は地球の1日を表しています。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "印象派绘画大师克劳德·莫奈（Claude Monet）晚年在吉维尼自家花园反复画了 250 多幅什么主题的画作？",
+    "q_en": "Which flower in his Giverny garden did Impressionist painter Claude Monet paint over 250 times?",
+    "q_ja": "印象派の巨匠クロード・モネが晩年ジヴェルニーの庭で250点以上描いたモチーフは？",
+    "opts_zh": [
+      "睡莲",
+      "向日葵",
+      "郁金香",
+      "玫瑰"
+    ],
+    "opts_en": [
+      "Water Lilies",
+      "Sunflowers",
+      "Tulips",
+      "Roses"
+    ],
+    "opts_ja": [
+      "睡蓮（スイレン）",
+      "ひまわり",
+      "チューリップ",
+      "バラ"
+    ],
+    "ans": 0,
+    "note_zh": "向日葵是梵高的代表作，而莫奈把自家池塘里的睡莲画成了永恒经典！",
+    "note_en": "Sunflowers belong to Van Gogh — Monet immortalized his pond's Water Lilies!",
+    "note_ja": "ひまわりはゴッホ、モネの代名詞は『睡蓮』シリーズです！"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "传奇巨星迈克尔·杰克逊（Michael Jackson）在 1983 年摩城 25 周年晚会上首次惊艳全球的招牌舞步叫什么？",
+    "q_en": "What iconic dance move did Michael Jackson debut during the 1983 Motown 25 TV special?",
+    "q_ja": "1983年のテレビ特番でマイケル・ジャクソンが初披露し世界を驚かせた伝説のステップは？",
+    "opts_zh": [
+      "太空步 (Moonwalk)",
+      "机械舞",
+      "霹雳舞大风车",
+      "弗拉门戈"
+    ],
+    "opts_en": [
+      "The Moonwalk",
+      "The Robot",
+      "Windmill",
+      "Tap Dance"
+    ],
+    "opts_ja": [
+      "ムーンウォーク",
+      "ロボットダンス",
+      "ウィンドミル",
+      "タップダンス"
+    ],
+    "ans": 0,
+    "note_zh": "伴随《Billie Jean》滑出短短两秒的太空步，瞬间改写了流行文化史！",
+    "note_en": "Just two seconds during 'Billie Jean' changed pop music history forever!",
+    "note_ja": "『ビリー・ジーン』の演奏中に披露され、ポップカルチャー史を塗り替えました。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "被誉为「棒球界独角兽」、能同时以顶级水准投球与击球（二刀流）的日本超级球星是谁？",
+    "q_en": "Which Japanese baseball superstar is famous worldwide as a two-way pitcher and slugger?",
+    "q_ja": "投手と打者の「二刀流」で世界を席巻している日本のMLBスーパースターは？",
+    "opts_zh": [
+      "大谷翔平",
+      "铃木一朗",
+      "达比修有",
+      "松井秀喜"
+    ],
+    "opts_en": [
+      "Shohei Ohtani",
+      "Ichiro Suzuki",
+      "Yu Darvish",
+      "Hideki Matsui"
+    ],
+    "opts_ja": [
+      "大谷翔平",
+      "イチロー",
+      "ダルビッシュ有",
+      "松井秀喜"
+    ],
+    "ans": 0,
+    "note_zh": "大谷翔平还创下了 MLB 史上首位单赛季「50 支本垒打 + 50 次盗垒」的逆天纪录！",
+    "note_en": "Shohei Ohtani also became the first MLB player in history to achieve a 50-homer, 50-steal season!",
+    "note_ja": "MLB史上初の「50本塁打・50盗塁（50-50）」まで達成した異次元の存在です！"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "史上第一位两度获得诺贝尔奖、且分别横跨物理学与化学两个不同领域的科学家是谁？",
+    "q_en": "Who was the first person to win two Nobel Prizes — and the only person to win in two different sciences?",
+    "q_ja": "史上初のノーベル賞2回受賞者であり、物理学と化学の2分野で受賞した唯一の科学者は？",
+    "opts_zh": [
+      "居里夫人",
+      "爱因斯坦",
+      "牛顿",
+      "霍金"
+    ],
+    "opts_en": [
+      "Marie Curie",
+      "Albert Einstein",
+      "Isaac Newton",
+      "Stephen Hawking"
+    ],
+    "opts_ja": [
+      "マリー・キュリー",
+      "アインシュタイン",
+      "ニュートン",
+      "ホーキング"
+    ],
+    "ans": 0,
+    "note_zh": "玛丽·居里 1903 年获诺贝尔物理学奖，1911 年再获诺贝尔化学奖！",
+    "note_en": "Marie Curie won Nobel Prizes in Physics (1903) and Chemistry (1911).",
+    "note_ja": "1903年に物理学賞、1911年に化学賞を受賞したキュリー夫人です！"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "知名科幻大导演詹姆斯·卡梅隆（James Cameron）在 2012 年曾独自驾驶潜艇完成过哪项惊人探险？",
+    "q_en": "What extreme real-life expedition did director James Cameron complete solo in 2012?",
+    "q_ja": "映画監督ジェームズ・キャメロンが2012年に単独で達成した驚きの冒険は？",
+    "opts_zh": [
+      "潜入世界最深的马里亚纳海沟",
+      "徒步登顶珠穆朗玛峰",
+      "乘坐火箭进入太空",
+      "横渡撒哈拉沙漠"
+    ],
+    "opts_en": [
+      "Diving to the bottom of the Mariana Trench",
+      "Climbing Mount Everest solo",
+      "Flying to the ISS",
+      "Crossing Antarctica alone"
+    ],
+    "opts_ja": [
+      "世界最深のマリアナ海溝への単独潜航",
+      "エベレスト単独無酸素登頂",
+      "民間ロケットでの宇宙飛行",
+      "サハラ砂漠単独横断"
+    ],
+    "ans": 0,
+    "note_zh": "他自己设计并驾驶深海挑战者号潜到近 11,000 米深的海洋最底端！",
+    "note_en": "He piloted the Deepsea Challenger nearly 11 km down to Challenger Deep!",
+    "note_ja": "自ら関わった潜水艇で水深約1万1千メートルの海底に到達しました！"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "荷兰黄金时代画家维米尔（Johannes Vermeer）那幅举世闻名的肖像画叫《戴____耳环的少女》？",
+    "q_en": "Johannes Vermeer's most famous portrait is titled 'Girl with a ____ Earring'?",
+    "q_ja": "オランダの画家フェルメールの代表作『____の耳飾りの少女』、空欄に入るのは？",
+    "opts_zh": [
+      "珍珠",
+      "钻石",
+      "红宝石",
+      "黄金"
+    ],
+    "opts_en": [
+      "Pearl",
+      "Diamond",
+      "Ruby",
+      "Gold"
+    ],
+    "opts_ja": [
+      "真珠",
+      "ダイヤモンド",
+      "ルビー",
+      "黄金"
+    ],
+    "ans": 0,
+    "note_zh": "《戴珍珠耳环的少女》现收藏于荷兰海牙莫瑞泰斯皇家美术馆，被誉为“北方的蒙娜丽莎”。",
+    "note_en": "Housed in the Mauritshuis in The Hague, often called the 'Mona Lisa of the North.'",
+    "note_ja": "「北のモナ・リザ」とも呼ばれるオランダ・マウリッツハイス美術館の至宝です。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "被称为「飞人」的 NBA 传奇迈克尔·乔丹在芝加哥公牛队拿过几次 NBA 总冠军？",
+    "q_en": "How many NBA Championships did Michael Jordan win with the Chicago Bulls?",
+    "q_ja": "バスケットボールの神様マイケル・ジョーダンがシカゴ・ブルズで獲得したNBA優勝回数は？",
+    "opts_zh": [
+      "6 次",
+      "4 次",
+      "5 次",
+      "8 次"
+    ],
+    "opts_en": [
+      "6",
+      "4",
+      "5",
+      "8"
+    ],
+    "opts_ja": [
+      "6回",
+      "4回",
+      "5回",
+      "8回"
+    ],
+    "ans": 0,
+    "note_zh": "两次三连冠（1991–93、1996–98），6 进总决赛 6 次夺冠且全拿 FMVP！",
+    "note_en": "Two three-peats (1991–93 & 1996–98) — 6 Finals appearances, 6 rings, 6 Finals MVPs!",
+    "note_ja": "2度の3連覇でファイナル6戦全勝＆全試合MVPという伝説的記録です。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "现代动画宗师宫崎骏（Hayao Miyazaki）与高畑勋等人在 1985 年共同创立了哪家传奇动画工作室？",
+    "q_en": "Which legendary animation studio did Hayao Miyazaki co-found in 1985?",
+    "q_ja": "宮崎駿監督が高畑勲監督らと1985年に設立した伝説的アニメスタジオは？",
+    "opts_zh": [
+      "吉卜力工作室",
+      "京都动画",
+      "东映动画",
+      "皮克斯"
+    ],
+    "opts_en": [
+      "Studio Ghibli",
+      "Kyoto Animation",
+      "Toei Animation",
+      "Pixar"
+    ],
+    "opts_ja": [
+      "スタジオジブリ",
+      "京都アニメーション",
+      "東映アニメーション",
+      "ピクサー"
+    ],
+    "ans": 0,
+    "note_zh": "Ghibli 原意是撒哈拉沙漠吹来的热风，寓意要“在动画界掀起一阵旋风”。",
+    "note_en": "'Ghibli' refers to a hot Saharan wind — meant to blow a new wind through the anime industry!",
+    "note_ja": "「ジブリ」はサハラ砂漠に吹く熱風の意味で、アニメ界に旋風を巻き起こす願いが込められています。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "知名电影配乐大师汉斯·季默（Hans Zimmer）并未为以下哪一部电影配乐？",
+    "q_en": "Which of these famous movies was NOT scored by composer Hans Zimmer?",
+    "q_ja": "映画音楽の巨匠ハンス・ジマーが作曲を担当していない作品はどれ？",
+    "opts_zh": [
+      "《星球大战》",
+      "《星际穿越》",
+      "《狮子王》",
+      "《加勒比海盗》"
+    ],
+    "opts_en": [
+      "Star Wars",
+      "Interstellar",
+      "The Lion King",
+      "Pirates of the Caribbean"
+    ],
+    "opts_ja": [
+      "スター・ウォーズ",
+      "インターステラー",
+      "ライオン・キング",
+      "パイレーツ・オブ・カリビアン"
+    ],
+    "ans": 0,
+    "note_zh": "《星球大战》的经典配乐出自另一位泰斗约翰·威廉姆斯（John Williams）之手！",
+    "note_en": "Star Wars was composed by another legend — John Williams!",
+    "note_ja": "『スター・ウォーズ』はもう一人の巨匠ジョン・ウィリアムズの代表作です！"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "创作《哈利·波特》系列的英国作家 J.K. 罗琳，当年写第一部时最常坐在哪座城市的咖啡馆里？",
+    "q_en": "In which Scottish city did J.K. Rowling famously write much of the first 'Harry Potter' book?",
+    "q_ja": "『ハリー・ポッター』第1作をJ・K・ローリングがカフェで執筆したことで有名な都市は？",
+    "opts_zh": [
+      "爱丁堡",
+      "伦敦",
+      "曼彻斯特",
+      "牛津"
+    ],
+    "opts_en": [
+      "Edinburgh",
+      "London",
+      "Manchester",
+      "Oxford"
+    ],
+    "opts_ja": [
+      "エディンバラ",
+      "ロンドン",
+      "マンチェスター",
+      "オックスフォード"
+    ],
+    "ans": 0,
+    "note_zh": "苏格兰首府爱丁堡！当地的“大象咖啡馆”至今都是哈迷打卡圣地。",
+    "note_en": "Edinburgh, Scotland — home to The Elephant House café and wizarding-style old streets!",
+    "note_ja": "スコットランドの首都エディンバラ！街並み自体がホグワーツのモデルとも言われます。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "曾任特斯拉与 SpaceX 掌门人的埃隆·马斯克（Elon Musk）出生在哪个国家？",
+    "q_en": "In which country was Tesla & SpaceX CEO Elon Musk born?",
+    "q_ja": "テスラやSpaceXのCEOとして知られるイーロン・マスクの出身国（生まれた国）は？",
+    "opts_zh": [
+      "南非",
+      "美国",
+      "加拿大",
+      "英国"
+    ],
+    "opts_en": [
+      "South Africa",
+      "United States",
+      "Canada",
+      "United Kingdom"
+    ],
+    "opts_ja": [
+      "南アフリカ",
+      "アメリカ",
+      "カナダ",
+      "イギリス"
+    ],
+    "ans": 0,
+    "note_zh": "马斯克 1971 年出生于南非比勒陀利亚，17 岁移居加拿大，之后赴美发展。",
+    "note_en": "Born in Pretoria, South Africa in 1971 before moving to Canada and the US.",
+    "note_ja": "1971年に南アフリカのプレトリアで生まれ、後にカナダ・アメリカへ移住しました。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "以《蒙娜丽莎》和《最后的晚餐》闻名于世的文艺复兴全才达·芬奇（Leonardo da Vinci）是哪国人？",
+    "q_en": "What nationality was Renaissance polymath Leonardo da Vinci?",
+    "q_ja": "『モナ・リザ』や『最後の晩餐』で知られる万能の天才レオナルド・ダ・ヴィンチの出身地は？",
+    "opts_zh": [
+      "意大利",
+      "法国",
+      "西班牙",
+      "希腊"
+    ],
+    "opts_en": [
+      "Italian",
+      "French",
+      "Spanish",
+      "Greek"
+    ],
+    "opts_ja": [
+      "イタリア",
+      "フランス",
+      "スペイン",
+      "ギリシャ"
+    ],
+    "ans": 0,
+    "note_zh": "他生于意大利佛罗伦萨附近的芬奇镇，“da Vinci”字面意思就是“来自芬奇镇”！",
+    "note_en": "Born near Florence, Italy — 'da Vinci' literally means 'from the town of Vinci'!",
+    "note_ja": "イタリア・フィレンツェ近郊のヴィンチ村出身。「ダ・ヴィンチ」は「ヴィンチ村の」という意味！"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "曾获 20 座大满贯单打冠军、以优雅单手反拍闻名的网球传奇「费德勒（Roger Federer）」代表哪个国家？",
+    "q_en": "Which country did 20-time Grand Slam tennis legend Roger Federer represent?",
+    "q_ja": "グランドスラム20勝を誇るテニス界のレジェンド、ロジャー・フェデラーの出身国は？",
+    "opts_zh": [
+      "瑞士",
+      "瑞典",
+      "德国",
+      "奥地利"
+    ],
+    "opts_en": [
+      "Switzerland",
+      "Sweden",
+      "Germany",
+      "Austria"
+    ],
+    "opts_ja": [
+      "スイス",
+      "スウェーデン",
+      "ドイツ",
+      "オーストリア"
+    ],
+    "ans": 0,
+    "note_zh": "瑞士天王费德勒！注意不要把瑞士（Switzerland）和瑞典（Sweden）搞混哦。",
+    "note_en": "Switzerland! (Classic quiz trap: don't mix up Switzerland and Sweden!)",
+    "note_ja": "スイス出身！（スウェーデンと間違いやすい定番クイズです）"
+  },
+  {
+    "cat": "music",
+    "q_zh": "华语乐坛天王周杰伦 2001 年发行的封神第二张专辑，封面是红色连帽衫造型，它叫什么名字？",
+    "q_en": "What is the title of Mandopop superstar Jay Chou's legendary 2001 second album (red hoodie cover)?",
+    "q_ja": "中華圏のスーパースター、ジェイ・チョウ（周杰倫）が2001年に発表した伝説の2ndアルバムは？",
+    "opts_zh": [
+      "《范特西》",
+      "《叶惠美》",
+      "《七里香》",
+      "《八度空间》"
+    ],
+    "opts_en": [
+      "Fantasy (范特西)",
+      "Ye Hui Mei",
+      "Common Jasmin Orange",
+      "The Eight Dimensions"
+    ],
+    "opts_ja": [
+      "ファンタジー (范特西)",
+      "葉恵美",
+      "七里香",
+      "八度空間"
+    ],
+    "ans": 0,
+    "note_zh": "收录了《爱在西元前》《简单爱》《双截棍》《开不了口》等十首神曲，一举横扫金曲奖！",
+    "note_en": "Packed with classics like 'Simple Love' and 'Nunchucks,' it swept the Golden Melody Awards!",
+    "note_ja": "『簡単愛』や『双截棍』など名曲ぞろいで、台湾金曲奨を席巻しました！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "日本组合 YOASOBI 的出道成名神曲、改编自网络小说的代表作是哪一首？",
+    "q_en": "What was Japanese duo YOASOBI's massive viral debut hit song?",
+    "q_ja": "日本の音楽ユニットYOASOBIが2019年に大ブレイクしたデビュー曲は？",
+    "opts_zh": [
+      "《夜に駆ける》（向夜晚奔去）",
+      "《アイドル》（Idol）",
+      "《群青》",
+      "《怪物》"
+    ],
+    "opts_en": [
+      "Yoru ni Kakeru (Into the Night)",
+      "Idol",
+      "Gunjou",
+      "Monster"
+    ],
+    "opts_ja": [
+      "夜に駆ける",
+      "アイドル",
+      "群青",
+      "怪物"
+    ],
+    "ans": 0,
+    "note_zh": "《夜に駆ける》成为日本史上首支流媒体播放破 10 亿次的歌曲！",
+    "note_en": "'Into the Night' became the first song in Japanese history to surpass 1 billion streams!",
+    "note_ja": "日本史上初のストリーミング累計10億回再生を突破した大ヒット曲です！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "英国摇滚传奇皇后乐队（Queen）那首长达 6 分钟、融合歌剧与摇滚的神曲叫什么？",
+    "q_en": "What is the title of Queen's 6-minute operatic rock masterpiece released in 1975?",
+    "q_ja": "イギリスの伝説的ロックバンド・クイーンによる、オペラ調の6分間の代表曲は？",
+    "opts_zh": [
+      "《Bohemian Rhapsody》（波西米亚狂想曲）",
+      "《We Will Rock You》",
+      "《Don't Stop Me Now》",
+      "《Radio Ga Ga》"
+    ],
+    "opts_en": [
+      "Bohemian Rhapsody",
+      "We Will Rock You",
+      "Don't Stop Me Now",
+      "Radio Ga Ga"
+    ],
+    "opts_ja": [
+      "ボヘミアン・ラプソディ",
+      "ウィ・ウィル・ロック・ユー",
+      "ドント・ストップ・ミー・ナウ",
+      "レディオ・ガ・ガ"
+    ],
+    "ans": 0,
+    "note_zh": "“Mama, just killed a man...”——当年唱片公司嫌它太长拒绝当主打，结果火了半个世纪！",
+    "note_en": "Record execs thought 6 minutes was way too long for radio — it became one of history's biggest songs!",
+    "note_ja": "「長すぎる」と発売を渋られながらも歴史的名曲になりました！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "K-pop 女团 (G)I-DLE 的队长兼核心词曲制作人是谁？",
+    "q_en": "Who is the leader and main songwriter/producer of the K-pop girl group (G)I-DLE?",
+    "q_ja": "人気K-POPガールズグループ(G)I-DLEのリーダー兼メインプロデューサーは？",
+    "opts_zh": [
+      "田小娟 (Soyeon)",
+      "赵美延 (Miyeon)",
+      "宋雨琦 (Yuqi)",
+      "叶舒华 (Shuhua)"
+    ],
+    "opts_en": [
+      "Soyeon",
+      "Miyeon",
+      "Yuqi",
+      "Shuhua"
+    ],
+    "opts_ja": [
+      "ソヨン (Soyeon)",
+      "ミヨン (Miyeon)",
+      "ウギ (Yuqi)",
+      "シュファ (Shuhua)"
+    ],
+    "ans": 0,
+    "note_zh": "从《LATATA》《TOMBOY》到《Queencard》，队长田小娟一手包办了大量爆曲创作！",
+    "note_en": "Soyeon wrote and produced smash hits like 'LATATA,' 'TOMBOY,' 'Nxde,' and 'Queencard!'",
+    "note_ja": "『TOMBOY』や『Queencard』など数々のヒット曲を手がける天才プロデューサーです！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "1980 年代日本 City Pop 的全球复兴代表神曲《Plastic Love》的原唱是谁？",
+    "q_en": "Who sang the iconic 1984 Japanese City Pop anthem 'Plastic Love'?",
+    "q_ja": "世界中のシティポップ・ブームの火付け役となった名曲『プラスティック・ラブ』の歌手は？",
+    "opts_zh": [
+      "竹内玛莉亚",
+      "松原美纪",
+      "山下达郎",
+      "中森明菜"
+    ],
+    "opts_en": [
+      "Mariya Takeuchi",
+      "Miki Matsubara",
+      "Tatsuro Yamashita",
+      "Akina Nakamori"
+    ],
+    "opts_ja": [
+      "竹内まりや",
+      "松原みき",
+      "山下達郎",
+      "中森明菜"
+    ],
+    "ans": 0,
+    "note_zh": "由竹内玛莉亚演唱、她的丈夫“City Pop 教父”山下达郎担任编曲制作！",
+    "note_en": "Sung by Mariya Takeuchi and produced by her husband, City Pop legend Tatsuro Yamashita!",
+    "note_ja": "竹内まりやが歌い、夫の山下達郎がプロデュースした1984年の名曲です！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "美国流行天后泰勒·斯威夫特（Taylor Swift）最爱的“幸运数字”是几？",
+    "q_en": "What is pop superstar Taylor Swift's famous lucky number?",
+    "q_ja": "世界的ポップスター、テイラー・スウィフトの有名なラッキーナンバーは？",
+    "opts_zh": [
+      "13",
+      "7",
+      "22",
+      "89"
+    ],
+    "opts_en": [
+      "13",
+      "7",
+      "22",
+      "89"
+    ],
+    "opts_ja": [
+      "13",
+      "7",
+      "22",
+      "89"
+    ],
+    "ans": 0,
+    "note_zh": "她生于 12 月 13 日，13 岁满一周岁那天是星期五，早年演唱会常在手背画一个 13！",
+    "note_en": "Born on December 13, turned 13 on Friday the 13th — she hides '13' everywhere in her work!",
+    "note_ja": "12月13日生まれで、昔はライブのたびに手の甲に「13」と書いていました！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "在《钢琴》和西方音乐理论中，最基础的「C 大调音阶」一共包含几个黑键？",
+    "q_en": "In Western music theory, how many sharps or flats (black keys) are in the C Major scale?",
+    "q_ja": "音楽理論で、もっとも基本となる「ハ長調（Cメジャー）」の音階に含まれる黒鍵の数は？",
+    "opts_zh": [
+      "0 个",
+      "1 个",
+      "2 个",
+      "3 个"
+    ],
+    "opts_en": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "opts_ja": [
+      "0個",
+      "1個",
+      "2個",
+      "3個"
+    ],
+    "ans": 0,
+    "note_zh": "C D E F G A B 全是白键，一个黑键都没有！",
+    "note_en": "C-D-E-F-G-A-B — all white keys, zero sharps or flats!",
+    "note_ja": "ド・レ・ミ・ファ・ソ・ラ・シすべて白鍵なので黒鍵は0個です！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "2012 年成为 YouTube 历史上第一支播放量突破 10 亿次的病毒神曲是哪一首？",
+    "q_en": "Which viral hit became the first YouTube video ever to reach 1 billion views in 2012?",
+    "q_ja": "2012年にYouTube史上初めて再生回数10億回を突破した世界的ヒット曲は？",
+    "opts_zh": [
+      "《江南 Style》",
+      "《Baby》",
+      "《Despacito》",
+      "《Shape of You》"
+    ],
+    "opts_en": [
+      "Gangnam Style",
+      "Baby",
+      "Despacito",
+      "Shape of You"
+    ],
+    "opts_ja": [
+      "江南スタイル (Gangnam Style)",
+      "Baby",
+      "Despacito",
+      "Shape of You"
+    ],
+    "ans": 0,
+    "note_zh": "鸟叔 PSY 的骑马舞当年甚至一度撑爆了 YouTube 原本的 32 位整数播放计数器！",
+    "note_en": "PSY's 'Gangnam Style' literally broke YouTube's original 32-bit view counter (2.14 billion)!",
+    "note_ja": "PSYの『江南スタイル』は当時のYouTubeの再生回数上限を突破してシステム改修させた伝説があります！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "经典华语女子天团 S.H.E 中，字母「H」代表的是哪位成员？",
+    "q_en": "In the iconic Mandopop girl group S.H.E, which member does the 'H' stand for?",
+    "q_ja": "台湾の伝説的ガールズグループS.H.Eの「H」はどのメンバーの頭文字？",
+    "opts_zh": [
+      "Hebe 田馥甄",
+      "Hannah 昆凌",
+      "Hayley",
+      "Helen"
+    ],
+    "opts_en": [
+      "Hebe Tien (田馥甄)",
+      "Hannah",
+      "Hayley",
+      "Helen"
+    ],
+    "opts_ja": [
+      "Hebe（ティエン・フージェン／田馥甄）",
+      "Hannah",
+      "Hayley",
+      "Helen"
+    ],
+    "ans": 0,
+    "note_zh": "S = Selina（任家萱），H = Hebe（田馥甄），E = Ella（陈嘉桦）！",
+    "note_en": "S = Selina, H = Hebe Tien, E = Ella!",
+    "note_ja": "Selina・Hebe・Ellaの頭文字をとってS.H.Eです！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "披头士乐队（The Beatles）那张著名的四人过斑马线专辑封面叫什么名字？",
+    "q_en": "What is the title of The Beatles' famous album featuring all four members crossing a zebra crosswalk?",
+    "q_ja": "ビートルズの4人が横断歩道を渡る有名なジャケット写真のアルバムタイトルは？",
+    "opts_zh": [
+      "《Abbey Road》",
+      "《Let It Be》",
+      "《Help!》",
+      "《Revolver》"
+    ],
+    "opts_en": [
+      "Abbey Road",
+      "Let It Be",
+      "Help!",
+      "Revolver"
+    ],
+    "opts_ja": [
+      "アビイ・ロード (Abbey Road)",
+      "レット・イット・ビー",
+      "ヘルプ！",
+      "リボルバー"
+    ],
+    "ans": 0,
+    "note_zh": "伦敦的艾比路斑马线至今每天都有无数乐迷排着队模仿这张封面拍照！",
+    "note_en": "London's Abbey Road crossing still gets hundreds of fans recreating the photo every single day!",
+    "note_ja": "ロンドンのアビイ・ロードの横断歩道は今でも世界中からファンが訪れる聖地です！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "宇多田光 1999 年发行的哪张出道专辑至今仍保持着日本唱片史上最高销量纪录？",
+    "q_en": "Which 1999 debut album by Hikaru Utada remains the best-selling album in Japanese history?",
+    "q_ja": "1999年に発売され、今なお日本のアルバム歴代売上1位を誇る宇多田ヒカルのデビュー作は？",
+    "opts_zh": [
+      "《First Love》",
+      "《Distance》",
+      "《DEEP RIVER》",
+      "《Fantôme》"
+    ],
+    "opts_en": [
+      "First Love",
+      "Distance",
+      "DEEP RIVER",
+      "Fantôme"
+    ],
+    "opts_ja": [
+      "First Love",
+      "Distance",
+      "DEEP RIVER",
+      "Fantôme"
+    ],
+    "ans": 0,
+    "note_zh": "当时年仅 16 岁的宇多田光仅在日本就卖出超过 765 万张，至今无人能破！",
+    "note_en": "Released when she was just 16, 'First Love' sold over 7.6 million copies in Japan alone!",
+    "note_ja": "当時わずか16歳で国内765万枚以上を売り上げた不滅の大記録です！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "标准民谣吉他或电吉他通常一共有几根琴弦？",
+    "q_en": "How many strings does a standard acoustic or electric guitar have?",
+    "q_ja": "一般的なアコースティックギターやエレキギターの弦は何本？",
+    "opts_zh": [
+      "6 根",
+      "4 根",
+      "5 根",
+      "8 根"
+    ],
+    "opts_en": [
+      "6",
+      "4",
+      "5",
+      "8"
+    ],
+    "opts_ja": [
+      "6本",
+      "4本",
+      "5本",
+      "8本"
+    ],
+    "ans": 0,
+    "note_zh": "标准吉他 6 根弦（E-A-D-G-B-E），而标准电贝斯和尤克里里通常是 4 根弦！",
+    "note_en": "Standard guitars have 6 strings (E-A-D-G-B-E), while standard basses and ukuleles have 4!",
+    "note_ja": "ギターは6本、ベースやウクレレは基本4本です！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "被称为「乐圣」的德国作曲家贝多芬（Beethoven）著名的《命运交响曲》是他的第几交响曲？",
+    "q_en": "Beethoven's iconic 'Fate Symphony' (da-da-da-DUM!) is which numbered symphony?",
+    "q_ja": "「ジャジャジャジャーン！」で有名なベートーヴェンの交響曲『運命』は第何番？",
+    "opts_zh": [
+      "第五交响曲",
+      "第三交响曲",
+      "第七交响曲",
+      "第九交响曲"
+    ],
+    "opts_en": [
+      "Symphony No. 5",
+      "Symphony No. 3",
+      "Symphony No. 7",
+      "Symphony No. 9"
+    ],
+    "opts_ja": [
+      "交響曲第5番",
+      "交響曲第3番",
+      "交響曲第7番",
+      "交響曲第9番"
+    ],
+    "ans": 0,
+    "note_zh": "第五交响曲是《命运》，第九交响曲则包含著名的《欢乐颂》！",
+    "note_en": "Symphony No. 5 is the 'Fate' opening; Symphony No. 9 features 'Ode to Joy'!",
+    "note_ja": "第5番が『運命』、年末でおなじみの『歓喜の歌』は第9番です！"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "经典地理防坑题：澳大利亚的正式首都是哪一座城市？",
+    "q_en": "Classic geography trap: What is the official capital city of Australia?",
+    "q_ja": "定番のひっかけ地理クイズ：オーストラリアの公式な首都はどこ？",
+    "opts_zh": [
+      "堪培拉",
+      "悉尼",
+      "墨尔本",
+      "布里斯班"
+    ],
+    "opts_en": [
+      "Canberra",
+      "Sydney",
+      "Melbourne",
+      "Brisbane"
+    ],
+    "opts_ja": [
+      "キャンベラ",
+      "シドニー",
+      "メルボルン",
+      "ブリスベン"
+    ],
+    "ans": 0,
+    "note_zh": "当年悉尼和墨尔本互不相让争当首都，最后干脆在两城中间新建了一座堪培拉！",
+    "note_en": "Sydney and Melbourne couldn't agree, so they built Canberra right in between them!",
+    "note_ja": "シドニーとメルボルンが首都を争った末、その中間に新しく造られたのがキャンベラです！"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "以下哪一座著名城市横跨欧洲与亚洲两大洲，被博斯普鲁斯海峡一分为二？",
+    "q_en": "Which famous city straddles both Europe and Asia across the Bosphorus Strait?",
+    "q_ja": "ボスポラス海峡を挟んでヨーロッパとアジアの両大陸にまたがる有名な都市は？",
+    "opts_zh": [
+      "伊斯坦布尔",
+      "开罗",
+      "雅典",
+      "迪拜"
+    ],
+    "opts_en": [
+      "Istanbul",
+      "Cairo",
+      "Athens",
+      "Dubai"
+    ],
+    "opts_ja": [
+      "イスタンブール",
+      "カイロ",
+      "アテネ",
+      "ドバイ"
+    ],
+    "ans": 0,
+    "note_zh": "土耳其最大城市伊斯坦布尔，坐一趟 20 分钟渡轮就能从欧洲跨到亚洲！",
+    "note_en": "In Istanbul, Turkey, a 20-minute ferry ride takes you straight from Europe to Asia!",
+    "note_ja": "トルコのイスタンブール！フェリーで20分ほどでヨーロッパ側からアジア側へ渡れます。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "世界上国土面积最小的主权国家是哪一个？",
+    "q_en": "Which is the smallest independent country in the world by land area?",
+    "q_ja": "世界で最も国土面積が小さい独立国はどこ？",
+    "opts_zh": [
+      "梵蒂冈",
+      "摩纳哥",
+      "新加坡",
+      "圣马力诺"
+    ],
+    "opts_en": [
+      "Vatican City",
+      "Monaco",
+      "Singapore",
+      "San Marino"
+    ],
+    "opts_ja": [
+      "バチカン市国",
+      "モナコ",
+      "シンガポール",
+      "サンマリノ"
+    ],
+    "ans": 0,
+    "note_zh": "梵蒂冈面积仅约 0.44 平方公里，绕国境线散步一圈不到 1 小时就能走完！",
+    "note_en": "Vatican City is just 0.44 km² — you can walk around the entire country in under an hour!",
+    "note_ja": "面積はわずか約0.44平方キロメートル（東京ディズニーランドより小さい）！"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "日本国土面积最大的一级行政区（都道府县）是哪一个？",
+    "q_en": "Which is Japan's largest prefecture by land area?",
+    "q_ja": "日本の47都道府県の中で、最も面積が大きいのはどこ？",
+    "opts_zh": [
+      "北海道",
+      "岩手县",
+      "东京都",
+      "长野县"
+    ],
+    "opts_en": [
+      "Hokkaido",
+      "Iwate",
+      "Tokyo",
+      "Nagano"
+    ],
+    "opts_ja": [
+      "北海道",
+      "岩手県",
+      "東京都",
+      "長野県"
+    ],
+    "ans": 0,
+    "note_zh": "北海道独占日本全国总面积的约 22%，比排名第二的岩手县大出 5 倍多！",
+    "note_en": "Hokkaido makes up roughly 22% of Japan's entire land area!",
+    "note_ja": "北海道だけで日本全体の約22％を占めています！"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "世界上唯一一个既属于「国家」又独自占据整块「大陆」的地方是？",
+    "q_en": "Which country is the only one in the world that occupies an entire continent by itself?",
+    "q_ja": "世界で唯一、1つの国だけで1つの大陸全体を占めている国は？",
+    "opts_zh": [
+      "澳大利亚",
+      "巴西",
+      "俄罗斯",
+      "加拿大"
+    ],
+    "opts_en": [
+      "Australia",
+      "Brazil",
+      "Russia",
+      "Canada"
+    ],
+    "opts_ja": [
+      "オーストラリア",
+      "ブラジル",
+      "ロシア",
+      "カナダ"
+    ],
+    "ans": 0,
+    "note_zh": "澳大利亚既是面积世界第六大国，也独享整个澳洲大陆。",
+    "note_en": "Australia — both the world's 6th-largest country and its smallest continent!",
+    "note_ja": "オーストラリア大陸まるごと1国！世界第6位の面積を誇ります。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "加拿大的正式首都是以下哪一座城市？",
+    "q_en": "What is the official capital city of Canada?",
+    "q_ja": "カナダの公式な首都はどの都市？",
+    "opts_zh": [
+      "渥太华",
+      "多伦多",
+      "温哥华",
+      "蒙特利尔"
+    ],
+    "opts_en": [
+      "Ottawa",
+      "Toronto",
+      "Vancouver",
+      "Montreal"
+    ],
+    "opts_ja": [
+      "オタワ",
+      "トロント",
+      "バンクーバー",
+      "モントリオール"
+    ],
+    "ans": 0,
+    "note_zh": "多伦多最大、温哥华最暖和，但首都是位于安大略省的渥太华（Ottawa）！",
+    "note_en": "Toronto is the biggest, but Ottawa has been the capital since Queen Victoria chose it in 1857!",
+    "note_ja": "最大の都市はトロントですが、首都はオタワです！"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "世界上面积最大的淡水湖（按表面积算）是北美洲五大湖中的哪一个？",
+    "q_en": "Which of North America's Great Lakes is the world's largest freshwater lake by surface area?",
+    "q_ja": "表面積で世界最大の淡水湖である北米五大湖の1つはどれ？",
+    "opts_zh": [
+      "苏必利尔湖",
+      "密歇根湖",
+      "贝加尔湖",
+      "维多利亚湖"
+    ],
+    "opts_en": [
+      "Lake Superior",
+      "Lake Michigan",
+      "Lake Baikal",
+      "Lake Victoria"
+    ],
+    "opts_ja": [
+      "スペリオル湖",
+      "ミシガン湖",
+      "バイカル湖",
+      "ビクトリア湖"
+    ],
+    "ans": 0,
+    "note_zh": "苏必利尔湖表面积世界第一（比整个奥地利还大）；而俄罗斯贝加尔湖则是“最深、蓄水量最大”。",
+    "note_en": "Lake Superior wins by surface area; Russia's Lake Baikal wins by depth and total volume!",
+    "note_ja": "表面積1位はスペリオル湖、深さと貯水量1位はロシアのバイカル湖です！"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "著名世界遗产「马丘比丘（Machu Picchu）」天空之城位于南美洲的哪个国家？",
+    "q_en": "In which South American country is the ancient Incan city of Machu Picchu located?",
+    "q_ja": "空中都市として有名な世界遺産「マチュ・ピチュ」がある南米の国は？",
+    "opts_zh": [
+      "秘鲁",
+      "智利",
+      "墨西哥",
+      "巴西"
+    ],
+    "opts_en": [
+      "Peru",
+      "Chile",
+      "Mexico",
+      "Brazil"
+    ],
+    "opts_ja": [
+      "ペルー",
+      "チリ",
+      "メキシコ",
+      "ブラジル"
+    ],
+    "ans": 0,
+    "note_zh": "坐落在秘鲁安第斯山脉海拔 2,430 米的山脊上，由印加帝国建造。",
+    "note_en": "Perched 2,430 meters high in the Andes Mountains of Peru!",
+    "note_ja": "ペルーのアンデス山脈、標高約2,430mの尾根に築かれたインカ帝国の遺跡です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "巴西的官方语言是以下哪一种？",
+    "q_en": "What is the official language of Brazil?",
+    "q_ja": "南米最大の国・ブラジルの公用語はどれ？",
+    "opts_zh": [
+      "葡萄牙语",
+      "西班牙语",
+      "法语",
+      "意大利语"
+    ],
+    "opts_en": [
+      "Portuguese",
+      "Spanish",
+      "French",
+      "Italian"
+    ],
+    "opts_ja": [
+      "ポルトガル語",
+      "スペイン語",
+      "フランス語",
+      "イタリア語"
+    ],
+    "ans": 0,
+    "note_zh": "南美洲大多数国家说西班牙语，但面积最大的巴西官方语言是葡萄牙语！",
+    "note_en": "While most of South America speaks Spanish, Brazil is the world's largest Portuguese-speaking nation!",
+    "note_ja": "南米の多くはスペイン語圏ですが、ブラジルはポルトガル語です！"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "以温泉、极光和冰川闻名的欧洲岛国「冰岛」，其首都是全世界纬度最靠北的首都，它叫什么？",
+    "q_en": "What is the capital of Iceland — the world's northernmost capital of a sovereign state?",
+    "q_ja": "世界最北の首都としても知られる、アイスランドの首都はどこ？",
+    "opts_zh": [
+      "雷克雅未克",
+      "奥斯陆",
+      "赫尔辛基",
+      "哥本哈根"
+    ],
+    "opts_en": [
+      "Reykjavik",
+      "Oslo",
+      "Helsinki",
+      "Copenhagen"
+    ],
+    "opts_ja": [
+      "レイキャビク",
+      "オスロ",
+      "ヘルシンキ",
+      "コペンハーゲン"
+    ],
+    "ans": 0,
+    "note_zh": "雷克雅未克（Reykjavik）原意为“冒烟的海湾”，得名于当地随处可见的地热温泉水汽！",
+    "note_en": "Reykjavik means 'Smoky Bay' — named after the steam rising from its geothermal hot springs!",
+    "note_ja": "「レイキャビク」は温泉の湯気から「煙の湾」という意味に由来します。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "美国 50 个州之中，陆地面积最大的是哪一个州？",
+    "q_en": "Which of the 50 U.S. states has the largest total area?",
+    "q_ja": "アメリカの50州の中で、最も面積が大きい州はどれ？",
+    "opts_zh": [
+      "阿拉斯加州",
+      "得克萨斯州",
+      "加利福尼亚州",
+      "蒙大拿州"
+    ],
+    "opts_en": [
+      "Alaska",
+      "Texas",
+      "California",
+      "Montana"
+    ],
+    "opts_ja": [
+      "アラスカ州",
+      "テキサス州",
+      "カリフォルニア州",
+      "モンタナ州"
+    ],
+    "ans": 0,
+    "note_zh": "阿拉斯加州的面积甚至比排名第二的得克萨斯州还要大两倍以上！",
+    "note_en": "Alaska is more than twice the size of #2 Texas!",
+    "note_ja": "アラスカ州は2位のテキサス州の2倍以上もの広さがあります！"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "非洲大陆上最高的独立山峰「乞力马扎罗山」位于哪个国家境内？",
+    "q_en": "Mount Kilimanjaro, the highest mountain in Africa, is located in which country?",
+    "q_ja": "アフリカ大陸最高峰「キリマンジャロ山」がある国はどこ？",
+    "opts_zh": [
+      "坦桑尼亚",
+      "肯尼亚",
+      "南非",
+      "埃及"
+    ],
+    "opts_en": [
+      "Tanzania",
+      "Kenya",
+      "South Africa",
+      "Egypt"
+    ],
+    "opts_ja": [
+      "タンザニア",
+      "ケニア",
+      "南アフリカ",
+      "エジプト"
+    ],
+    "ans": 0,
+    "note_zh": "海拔 5,895 米，虽然靠近赤道但山顶常年积雪，就在坦桑尼亚东北部靠近肯尼亚边境。",
+    "note_en": "Standing 5,895 m tall in northeastern Tanzania, right near the Kenyan border!",
+    "note_ja": "標高5,895m！赤道付近にありながら山頂に雪をいただくタンザニアの名峰です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "哪一个国家拥有全世界数量最多的自然湖泊（超过全世界湖泊总数的一半）？",
+    "q_en": "Which country has more natural lakes than the rest of the world combined?",
+    "q_ja": "世界中の湖の半分以上が集まっている、湖の数が世界一の国はどこ？",
+    "opts_zh": [
+      "加拿大",
+      "芬兰",
+      "俄罗斯",
+      "美国"
+    ],
+    "opts_en": [
+      "Canada",
+      "Finland",
+      "Russia",
+      "United States"
+    ],
+    "opts_ja": [
+      "カナダ",
+      "フィンランド",
+      "ロシア",
+      "アメリカ"
+    ],
+    "ans": 0,
+    "note_zh": "加拿大拥有超过 87 万个大型湖泊（占全球 60% 以上），不过芬兰的“千湖之国”美誉也常让人选错！",
+    "note_en": "Canada holds over 60% of all the world's natural lakes — Finland is the famous decoy answer!",
+    "note_ja": "「森と湖の国」フィンランドと迷いますが、世界の湖の6割以上はカナダにあります！"
+  }
+]

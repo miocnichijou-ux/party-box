@@ -1,0 +1,1082 @@
+[
+  {
+    "cat": "food",
+    "zh": [
+      "奶茶",
+      "咖啡"
+    ],
+    "en": [
+      "Bubble Tea",
+      "Coffee"
+    ],
+    "ja": [
+      "タピオカミルクティー",
+      "コーヒー"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "火锅",
+      "麻辣烫"
+    ],
+    "en": [
+      "Hotpot",
+      "Malatang"
+    ],
+    "ja": [
+      "火鍋",
+      "マーラータン"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "汉堡",
+      "三明治"
+    ],
+    "en": [
+      "Burger",
+      "Sandwich"
+    ],
+    "ja": [
+      "ハンバーガー",
+      "サンドイッチ"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "薯条",
+      "薯片"
+    ],
+    "en": [
+      "French Fries",
+      "Potato Chips"
+    ],
+    "ja": [
+      "フライドポテト",
+      "ポテトチップス"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "可乐",
+      "雪碧"
+    ],
+    "en": [
+      "Coca-Cola",
+      "Sprite"
+    ],
+    "ja": [
+      "コーラ",
+      "スプライト"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "披萨",
+      "煎饼"
+    ],
+    "en": [
+      "Pizza",
+      "Crepe"
+    ],
+    "ja": [
+      "ピザ",
+      "クレープ"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "寿司",
+      "饭团"
+    ],
+    "en": [
+      "Sushi",
+      "Rice Ball"
+    ],
+    "ja": [
+      "寿司",
+      "おにぎり"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "饺子",
+      "包子"
+    ],
+    "en": [
+      "Dumpling",
+      "Steamed Bun"
+    ],
+    "ja": [
+      "餃子",
+      "肉まん"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "冰淇淋",
+      "酸奶"
+    ],
+    "en": [
+      "Ice Cream",
+      "Yogurt"
+    ],
+    "ja": [
+      "アイスクリーム",
+      "ヨーグルト"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "烧烤",
+      "铁板烧"
+    ],
+    "en": [
+      "BBQ",
+      "Teppanyaki"
+    ],
+    "ja": [
+      "バーベキュー",
+      "鉄板焼き"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "方便面",
+      "拉面"
+    ],
+    "en": [
+      "Instant Noodles",
+      "Ramen"
+    ],
+    "ja": [
+      "カップ麺",
+      "ラーメン"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "炸鸡",
+      "烤鸭"
+    ],
+    "en": [
+      "Fried Chicken",
+      "Roast Duck"
+    ],
+    "ja": [
+      "フライドチキン",
+      "北京ダック"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "芒果",
+      "菠萝"
+    ],
+    "en": [
+      "Mango",
+      "Pineapple"
+    ],
+    "ja": [
+      "マンゴー",
+      "パイナップル"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "草莓",
+      "樱桃"
+    ],
+    "en": [
+      "Strawberry",
+      "Cherry"
+    ],
+    "ja": [
+      "いちご",
+      "さくらんぼ"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "啤酒",
+      "香槟"
+    ],
+    "en": [
+      "Beer",
+      "Champagne"
+    ],
+    "ja": [
+      "ビール",
+      "シャンパン"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "蛋挞",
+      "布丁"
+    ],
+    "en": [
+      "Egg Tart",
+      "Pudding"
+    ],
+    "ja": [
+      "エッグタルト",
+      "プリン"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "提拉米苏",
+      "芝士蛋糕"
+    ],
+    "en": [
+      "Tiramisu",
+      "Cheesecake"
+    ],
+    "ja": [
+      "ティラミス",
+      "チーズケーキ"
+    ]
+  },
+  {
+    "cat": "food",
+    "zh": [
+      "巧克力",
+      "焦糖"
+    ],
+    "en": [
+      "Chocolate",
+      "Caramel"
+    ],
+    "ja": [
+      "チョコレート",
+      "キャラメル"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "耳机",
+      "音箱"
+    ],
+    "en": [
+      "Headphones",
+      "Speaker"
+    ],
+    "ja": [
+      "ヘッドホン",
+      "スピーカー"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "枕头",
+      "抱枕"
+    ],
+    "en": [
+      "Pillow",
+      "Cushion"
+    ],
+    "ja": [
+      "枕",
+      "クッション"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "电梯",
+      "扶梯"
+    ],
+    "en": [
+      "Elevator",
+      "Escalator"
+    ],
+    "ja": [
+      "エレベーター",
+      "エスカレーター"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "墨镜",
+      "近视镜"
+    ],
+    "en": [
+      "Sunglasses",
+      "Eyeglasses"
+    ],
+    "ja": [
+      "サングラス",
+      "メガネ"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "牙刷",
+      "电动牙刷"
+    ],
+    "en": [
+      "Toothbrush",
+      "Electric Toothbrush"
+    ],
+    "ja": [
+      "歯ブラシ",
+      "電動歯ブラシ"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "雨伞",
+      "雨衣"
+    ],
+    "en": [
+      "Umbrella",
+      "Raincoat"
+    ],
+    "ja": [
+      "傘",
+      "レインコート"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "拖鞋",
+      "凉鞋"
+    ],
+    "en": [
+      "Slippers",
+      "Sandals"
+    ],
+    "ja": [
+      "スリッパ",
+      "サンダル"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "地铁",
+      "高铁"
+    ],
+    "en": [
+      "Subway",
+      "Bullet Train"
+    ],
+    "ja": [
+      "地下鉄",
+      "新幹線"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "空调",
+      "电风扇"
+    ],
+    "en": [
+      "Air Conditioner",
+      "Electric Fan"
+    ],
+    "ja": [
+      "エアコン",
+      "扇風機"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "笔记本电脑",
+      "平板电脑"
+    ],
+    "en": [
+      "Laptop",
+      "Tablet"
+    ],
+    "ja": [
+      "ノートPC",
+      "タブレット"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "信用卡",
+      "现金"
+    ],
+    "en": [
+      "Credit Card",
+      "Cash"
+    ],
+    "ja": [
+      "クレジットカード",
+      "現金"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "民宿",
+      "五星级酒店"
+    ],
+    "en": [
+      "Airbnb",
+      "5-Star Hotel"
+    ],
+    "ja": [
+      "民泊 (Airbnb)",
+      "五つ星ホテル"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "健身房",
+      "公园"
+    ],
+    "en": [
+      "Gym",
+      "Park"
+    ],
+    "ja": [
+      "ジム",
+      "公園"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "外卖",
+      "堂食"
+    ],
+    "en": [
+      "Food Delivery",
+      "Dine-in"
+    ],
+    "ja": [
+      "デリバリー",
+      "店内飲食"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "闹钟",
+      "秒表"
+    ],
+    "en": [
+      "Alarm Clock",
+      "Stopwatch"
+    ],
+    "ja": [
+      "目覚まし時計",
+      "ストップウォッチ"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "充电宝",
+      "数据线"
+    ],
+    "en": [
+      "Power Bank",
+      "Charging Cable"
+    ],
+    "ja": [
+      "モバイルバッテリー",
+      "充電ケーブル"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "口罩",
+      "围巾"
+    ],
+    "en": [
+      "Face Mask",
+      "Scarf"
+    ],
+    "ja": [
+      "マスク",
+      "マフラー"
+    ]
+  },
+  {
+    "cat": "daily",
+    "zh": [
+      "冰箱",
+      "微波炉"
+    ],
+    "en": [
+      "Refrigerator",
+      "Microwave"
+    ],
+    "ja": [
+      "冷蔵庫",
+      "電子レンジ"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "蝙蝠侠",
+      "钢铁侠"
+    ],
+    "en": [
+      "Batman",
+      "Iron Man"
+    ],
+    "ja": [
+      "バットマン",
+      "アイアンマン"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "哈利波特",
+      "指环王"
+    ],
+    "en": [
+      "Harry Potter",
+      "Lord of the Rings"
+    ],
+    "ja": [
+      "ハリー・ポッター",
+      "ロード・オブ・ザ・リング"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "迪士尼乐园",
+      "环球影城"
+    ],
+    "en": [
+      "Disneyland",
+      "Universal Studios"
+    ],
+    "ja": [
+      "ディズニーランド",
+      "ユニバーサル・スタジオ"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "TikTok / 抖音",
+      "Instagram"
+    ],
+    "en": [
+      "TikTok",
+      "Instagram"
+    ],
+    "ja": [
+      "TikTok",
+      "Instagram"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "KTV",
+      "酒吧"
+    ],
+    "en": [
+      "Karaoke",
+      "Bar / Club"
+    ],
+    "ja": [
+      "カラオケ",
+      "バー・クラブ"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "电影院",
+      "演唱会"
+    ],
+    "en": [
+      "Movie Theater",
+      "Concert"
+    ],
+    "ja": [
+      "映画館",
+      "ライブ・コンサート"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "狼人杀",
+      "剧本杀"
+    ],
+    "en": [
+      "Werewolf",
+      "Murder Mystery"
+    ],
+    "ja": [
+      "人狼ゲーム",
+      "マーダーミステリー"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "密室逃脱",
+      "鬼屋"
+    ],
+    "en": [
+      "Escape Room",
+      "Haunted House"
+    ],
+    "ja": [
+      "リアル脱出ゲーム",
+      "お化け屋敷"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "马里奥",
+      "皮卡丘"
+    ],
+    "en": [
+      "Mario",
+      "Pikachu"
+    ],
+    "ja": [
+      "マリオ",
+      "ピカチュウ"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "乐高",
+      "我的世界"
+    ],
+    "en": [
+      "LEGO",
+      "Minecraft"
+    ],
+    "ja": [
+      "レゴ",
+      "マインクラフト"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "Netflix",
+      "YouTube"
+    ],
+    "en": [
+      "Netflix",
+      "YouTube"
+    ],
+    "ja": [
+      "Netflix",
+      "YouTube"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "大富翁",
+      "UNO"
+    ],
+    "en": [
+      "Monopoly",
+      "UNO"
+    ],
+    "ja": [
+      "モノポリー",
+      "UNO"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "漫威",
+      "DC"
+    ],
+    "en": [
+      "Marvel",
+      "DC"
+    ],
+    "ja": [
+      "マーベル",
+      "DC"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "火影忍者",
+      "海贼王"
+    ],
+    "en": [
+      "Naruto",
+      "One Piece"
+    ],
+    "ja": [
+      "NARUTO -ナルト-",
+      "ONE PIECE"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "泰勒·斯威夫特",
+      "碧昂丝"
+    ],
+    "en": [
+      "Taylor Swift",
+      "Beyonce"
+    ],
+    "ja": [
+      "テイラー・スウィフト",
+      "ビヨンセ"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "芭比",
+      "艾莎女王"
+    ],
+    "en": [
+      "Barbie",
+      "Elsa"
+    ],
+    "ja": [
+      "バービー",
+      "エルサ"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "吸血鬼",
+      "僵尸"
+    ],
+    "en": [
+      "Vampire",
+      "Zombie"
+    ],
+    "ja": [
+      "吸血鬼",
+      "ゾンビ"
+    ]
+  },
+  {
+    "cat": "pop",
+    "zh": [
+      "外星人",
+      "机器人"
+    ],
+    "en": [
+      "Alien",
+      "Robot"
+    ],
+    "ja": [
+      "宇宙人",
+      "ロボット"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "初恋",
+      "暗恋"
+    ],
+    "en": [
+      "First Love",
+      "Secret Crush"
+    ],
+    "ja": [
+      "初恋",
+      "片思い"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "熬夜",
+      "失眠"
+    ],
+    "en": [
+      "Staying Up Late",
+      "Insomnia"
+    ],
+    "ja": [
+      "夜更かし",
+      "不眠症"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "加班",
+      "出差"
+    ],
+    "en": [
+      "Working Overtime",
+      "Business Trip"
+    ],
+    "ja": [
+      "残業",
+      "出張"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "社恐",
+      "高冷"
+    ],
+    "en": [
+      "Socially Awkward",
+      "Aloof / Cold"
+    ],
+    "ja": [
+      "人見知り",
+      "クール気取り"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "拖延症",
+      "犯懒"
+    ],
+    "en": [
+      "Procrastination",
+      "Laziness"
+    ],
+    "ja": [
+      "先延ばし癖",
+      "めんどくさがり"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "撒谎",
+      "吹牛"
+    ],
+    "en": [
+      "Lying",
+      "Bragging"
+    ],
+    "ja": [
+      "嘘をつく",
+      "見栄を張る"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "减肥",
+      "节食"
+    ],
+    "en": [
+      "Working Out to Lose Weight",
+      "Dieting"
+    ],
+    "ja": [
+      "筋トレダイエット",
+      "食事制限"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "放鸽子",
+      "迟到"
+    ],
+    "en": [
+      "Flaking on Plans",
+      "Being Late"
+    ],
+    "ja": [
+      "ドタキャン",
+      "遅刻"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "摸鱼",
+      "翘班"
+    ],
+    "en": [
+      "Slacking at Work",
+      "Skipping Work"
+    ],
+    "ja": [
+      "仕事中にサボる",
+      "ズル休み"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "炫富",
+      "凡尔赛"
+    ],
+    "en": [
+      "Flexing",
+      "Humblebragging"
+    ],
+    "ja": [
+      "お金持ちアピール",
+      "謙遜に見せた自慢"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "社死",
+      "尴尬"
+    ],
+    "en": [
+      "Public Humiliation",
+      "Awkwardness"
+    ],
+    "ja": [
+      "公開処刑レベルの大恥",
+      "気まずい"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "梦游",
+      "说梦话"
+    ],
+    "en": [
+      "Sleepwalking",
+      "Sleep-talking"
+    ],
+    "ja": [
+      "夢遊病",
+      "寝言"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "显眼包",
+      "社牛"
+    ],
+    "en": [
+      "Attention Seeker",
+      "Social Butterfly"
+    ],
+    "ja": [
+      "目立ちたがり屋",
+      "陽キャ・コミュ力お化け"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "恋爱脑",
+      "一见钟情"
+    ],
+    "en": [
+      "Hopeless Romantic",
+      "Love at First Sight"
+    ],
+    "ja": [
+      "恋愛体質",
+      "一目惚れ"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "裸辞",
+      "休年假"
+    ],
+    "en": [
+      "Rage Quitting",
+      "Taking PTO"
+    ],
+    "ja": [
+      "衝動退職",
+      "有給休暇"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "锦鲤附体",
+      "学霸"
+    ],
+    "en": [
+      "Pure Luck",
+      "Straight-A Genius"
+    ],
+    "ja": [
+      "強運の持ち主",
+      "ガリ勉・優等生"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "剧透",
+      "瞎猜"
+    ],
+    "en": [
+      "Spoiling a Movie",
+      "Wild Guessing"
+    ],
+    "ja": [
+      "ネタバレ",
+      "適当な予想"
+    ]
+  },
+  {
+    "cat": "fun",
+    "zh": [
+      "网恋",
+      "相亲"
+    ],
+    "en": [
+      "Online Dating",
+      "Blind Date"
+    ],
+    "ja": [
+      "マッチングアプリ",
+      "お見合い"
+    ]
+  }
+]

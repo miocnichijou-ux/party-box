@@ -1,0 +1,782 @@
+[
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "冷门小众",
+      "en": "Obscure / Niche",
+      "ja": "マイナー・通好み"
+    },
+    "right": {
+      "zh": "烂大街",
+      "en": "Mainstream / Overdone",
+      "ja": "超メジャー・定番"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "便宜货",
+      "en": "Cheap",
+      "ja": "安い・プチプラ"
+    },
+    "right": {
+      "zh": "奢侈品",
+      "en": "Expensive / Luxury",
+      "ja": "超高級品"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "很健康",
+      "en": "Healthy",
+      "ja": "ヘルシー"
+    },
+    "right": {
+      "zh": "极度不健康",
+      "en": "Unhealthy",
+      "ja": "体に悪すぎ"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "软绵绵",
+      "en": "Soft",
+      "ja": "ふわふわ・柔らかい"
+    },
+    "right": {
+      "zh": "硬邦邦",
+      "en": "Hard",
+      "ja": "カチカチ・硬い"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "香喷喷",
+      "en": "Smells Amazing",
+      "ja": "いい匂い"
+    },
+    "right": {
+      "zh": "臭到窒息",
+      "en": "Smells Terrible",
+      "ja": "臭すぎ"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "日常刚需",
+      "en": "Essential",
+      "ja": "生活必需品"
+    },
+    "right": {
+      "zh": "纯属多余",
+      "en": "Totally Useless",
+      "ja": "なくても困らない"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "难洗/难清理",
+      "en": "Hard to Clean",
+      "ja": "掃除が大変"
+    },
+    "right": {
+      "zh": "一擦就干净",
+      "en": "Easy to Clean",
+      "ja": "お手入れ簡単"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "早上吃很合理",
+      "en": "Great for Breakfast",
+      "ja": "朝ごはんに最高"
+    },
+    "right": {
+      "zh": "早上吃很离谱",
+      "en": "Weird for Breakfast",
+      "ja": "朝からそれは無理"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "单手就能拿",
+      "en": "Fits in a Pocket",
+      "ja": "ポケットに入る"
+    },
+    "right": {
+      "zh": "搬家级庞然大物",
+      "en": "Huge / Unmovable",
+      "ja": "デカすぎ・動かせない"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "安静惬意",
+      "en": "Quiet",
+      "ja": "静か"
+    },
+    "right": {
+      "zh": "震耳欲聋",
+      "en": "Loud",
+      "ja": "うるさすぎ"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "热腾腾",
+      "en": "Hot",
+      "ja": "アツアツ"
+    },
+    "right": {
+      "zh": "冰凉透心",
+      "en": "Freezing Cold",
+      "ja": "キンキンに冷たい"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "甜到齁",
+      "en": "Super Sweet",
+      "ja": "激甘"
+    },
+    "right": {
+      "zh": "咸/酸/苦到皱眉",
+      "en": "Savory / Bitter",
+      "ja": "しょっぱい・苦い"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "容易弄丢",
+      "en": "Easy to Lose",
+      "ja": "なくしやすい"
+    },
+    "right": {
+      "zh": "几乎不可能弄丢",
+      "en": "Impossible to Lose",
+      "ja": "絶対になくさない"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "人人家里都有",
+      "en": "Everyone Owns One",
+      "ja": "どの家にもある"
+    },
+    "right": {
+      "zh": "几乎没人买",
+      "en": "Almost Nobody Owns",
+      "ja": "持ってる人レア"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "慢吞吞",
+      "en": "Super Slow",
+      "ja": "超スロー"
+    },
+    "right": {
+      "zh": "快如闪电",
+      "en": "Super Fast",
+      "ja": "爆速"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "穿去上班很正常",
+      "en": "Office Appropriate",
+      "ja": "仕事着OK"
+    },
+    "right": {
+      "zh": "穿去上班会被开除",
+      "en": "Instant HR Call",
+      "ja": "会社に着ていったらアウト"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "用一次就坏",
+      "en": "Fragile",
+      "ja": "すぐ壊れる"
+    },
+    "right": {
+      "zh": "传家宝级耐造",
+      "en": "Indestructible",
+      "ja": "一生壊れない"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "很无聊",
+      "en": "Boring",
+      "ja": "退屈・地味"
+    },
+    "right": {
+      "zh": "超刺激上头",
+      "en": "Exciting / Thrilling",
+      "ja": "スリル満点"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "完全靠天赋",
+      "en": "Pure Talent",
+      "ja": "才能がすべて"
+    },
+    "right": {
+      "zh": "纯靠苦练",
+      "en": "Pure Practice",
+      "ja": "努力がすべて"
+    }
+  },
+  {
+    "cat": "daily",
+    "left": {
+      "zh": "新手友好",
+      "en": "Beginner Friendly",
+      "ja": "初心者向け"
+    },
+    "right": {
+      "zh": "硬核劝退",
+      "en": "Hardcore / Pro Only",
+      "ja": "上級者・玄人向け"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "约会神仙地",
+      "en": "Dream First Date",
+      "ja": "最高の初デート"
+    },
+    "right": {
+      "zh": "约会灾难现场",
+      "en": "Worst First Date",
+      "ja": "最悪の初デート"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "绝对算三明治",
+      "en": "Definitely a Sandwich",
+      "ja": "絶対にサンドイッチ"
+    },
+    "right": {
+      "zh": "绝对不算三明治",
+      "en": "Definitely NOT a Sandwich",
+      "ja": "絶対にサンドイッチではない"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "小恶作剧",
+      "en": "Harmless Prank",
+      "ja": "かわいいイタズラ"
+    },
+    "right": {
+      "zh": "直接绝交/报警",
+      "en": "Unforgivable / Crime",
+      "ja": "即絶交・通報レベル"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "真·物超所值",
+      "en": "Worth Every Penny",
+      "ja": "コスパ最強"
+    },
+    "right": {
+      "zh": "纯纯智商税",
+      "en": "Total Rip-off / Scam",
+      "ja": "完全にぼったくり"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "可爱到犯规",
+      "en": "Adorable",
+      "ja": "かわいすぎ"
+    },
+    "right": {
+      "zh": "毛骨悚然",
+      "en": "Creepy / Terrifying",
+      "ja": "ホラー・不気味"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "高情商表现",
+      "en": "High EQ / Smooth",
+      "ja": "気が利く・スマート"
+    },
+    "right": {
+      "zh": "纯纯社死尴尬",
+      "en": "Peak Cringe / Awkward",
+      "ja": "黒歴史・気まずすぎ"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "被高估了",
+      "en": "Overrated",
+      "ja": "過大評価"
+    },
+    "right": {
+      "zh": "严重被低估",
+      "en": "Underrated",
+      "ja": "過小評価・隠れた名作"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "适合送暗恋的人",
+      "en": "Great Gift for a Crush",
+      "ja": "好きな人への神ギフト"
+    },
+    "right": {
+      "zh": "送完直接没戏",
+      "en": "Instant Friendzone Gift",
+      "ja": "渡したら即終了ギフト"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "让人瞬间放松",
+      "en": "Super Relaxing",
+      "ja": "癒やされる"
+    },
+    "right": {
+      "zh": "让人瞬间焦虑",
+      "en": "Pure Stress",
+      "ja": "ストレスMAX"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "说出来很酷",
+      "en": "Sounds Cool",
+      "ja": "言えたらカッコいい"
+    },
+    "right": {
+      "zh": "说出来很中二/土",
+      "en": "Sounds Lame / Nerdy",
+      "ja": "ダサい・中二病"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "绝对是浪费时间",
+      "en": "Total Waste of Time",
+      "ja": "時間のムダ"
+    },
+    "right": {
+      "zh": "极其有意义",
+      "en": "Time Well Spent",
+      "ja": "超有意義"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "聚会气氛担当",
+      "en": "Life of the Party",
+      "ja": "盛り上げ役"
+    },
+    "right": {
+      "zh": "瞬间冷场终结者",
+      "en": "Party Killer",
+      "ja": "一瞬で空気が凍る"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "善意的谎言",
+      "en": "White Lie",
+      "ja": "優しい嘘"
+    },
+    "right": {
+      "zh": "弥天大谎",
+      "en": "Unforgivable Lie",
+      "ja": "許せない大嘘"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "合理消费",
+      "en": "Smart Purchase",
+      "ja": "賢い買い物"
+    },
+    "right": {
+      "zh": "冲动剁手后悔",
+      "en": "Impulse Regret",
+      "ja": "衝動買いで後悔"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "适合发朋友圈炫耀",
+      "en": "Instagram Worthy",
+      "ja": "SNS映え最強"
+    },
+    "right": {
+      "zh": "绝对不敢发上网",
+      "en": "Never Post Online",
+      "ja": "絶対にSNSに載せられない"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "越老越香",
+      "en": "Better with Age",
+      "ja": "年を重ねるほど良い"
+    },
+    "right": {
+      "zh": "越新鲜越好",
+      "en": "Best Brand New",
+      "ja": "新品・新鮮が一番"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "适合一个人干",
+      "en": "Best Done Solo",
+      "ja": "一人が最高"
+    },
+    "right": {
+      "zh": "必须一群人才好玩",
+      "en": "Needs a Big Group",
+      "ja": "大人数でやるべき"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "有钱人的爱好",
+      "en": "Rich People Hobby",
+      "ja": "お金持ちの趣味"
+    },
+    "right": {
+      "zh": "穷开心/零成本",
+      "en": "Broke / Free Hobby",
+      "ja": "0円で楽しめる趣味"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "很浪漫",
+      "en": "Super Romantic",
+      "ja": "ロマンチック"
+    },
+    "right": {
+      "zh": "毫无浪漫可言",
+      "en": "Zero Romance",
+      "ja": "ロマンゼロ・現実的"
+    }
+  },
+  {
+    "cat": "debate",
+    "left": {
+      "zh": "理智/逻辑派",
+      "en": "100% Logical",
+      "ja": "超ロジカル"
+    },
+    "right": {
+      "zh": "纯感性/上头派",
+      "en": "100% Emotional",
+      "ja": "感情100％"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "绝对的英雄",
+      "en": "Pure Hero",
+      "ja": "正義のヒーロー"
+    },
+    "right": {
+      "zh": "纯粹的大反派",
+      "en": "Pure Villain",
+      "ja": "完全な悪役"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "超实用超能力",
+      "en": "Best Superpower",
+      "ja": "最強の超能力"
+    },
+    "right": {
+      "zh": "最鸡肋超能力",
+      "en": "Useless Superpower",
+      "ja": "一番微妙な超能力"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "荒岛求生神器",
+      "en": "Desert Island MVP",
+      "ja": "無人島の神アイテム"
+    },
+    "right": {
+      "zh": "带去荒岛毫无用处",
+      "en": "Useless on an Island",
+      "ja": "無人島で完全にゴミ"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "过时老古董",
+      "en": "Outdated / Retro",
+      "ja": "時代遅れ・レトロ"
+    },
+    "right": {
+      "zh": "未来科幻感",
+      "en": "Futuristic / Sci-Fi",
+      "ja": "近未来・SFすぎ"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "只适合小朋友",
+      "en": "For Kids Only",
+      "ja": "完全キッズ向け"
+    },
+    "right": {
+      "zh": "纯大人向",
+      "en": "Adults Only",
+      "ja": "完全に大人向け"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "单挑打得过它",
+      "en": "I Could Beat It in a Fight",
+      "ja": "素手で勝てる"
+    },
+    "right": {
+      "zh": "被它一秒秒杀",
+      "en": "It Would Destroy Me",
+      "ja": "1秒でやられる"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "经典永不过时",
+      "en": "Timeless Classic",
+      "ja": "不朽の名作"
+    },
+    "right": {
+      "zh": "一阵风网红爆款",
+      "en": "Brief Fad / Trend",
+      "ja": "一発屋・一瞬のブーム"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "适合当宠物养",
+      "en": "Great Pet",
+      "ja": "最高のペット"
+    },
+    "right": {
+      "zh": "千万别养在家",
+      "en": "Terrible Pet",
+      "ja": "絶対に飼っちゃダメ"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "靠颜值取胜",
+      "en": "All About Looks",
+      "ja": "見た目重視"
+    },
+    "right": {
+      "zh": "全靠实力/内涵",
+      "en": "All About Substance",
+      "ja": "中身・実力勝負"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "真实感拉满",
+      "en": "Hyper Realistic",
+      "ja": "超リアル"
+    },
+    "right": {
+      "zh": "彻底魔幻离谱",
+      "en": "Total Fantasy",
+      "ja": "ファンタジー全開"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "适合放进博物馆",
+      "en": "Belongs in a Museum",
+      "ja": "美術館レベル"
+    },
+    "right": {
+      "zh": "直接扔垃圾桶",
+      "en": "Belongs in the Trash",
+      "ja": "ゴミ箱直行"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "神作结局",
+      "en": "Masterpiece Ending",
+      "ja": "神エンディング"
+    },
+    "right": {
+      "zh": "烂尾气到摔手机",
+      "en": "Terrible Ending",
+      "ja": "炎上レベルのクソ結末"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "一听就想跳舞",
+      "en": "Instant Dance Banger",
+      "ja": "踊りたくなる神曲"
+    },
+    "right": {
+      "zh": "催眠安神曲",
+      "en": "Instant Sleep Song",
+      "ja": "秒で寝落ちする曲"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "超级容易上手",
+      "en": "Easy to Learn",
+      "ja": "ルール激簡単"
+    },
+    "right": {
+      "zh": "看说明书看到头秃",
+      "en": "Brain-Melting Complex",
+      "ja": "説明書だけで挫折"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "喜剧搞笑",
+      "en": "Hilarious Comedy",
+      "ja": "爆笑コメディ"
+    },
+    "right": {
+      "zh": "致郁催泪大戏",
+      "en": "Heartbreaking Tragedy",
+      "ja": "号泣・鬱展開"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "看起来很危险其实安全",
+      "en": "Looks Scary, Actually Safe",
+      "ja": "怖そうだけど安全"
+    },
+    "right": {
+      "zh": "看起来无害其实致命",
+      "en": "Looks Cute, Actually Deadly",
+      "ja": "可愛いのに超危険"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "旅游必去打卡",
+      "en": "Bucket List Must-See",
+      "ja": "一生に一度は行くべき"
+    },
+    "right": {
+      "zh": "纯属游客陷阱",
+      "en": "Total Tourist Trap",
+      "ja": "完全な観光地トラップ"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "靠运气",
+      "en": "100% Luck",
+      "ja": "運ゲー"
+    },
+    "right": {
+      "zh": "纯技术活",
+      "en": "100% Skill",
+      "ja": "完全実力ゲー"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "小火慢炖/慢热",
+      "en": "Slow Burn",
+      "ja": "スルメ系・じわじわ"
+    },
+    "right": {
+      "zh": "开局即王炸",
+      "en": "Instant Hook",
+      "ja": "最初からクライマックス"
+    }
+  },
+  {
+    "cat": "pop",
+    "left": {
+      "zh": "绝对的必需品（旅行）",
+      "en": "Travel Must-Pack",
+      "ja": "旅行の必須アイテム"
+    },
+    "right": {
+      "zh": "带了纯属占行李",
+      "en": "Dead Weight in Suitcase",
+      "ja": "荷物になるだけ"
+    }
+  }
+]
