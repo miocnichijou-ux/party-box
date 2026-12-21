@@ -826,12 +826,12 @@
         <div class="section-label">${esc(t('nmBetting'))}</div>
         <div class="mode-grid" ${dis}>
           <button type="button" class="mode-card ${settings.betting ? 'active-mint' : ''}" data-set-key="betting" data-set-val="true" data-set-type="bool">
-            ${settings.betting ? '<span class="mode-check">${Ico.get('check', 13)}</span>' : ''}
+            ${settings.betting ? `<span class="mode-check">${Ico.get('check', 13)}</span>` : ''}
             <span class="mode-icon">🪙</span>
             <span class="mode-title">${esc(t('nmBetOn'))}</span>
           </button>
           <button type="button" class="mode-card ${!settings.betting ? 'active' : ''}" data-set-key="betting" data-set-val="false" data-set-type="bool">
-            ${!settings.betting ? '<span class="mode-check">${Ico.get('check', 13)}</span>' : ''}
+            ${!settings.betting ? `<span class="mode-check">${Ico.get('check', 13)}</span>` : ''}
             <span class="mode-icon">🎯</span>
             <span class="mode-title">${esc(t('nmBetOff'))}</span>
           </button>
@@ -956,7 +956,7 @@
           ['letter_cat', '🅰️', t('wbModeLetter'), t('wbModeLetterSub')]
         ].map(([val, icon, title, sub]) => `
           <button type="button" class="mode-card ${settings.mode === val ? 'active-mint' : ''}" data-set-key="mode" data-set-val="${val}">
-            ${settings.mode === val ? '<span class="mode-check">${Ico.get('check', 13)}</span>' : ''}
+            ${settings.mode === val ? `<span class="mode-check">${Ico.get('check', 13)}</span>` : ''}
             <span class="mode-icon">${icon}</span>
             <span class="mode-title">${esc(title)}</span>
             <span class="mode-sub">${esc(sub)}</span>
@@ -971,7 +971,7 @@
           ['typing_auto', '⌨️', t('wbTypingAuto'), t('wbTypingAutoSub')]
         ].map(([val, icon, title, sub]) => `
           <button type="button" class="mode-card ${settings.trapMode === val ? 'active' : ''}" data-set-key="trapMode" data-set-val="${val}">
-            ${settings.trapMode === val ? '<span class="mode-check">${Ico.get('check', 13)}</span>' : ''}
+            ${settings.trapMode === val ? `<span class="mode-check">${Ico.get('check', 13)}</span>` : ''}
             <span class="mode-icon">${icon}</span>
             <span class="mode-title">${esc(title)}</span>
             <span class="mode-sub">${esc(sub)}</span>
