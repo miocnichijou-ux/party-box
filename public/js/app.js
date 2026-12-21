@@ -1,32 +1,74 @@
 (() => {
   const socket = io();
+  const Ico = window.Icons;
+  const Av = window.Avatars;
 
-  const AVATARS = ['🦊', '🐱', '🐶', '🐼', '🐸', '🦁', '🐰', '🐙', '🦄', '🐧', '🐻', '🦖'];
-  const COLORS = ['#FDE68A', '#BBF7D0', '#BAE6FD', '#FCE7F3', '#E0E7FF', '#FED7AA', '#FECACA', '#D9F99D'];
   const REACTIONS = ['😂', '😱', '👏', '🔥', '💀', '🤯'];
   const LANG_SHORT = { zh: '中', en: 'EN', ja: '日' };
 
-  let playerId = localStorage.getItem('pb_pid');
-  if (!playerId) {
-    playerId = 'p_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-    localStorage.setItem('pb_pid', playerId);
+  function storeGet(k) {
+    try { return localStorage.getItem(k); } catch (_) { return null; }
+  }
+  function storeSet(k, v) {
+    try { localStorage.setItem(k, v); } catch (_) {}
   }
 
-  function detectDefaultLang() {
-    const saved = localStorage.getItem('pb_lang');
-    if (saved && ['zh', 'en', 'ja'].includes(saved)) return saved;
+  let playerId = storeGet('pb_pid');
+  if (!playerId) {
+    playerId = 'p_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    storeSet('pb_pid', playerId);
+  }
+
+  // Bulletproof language priority:
+  // 1) User's explicit previous choice (NEVER overwritten by QR links or joins)
+  // 2) Invite URL ?lang=zh|en|ja hint (fixes English-OS iPhone scanning a Chinese host's QR!)
+  // 3) Saved non-explicit pb_lang
+  // 4) Browser navigator.language fallback
+  function detectInitialLang() {
+    const valid = ['zh', 'en', 'ja'];
+    const explicit = storeGet('pb_lang_explicit') === '1';
+    const saved = storeGet('pb_lang');
+    if (explicit && saved && valid.includes(saved)) return saved;
+
+    const urlLang = (new URLSearchParams(location.search).get('lang') || '').trim().toLowerCase();
+    if (urlLang && valid.includes(urlLang)) {
+      storeSet('pb_lang', urlLang);
+      return urlLang;
+    }
+
+    if (saved && valid.includes(saved)) return saved;
     const nav = (navigator.language || '').toLowerCase();
     if (nav.startsWith('ja')) return 'ja';
     if (nav.startsWith('zh')) return 'zh';
     return 'en';
   }
 
-  let lang = detectDefaultLang();
-  let showUcBridge = localStorage.getItem('pb_uc_bridge') === '1';
+  let lang = detectInitialLang();
+  let theme = storeGet('pb_theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.getElementById('meta-theme-color');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#121118' : '#F6F4EE');
+  }
+  applyTheme();
+
+  function applyLang(nextLang, isExplicit = true) {
+    if (!['zh', 'en', 'ja'].includes(nextLang)) return;
+    lang = nextLang;
+    storeSet('pb_lang', lang);
+    if (isExplicit) storeSet('pb_lang_explicit', '1');
+    document.documentElement.lang = lang === 'ja' ? 'ja' : lang === 'en' ? 'en' : 'zh-CN';
+    if (room) socket.emit('set_lang', { lang });
+  }
+  document.documentElement.lang = lang === 'ja' ? 'ja' : lang === 'en' ? 'en' : 'zh-CN';
+
+  let showUcBridge = storeGet('pb_uc_bridge') === '1';
+  const randAv = Av.randomItem();
   let profile = {
-    name: localStorage.getItem('pb_name') || '',
-    avatar: localStorage.getItem('pb_avatar') || AVATARS[Math.floor(Math.random() * AVATARS.length)],
-    color: localStorage.getItem('pb_color') || COLORS[Math.floor(Math.random() * COLORS.length)]
+    name: storeGet('pb_name') || '',
+    avatar: Av.normalizeId(storeGet('pb_avatar') || randAv.id),
+    color: storeGet('pb_color') || randAv.bg
   };
 
   let view = 'HOME'; // HOME | SETUP | QUICK_JOIN | ROOM
@@ -38,15 +80,18 @@
   let networkInfo = { port: 3000, defaultIp: location.hostname, ips: [] };
   let chosenIp = '';
   let qrCache = {};
+  let qrCollapsed = false;
   let statsInfo = { undercover: 72, number_master: 56, word_bomb: 130, wavelength: 60, quiz_show: 78 };
   let wasDisconnected = false;
+  let isDraggingDial = false;
+  let prevScores = {};
 
   const drafts = {
     joinCode: '',
     ucVote: null,
     mrWhiteGuess: '',
     nmGuess: '',
-    wbSelectedTraps: [], // array of trap objects { zh, en, ja, aliases }
+    wbSelectedTraps: [],
     wbCustomTrap: '',
     wbWord: '',
     wlClue: '',
@@ -60,15 +105,19 @@
 
   const $app = document.getElementById('app');
   const $btnHome = document.getElementById('btn-home');
+  const $navBrandIcon = document.getElementById('nav-brand-icon');
   const $navBrandText = document.getElementById('nav-brand-text');
   const $navCrumb = document.getElementById('nav-crumb');
+  const $navCrumbText = document.getElementById('nav-crumb-text');
   const $connDot = document.getElementById('conn-dot');
   const $btnHostLobby = document.getElementById('btn-host-lobby');
-  const $navLobbyText = document.getElementById('nav-lobby-text');
   const $btnRules = document.getElementById('btn-rules');
-  const $navRulesText = document.getElementById('nav-rules-text');
+  const $btnTheme = document.getElementById('btn-theme');
   const $btnSound = document.getElementById('btn-sound');
   const $btnLang = document.getElementById('btn-lang');
+  const $navLangIcon = document.getElementById('nav-lang-icon');
+  const $navLangText = document.getElementById('nav-lang-text');
+  const $navLangChev = document.getElementById('nav-lang-chev');
   const $langDropdown = document.getElementById('lang-dropdown');
   const $modalOverlay = document.getElementById('modal-overlay');
   const $modalTitle = document.getElementById('modal-title');
@@ -76,6 +125,13 @@
   const $modalClose = document.getElementById('modal-close');
   const $toastContainer = document.getElementById('toast-container');
   const $reactionLayer = document.getElementById('reaction-layer');
+
+  function avHtml(raw, size = 34) {
+    return Av.render(raw, size);
+  }
+  function avEmoji(raw) {
+    return Av.renderPlainEmoji(raw);
+  }
 
   function t(key) {
     return (window.I18N[lang] && window.I18N[lang][key] !== undefined) ? window.I18N[lang][key] : key;
@@ -103,9 +159,9 @@
   }
 
   function saveProfile() {
-    localStorage.setItem('pb_name', profile.name);
-    localStorage.setItem('pb_avatar', profile.avatar);
-    localStorage.setItem('pb_color', profile.color);
+    storeSet('pb_name', profile.name);
+    storeSet('pb_avatar', profile.avatar);
+    storeSet('pb_color', profile.color);
   }
 
   function defaultSettingsFor(gameType) {
@@ -159,7 +215,7 @@
     el.className = 'float-react';
     const leftPct = 12 + Math.random() * 68;
     el.style.left = leftPct + '%';
-    el.innerHTML = `<span class="fr-emoji">${esc(emoji)}</span><span>${esc(senderAvatar || '')} ${esc(senderName || '')}</span>`;
+    el.innerHTML = `<span class="fr-emoji">${esc(emoji)}</span>${avHtml(senderAvatar, 22)}<span>${esc(senderName || '')}</span>`;
     $reactionLayer.appendChild(el);
     setTimeout(() => el.remove(), 2200);
   }
@@ -185,23 +241,36 @@
   }
 
   // ==========================================
-  // TOPBAR, LANGUAGE DROPDOWN & MODAL
+  // TOPBAR, THEME, LANGUAGE DROPDOWN & MODAL
   // ==========================================
   function updateTopbar() {
+    $navBrandIcon.innerHTML = Ico.get('dice', 17);
     $navBrandText.textContent = t('brand');
-    $navRulesText.textContent = t('rules');
-    $navLobbyText.textContent = t('lobbyShort');
-    $btnLang.textContent = t('langLabel');
-    $btnSound.textContent = window.SoundFX.isMuted() ? '🔇' : '🔊';
+    $btnHostLobby.innerHTML = Ico.get('home', 16);
+    $btnHostLobby.title = t('backLobby');
+    $btnRules.innerHTML = Ico.get('book', 16);
+    $btnRules.title = t('rules');
+    $btnTheme.innerHTML = theme === 'dark' ? Ico.get('sun', 16) : Ico.get('moon', 16);
+    $btnTheme.title = theme === 'dark' ? t('themeLight') : t('themeDark');
+    $btnSound.innerHTML = window.SoundFX.isMuted() ? Ico.get('volumeOff', 16) : Ico.get('volume', 16);
+    $navLangIcon.innerHTML = Ico.get('globe', 15);
+    $navLangText.textContent = t('langShortBtn');
+    $navLangChev.innerHTML = Ico.get('chevronDown', 13);
+    $modalClose.innerHTML = Ico.get('close', 16);
 
     $langDropdown.querySelectorAll('.lang-item').forEach(item => {
-      item.classList.toggle('active', item.dataset.setLang === lang);
+      const isAct = item.dataset.setLang === lang;
+      item.classList.toggle('active', isAct);
+      const tick = item.querySelector('.lang-tick');
+      if (tick) tick.innerHTML = isAct ? Ico.get('check', 14) : '';
     });
 
     const activeGameType = room ? room.gameType : (view === 'SETUP' ? selectedGame : null);
+    document.body.classList.toggle('in-subview', Boolean(activeGameType || view === 'QUICK_JOIN'));
+
     if (activeGameType) {
       const g = window.I18N[lang].games[activeGameType];
-      $navCrumb.textContent = room ? `${g.name} · ${room.code}` : g.name;
+      $navCrumbText.textContent = room ? `${room.code} · ${g.name}` : g.name;
       $navCrumb.classList.remove('hidden');
       $btnRules.classList.remove('hidden');
     } else {
@@ -216,7 +285,8 @@
   $btnLang.addEventListener('click', (e) => {
     e.stopPropagation();
     window.SoundFX.click();
-    $langDropdown.classList.toggle('hidden');
+    const open = $langDropdown.classList.toggle('hidden');
+    $btnLang.setAttribute('aria-expanded', String(!open));
   });
 
   $langDropdown.querySelectorAll('[data-set-lang]').forEach(btn => {
@@ -224,10 +294,8 @@
       e.stopPropagation();
       const next = btn.dataset.setLang;
       if (['zh', 'en', 'ja'].includes(next)) {
-        lang = next;
-        localStorage.setItem('pb_lang', lang);
+        applyLang(next, true);
         window.SoundFX.pop();
-        if (room) socket.emit('set_lang', { lang });
         $langDropdown.classList.add('hidden');
         render();
       }
@@ -236,6 +304,15 @@
 
   document.addEventListener('click', () => {
     $langDropdown.classList.add('hidden');
+    $btnLang.setAttribute('aria-expanded', 'false');
+  });
+
+  $btnTheme.addEventListener('click', () => {
+    window.SoundFX.click();
+    theme = theme === 'dark' ? 'light' : 'dark';
+    storeSet('pb_theme', theme);
+    applyTheme();
+    updateTopbar();
   });
 
   $btnSound.addEventListener('click', () => {
@@ -276,7 +353,7 @@
     const gType = room ? room.gameType : selectedGame;
     const g = window.I18N[lang].games[gType];
     if (!g) return;
-    $modalTitle.textContent = `📖 ${g.name} · ${t('rules')}`;
+    $modalTitle.innerHTML = `${Ico.get('book', 20)} <span>${esc(g.name)} · ${esc(t('rules'))}</span>`;
     $modalBody.innerHTML = g.rulesHtml;
     $modalOverlay.classList.remove('hidden');
   });
@@ -301,7 +378,7 @@
 
   function getInviteUrl(code) {
     if (!isLocalNetworkHost()) {
-      return `${location.origin}/?room=${code}`;
+      return `${location.origin}/?room=${code}&lang=${lang}`;
     }
     const ip = getActiveIp();
     const port = location.port || networkInfo.port || 3000;
@@ -310,7 +387,7 @@
     const host = (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1')
       ? location.host
       : (isStandardPort ? ip : `${ip}:${port}`);
-    return `${proto}//${host}/?room=${code}`;
+    return `${proto}//${host}/?room=${code}&lang=${lang}`;
   }
 
   async function ensureQr(url) {
@@ -330,14 +407,31 @@
   // SOCKET LISTENERS
   // ==========================================
   socket.on('room_update', (state) => {
+    // Capture previous scores for smooth count-up animation
+    const oldMap = {};
+    if (room && room.players) room.players.forEach(p => { oldMap[p.id] = p.score; });
+
+    const prevPhaseKey = drafts.lastPhaseKey;
     room = state;
     serverOffset = (state.serverNow || Date.now()) - Date.now();
-    sessionStorage.setItem('pb_room', state.code);
+    try { sessionStorage.setItem('pb_room', state.code); } catch (_) {}
     view = 'ROOM';
 
     const gs = state.gameState;
     const phaseKey = gs ? `${state.gameType}_${gs.stage}_${gs.round || 0}_${gs.activePlayerId || ''}` : 'LOBBY';
+
+    // Non-destructive drag guard: if user is actively dragging Wavelength dial and stage hasn't changed, do NOT wipe SVG!
+    if (isDraggingDial && phaseKey === prevPhaseKey && state.gameType === 'wavelength' && gs?.stage === 'GUESSING') {
+      const cntEl = document.getElementById('wl-guess-progress');
+      if (cntEl) {
+        const guessersCount = state.players.filter(p => p.connected && p.id !== gs.psychicId).length;
+        cntEl.textContent = `${gs.submittedGuessIds.length} / ${guessersCount}`;
+      }
+      return;
+    }
+
     if (phaseKey !== drafts.lastPhaseKey) {
+      prevScores = oldMap;
       const prevStage = drafts.lastPhaseKey.split('_')[1];
       drafts.lastPhaseKey = phaseKey;
       if (gs) {
@@ -352,10 +446,37 @@
         const soundKey = `${state.gameType}_${gs.stage}_${gs.round || 0}`;
         if (soundKey !== lastStageSoundKey) {
           lastStageSoundKey = soundKey;
-          if (gs.stage === 'BOOM_RESULT') window.SoundFX.boom();
-          else if (gs.stage === 'GAME_OVER') window.SoundFX.fanfare();
-          else if (gs.stage === 'ROUND_RESULT' || gs.stage === 'VOTE_RESULT' || gs.stage === 'REVEAL' || gs.stage === 'ANSWER_REVEAL') window.SoundFX.success();
-          else if (gs.stage === 'BETTING' || gs.stage === 'VOTING' || gs.stage === 'QUESTION' || gs.stage === 'CATEGORY_PREVIEW') window.SoundFX.pop();
+          if (gs.stage === 'BOOM_RESULT') {
+            window.SoundFX.boom();
+            window.FX.edgeFlash('danger');
+            window.FX.shakeSheet();
+          } else if (gs.stage === 'GAME_OVER') {
+            window.SoundFX.fanfare();
+            window.FX.confetti(95);
+          } else if (gs.stage === 'REVEAL' && state.gameType === 'wavelength') {
+            window.SoundFX.success();
+            const myB = gs.roundResult?.breakdown?.[playerId];
+            if (myB && myB.zone === 'bullseye') { window.FX.confetti(65); window.FX.edgeFlash('success'); }
+          } else if (gs.stage === 'ROUND_RESULT' && state.gameType === 'number_master') {
+            window.SoundFX.success();
+            const myB = gs.result?.breakdown?.[playerId];
+            if (myB && (myB.badges?.includes('bullseye') || myB.badges?.includes('solo_bet'))) { window.FX.miniPop(); window.FX.edgeFlash('success'); }
+          } else if (gs.stage === 'ANSWER_REVEAL' && state.gameType === 'quiz_show') {
+            const myB = gs.reveal?.breakdown?.[playerId];
+            if (myB?.correct) {
+              window.SoundFX.success();
+              window.FX.edgeFlash('success');
+              if (myB.streak >= 2 || myB.usedDouble) window.FX.miniPop();
+            } else {
+              window.SoundFX.error();
+              window.FX.edgeFlash('danger');
+              window.FX.shakeSheet();
+            }
+          } else if (gs.stage === 'VOTE_RESULT') {
+            window.SoundFX.success();
+          } else if (gs.stage === 'BETTING' || gs.stage === 'VOTING' || gs.stage === 'QUESTION' || gs.stage === 'CATEGORY_PREVIEW') {
+            window.SoundFX.pop();
+          }
         }
         if (state.gameType === 'word_bomb' && gs.stage === 'PASSING' && gs.activePlayerId === playerId && prevStage === 'PASSING') {
           window.SoundFX.pop();
@@ -364,6 +485,7 @@
     }
 
     render();
+    window.FX.animateCounters($app);
   });
 
   socket.on('reaction_burst', ({ emoji, senderName, senderAvatar }) => {
@@ -440,7 +562,7 @@
       if (el) el.textContent = secFloat + 's';
       if (secInt <= 4 && secInt > 0 && secInt !== lastBeepSec) {
         lastBeepSec = secInt;
-        if (gs.activePlayerId === playerId) window.SoundFX.urgentTick();
+        if (gs.activePlayerId === playerId) { window.SoundFX.urgentTick(); if (secInt <= 3) window.FX.edgeFlash('danger'); }
         else window.SoundFX.tick();
       }
     }
@@ -578,12 +700,14 @@
     return `
       <div class="profile-strip" style="flex-direction:column; align-items:stretch;">
         <div style="display:flex; align-items:center; gap:10px;">
-          <div class="p-avatar" style="width:46px;height:46px;font-size:24px;background:${profile.color};">${profile.avatar}</div>
+          <div class="p-avatar" style="width:48px;height:48px;background:${profile.color};">${avHtml(profile.avatar, 42)}</div>
           <input id="profile-name-input" class="text-input" maxlength="14" placeholder="${esc(t('namePlaceholder'))}" value="${esc(profile.name)}" />
         </div>
         <div class="avatar-grid">
-          ${AVATARS.map((av, idx) => `
-            <button type="button" class="avatar-opt ${profile.avatar === av ? 'active' : ''}" data-pick-avatar="${av}" data-pick-color="${COLORS[idx % COLORS.length]}">${av}</button>
+          ${Av.LIST.map(item => `
+            <button type="button" class="avatar-opt ${profile.avatar === item.id ? 'active' : ''}" data-pick-avatar="${item.id}" data-pick-color="${item.bg}" title="${item.id}">
+              ${avHtml(item.id, 38)}
+            </button>
           `).join('')}
         </div>
       </div>
@@ -619,14 +743,31 @@
         <div class="room-code-big">${esc(quickJoinCode)}</div>
       </div>
 
+      <div class="section-label" style="justify-content:center; margin-top:4px;">${esc(t('chooseLangHint'))}</div>
+      <div class="inline-lang-bar">
+        <button type="button" class="inline-lang-pill ${lang === 'zh' ? 'active' : ''}" data-qj-lang="zh">简体中文</button>
+        <button type="button" class="inline-lang-pill ${lang === 'en' ? 'active' : ''}" data-qj-lang="en">English</button>
+        <button type="button" class="inline-lang-pill ${lang === 'ja' ? 'active' : ''}" data-qj-lang="ja">日本語</button>
+      </div>
+
       <div class="section-label">${esc(t('yourProfile'))}</div>
       ${renderProfileBox()}
 
-      <button id="btn-confirm-join" class="btn btn-primary btn-full">${esc(t('enterRoomBtn'))} →</button>
+      <button id="btn-confirm-join" class="btn btn-primary btn-full">${esc(t('enterRoomBtn'))} ${Ico.get('arrowRight', 18)}</button>
     `;
     bindProfileEvents();
 
+    $app.querySelectorAll('[data-qj-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.SoundFX.click();
+        applyLang(btn.dataset.qjLang, true);
+        render();
+      });
+    });
+
     const doJoin = () => {
+      // Lock in the currently selected language explicitly before joining!
+      applyLang(lang, true);
       const defPrefix = lang === 'ja' ? 'プレイヤー' : lang === 'zh' ? '玩家' : 'Player';
       const name = (profile.name || '').trim() || (defPrefix + Math.floor(10 + Math.random() * 89));
       profile.name = name;
@@ -685,12 +826,12 @@
         <div class="section-label">${esc(t('nmBetting'))}</div>
         <div class="mode-grid" ${dis}>
           <button type="button" class="mode-card ${settings.betting ? 'active-mint' : ''}" data-set-key="betting" data-set-val="true" data-set-type="bool">
-            ${settings.betting ? '<span class="mode-check">✓</span>' : ''}
+            ${settings.betting ? '<span class="mode-check">${Ico.get('check', 13)}</span>' : ''}
             <span class="mode-icon">🪙</span>
             <span class="mode-title">${esc(t('nmBetOn'))}</span>
           </button>
           <button type="button" class="mode-card ${!settings.betting ? 'active' : ''}" data-set-key="betting" data-set-val="false" data-set-type="bool">
-            ${!settings.betting ? '<span class="mode-check">✓</span>' : ''}
+            ${!settings.betting ? '<span class="mode-check">${Ico.get('check', 13)}</span>' : ''}
             <span class="mode-icon">🎯</span>
             <span class="mode-title">${esc(t('nmBetOff'))}</span>
           </button>
@@ -815,7 +956,7 @@
           ['letter_cat', '🅰️', t('wbModeLetter'), t('wbModeLetterSub')]
         ].map(([val, icon, title, sub]) => `
           <button type="button" class="mode-card ${settings.mode === val ? 'active-mint' : ''}" data-set-key="mode" data-set-val="${val}">
-            ${settings.mode === val ? '<span class="mode-check">✓</span>' : ''}
+            ${settings.mode === val ? '<span class="mode-check">${Ico.get('check', 13)}</span>' : ''}
             <span class="mode-icon">${icon}</span>
             <span class="mode-title">${esc(title)}</span>
             <span class="mode-sub">${esc(sub)}</span>
@@ -830,7 +971,7 @@
           ['typing_auto', '⌨️', t('wbTypingAuto'), t('wbTypingAutoSub')]
         ].map(([val, icon, title, sub]) => `
           <button type="button" class="mode-card ${settings.trapMode === val ? 'active' : ''}" data-set-key="trapMode" data-set-val="${val}">
-            ${settings.trapMode === val ? '<span class="mode-check">✓</span>' : ''}
+            ${settings.trapMode === val ? '<span class="mode-check">${Ico.get('check', 13)}</span>' : ''}
             <span class="mode-icon">${icon}</span>
             <span class="mode-title">${esc(title)}</span>
             <span class="mode-sub">${esc(sub)}</span>
@@ -922,6 +1063,7 @@
     }, setupSettings);
 
     document.getElementById('btn-create-room').addEventListener('click', () => {
+      applyLang(lang, true);
       const defHost = lang === 'ja' ? 'ホスト' : lang === 'zh' ? '房主' : 'Host';
       const name = (profile.name || '').trim() || defHost;
       profile.name = name;
@@ -981,28 +1123,39 @@
 
     $app.innerHTML = `
       <div class="room-hero">
-        <div class="qr-box">
-          <img id="lobby-qr-img" src="${qrSrc}" alt="QR Code" style="min-height:140px;background:#F8FAFC;" />
-          <div style="font-size:11px;font-weight:800;color:#64748B;margin-top:4px;">${esc(isLocal ? t('scanHint') : t('scanHintCloud'))}</div>
-        </div>
-        <div>
-          <span class="pill pill-static pill-mint">${esc(g.name)}</span>
-          <span class="pill pill-static pill-yellow" style="margin-left:4px;">${esc(t('bestFor'))}</span>
-          ${!isLocal ? `<span class="pill pill-static pill-sky" style="margin-left:4px;">${esc(t('cloudOnlineBadge'))}</span>` : ''}
-          <div class="room-code-big">${esc(room.code)}</div>
-          <div style="font-size:12px;color:#64748B;word-break:break-all;margin-bottom:8px;">${esc(inviteUrl)}</div>
-          <div class="btn-row">
-            <button id="btn-copy-link" class="btn btn-sm btn-yellow">📋 ${esc(t('copyLink'))}</button>
+        <div class="room-hero-top">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="pill pill-static pill-mint">${esc(g.name)}</span>
+            <span class="pill pill-static pill-yellow" style="font-family:var(--font-display);letter-spacing:0.1em;">${esc(room.code)}</span>
+            ${!isLocal ? `<span class="pill pill-static pill-sky">${Ico.get('cloud', 13)} ${esc(t('cloudOnlineBadge').replace('☁️ ', ''))}</span>` : ''}
           </div>
-          ${subnetPrefix ? `<div class="subnet-tip">${esc(t('subnetTip')(subnetPrefix))}</div>` : ''}
-          ${showIpPicker ? `
-            <div style="font-size:11px;color:#64748B;margin-top:8px;">${esc(t('ipSelectorHint'))}</div>
-            <select id="lan-ip-select" class="lan-select">
-              ${networkInfo.ips.map(item => `
-                <option value="${esc(item.ip)}" ${(chosenIp || networkInfo.defaultIp) === item.ip ? 'selected' : ''}>${esc(item.ip)} (${esc(item.name)})</option>
-              `).join('')}
-            </select>
-          ` : ''}
+          <div style="display:flex;gap:6px;">
+            <button id="btn-enlarge-qr" class="pill pill-yellow" style="padding:5px 10px;font-size:12px;">${Ico.get('qr', 14)} ${esc(t('qrEnlarge'))}</button>
+            <button id="btn-toggle-qr" class="pill" style="padding:5px 10px;font-size:12px;">${qrCollapsed ? Ico.get('chevronDown', 14) : Ico.get('chevronUp', 14)} ${esc(qrCollapsed ? t('qrExpand') : t('qrCollapse'))}</button>
+          </div>
+        </div>
+
+        <div class="room-hero-body ${qrCollapsed ? 'collapsed' : ''}">
+          <div id="lobby-qr-box" class="qr-box" title="${esc(t('qrEnlarge'))}">
+            <img id="lobby-qr-img" src="${qrSrc}" alt="QR Code" style="min-height:136px;background:#F8FAFC;" />
+            <div style="font-size:11px;font-weight:800;color:#64748B;margin-top:4px;">${esc(isLocal ? t('scanHint') : t('scanHintCloud'))}</div>
+          </div>
+          <div>
+            <div class="room-code-big">${esc(room.code)}</div>
+            <div style="font-size:12px;color:var(--muted);word-break:break-all;margin-bottom:10px;">${esc(inviteUrl)}</div>
+            <div class="btn-row">
+              <button id="btn-copy-link" class="btn btn-sm btn-yellow">${Ico.get('copy', 15)} ${esc(t('copyLink'))}</button>
+            </div>
+            ${subnetPrefix ? `<div class="subnet-tip">${esc(t('subnetTip')(subnetPrefix))}</div>` : ''}
+            ${showIpPicker ? `
+              <div style="font-size:11px;color:var(--muted);margin-top:8px;">${esc(t('ipSelectorHint'))}</div>
+              <select id="lan-ip-select" class="lan-select">
+                ${networkInfo.ips.map(item => `
+                  <option value="${esc(item.ip)}" ${(chosenIp || networkInfo.defaultIp) === item.ip ? 'selected' : ''}>${esc(item.ip)} (${esc(item.name)})</option>
+                `).join('')}
+              </select>
+            ` : ''}
+          </div>
         </div>
       </div>
 
@@ -1024,7 +1177,7 @@
       <div class="player-grid">
         ${room.players.map(p => `
           <div class="player-chip ${!p.connected ? 'offline' : ''} ${p.id === playerId ? 'highlight' : ''}">
-            <div class="p-avatar" style="background:${p.color};">${p.avatar}</div>
+            <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
             <div class="p-meta">
               <div class="p-name">${esc(p.name)}<span class="lang-tag">${LANG_SHORT[p.lang] || '中'}</span></div>
               <div class="p-sub">
@@ -1035,8 +1188,8 @@
             </div>
             ${isHost && p.id !== playerId ? `
               <div class="chip-actions">
-                ${p.connected ? `<button class="mini-icon-btn" data-transfer="${p.id}" data-transfer-name="${esc(p.name)}" title="${esc(t('transferHostTitle'))}">👑</button>` : ''}
-                <button class="mini-icon-btn" data-kick="${p.id}" title="Kick">✕</button>
+                ${p.connected ? `<button class="mini-icon-btn" data-transfer="${p.id}" data-transfer-name="${esc(p.name)}" title="${esc(t('transferHostTitle'))}">${Ico.get('crown', 15)}</button>` : ''}
+                <button class="mini-icon-btn" data-kick="${p.id}" title="Kick">${Ico.get('close', 14)}</button>
               </div>
             ` : ''}
           </div>
@@ -1058,7 +1211,29 @@
 
     bindReactionButtons();
 
-    document.getElementById('btn-copy-link').addEventListener('click', () => {
+    const openQrModal = () => {
+      window.SoundFX.click();
+      $modalTitle.innerHTML = `${Ico.get('qr', 20)} <span>${esc(t('qrModalTitle'))} · ${esc(room.code)}</span>`;
+      const src = qrCache[inviteUrl] || document.getElementById('lobby-qr-img')?.src || '';
+      $modalBody.innerHTML = `
+        <div style="text-align:center;">
+          <div style="background:#FFF;border:2px solid #18181B;border-radius:18px;padding:14px;display:inline-block;box-shadow:0 4px 0 #18181B;">
+            <img src="${src}" style="width:240px;height:240px;display:block;" alt="QR" />
+          </div>
+          <div class="room-code-big" style="margin-top:12px;">${esc(room.code)}</div>
+          <p style="font-size:13px;word-break:break-all;margin-bottom:0;">${esc(inviteUrl)}</p>
+        </div>
+      `;
+      $modalOverlay.classList.remove('hidden');
+    };
+    document.getElementById('btn-enlarge-qr')?.addEventListener('click', openQrModal);
+    document.getElementById('lobby-qr-box')?.addEventListener('click', openQrModal);
+    document.getElementById('btn-toggle-qr')?.addEventListener('click', () => {
+      window.SoundFX.click();
+      qrCollapsed = !qrCollapsed;
+      render();
+    });
+    document.getElementById('btn-copy-link')?.addEventListener('click', () => {
       window.SoundFX.click();
       navigator.clipboard?.writeText(inviteUrl).then(() => toast(t('linkCopied'))).catch(() => toast(inviteUrl));
     });
@@ -1161,7 +1336,7 @@
 
         <div class="profile-strip" style="justify-content:space-between;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <div class="p-avatar" style="background:${first?.color || '#FDE68A'};">${first?.avatar || '🎤'}</div>
+            <div class="p-avatar" style="background:${first?.color || '#FDE68A'};">${avHtml(first?.avatar, 32)}</div>
             <div>
               <div style="font-size:12px;color:#64748B;font-weight:800;">🎤 ${esc(t('firstSpeaker'))}</div>
               <div style="font-size:16px;font-weight:900;">${esc(first?.name || '')}</div>
@@ -1176,7 +1351,7 @@
             const elim = gs.eliminated.find(e => e.id === p.id);
             return `
               <div class="player-chip ${!alive ? 'eliminated' : ''} ${p.id === gs.firstSpeakerId ? 'highlight' : ''}">
-                <div class="p-avatar" style="background:${p.color};">${p.avatar}</div>
+                <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
                 <div class="p-meta">
                   <div class="p-name">${esc(p.name)}<span class="lang-tag">${LANG_SHORT[p.lang] || '中'}</span></div>
                   <div class="p-sub">${elim ? esc(roleLabel(elim.role)) : (p.id === gs.firstSpeakerId ? '🎤 #1' : '●')}</div>
@@ -1241,7 +1416,7 @@
               const p = getPlayer(id);
               return `
                 <button class="vote-option ${drafts.ucVote === id ? 'selected' : ''}" data-vote-id="${id}">
-                  <div class="p-avatar" style="background:${p?.color || '#FFF'};">${p?.avatar || '🙂'}</div>
+                  <div class="p-avatar" style="background:${p?.color || '#FFF'};">${avHtml(p?.avatar, 32)}</div>
                   <div style="font-weight:800;font-size:15px;">${esc(p?.name || '')}</div>
                 </button>`;
             }).join('')}
@@ -1334,11 +1509,11 @@
         <div style="margin:14px 0 18px;">
           ${Object.entries(vs.counts).sort((a, b) => b[1] - a[1]).map(([id, c]) => {
             const p = getPlayer(id);
-            const voters = vs.ballotList.filter(b => b.targetId === id).map(b => getPlayer(b.voterId)?.avatar || '').join(' ');
+            const voters = vs.ballotList.filter(b => b.targetId === id).map(b => avEmoji(getPlayer(b.voterId)?.avatar)).join(' ');
             return `
               <div class="bar-row">
                 <div class="bar-head">
-                  <span>${p?.avatar || ''} ${esc(p?.name || '')} <span style="font-size:12px;color:#64748B;">${voters}</span></span>
+                  <span>${avEmoji(p?.avatar)} ${esc(p?.name || '')} <span style="font-size:12px;color:#64748B;">${voters}</span></span>
                   <span>${c}</span>
                 </div>
                 <div class="bar-track"><div class="bar-fill" style="width:${(c / maxC) * 100}%"></div></div>
@@ -1375,7 +1550,7 @@
           return `
             <div class="score-row">
               <div class="score-left">
-                <div class="p-avatar" style="background:${p.color};">${p.avatar}</div>
+                <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
                 <div>
                   <div class="p-name">${esc(p.name)}</div>
                   <span class="mini-badge ${badgeCls}">${esc(roleLabel(r))}</span>
@@ -1442,7 +1617,7 @@
             const done = gs.submittedGuessIds.includes(p.id);
             return `
               <div class="player-chip ${done ? 'highlight' : ''}">
-                <div class="p-avatar" style="background:${p.color};">${p.avatar}</div>
+                <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
                 <div class="p-meta">
                   <div class="p-name">${esc(p.name)}</div>
                   <div class="p-sub">${done ? '✅ Locked' : '🤔 ...'}</div>
@@ -1497,7 +1672,7 @@
             }
             const names = opt.guesserIds.map(id => {
               const p = getPlayer(id);
-              return p ? `${p.avatar} ${p.name}` : '';
+              return p ? `${avEmoji(p.avatar)} ${p.name}` : '';
             }).join(', ');
             return `
               <button class="bet-card ${isSel ? 'selected' : ''}" data-bet-key="${esc(opt.key)}">
@@ -1559,7 +1734,7 @@
               const tier = idx % 3;
               return `
                 <div class="ruler-pin" style="left:${pct(gVal)}%;" title="${esc(p.name)}: ${gVal}">
-                  <div class="ruler-label tier-${tier}">${p.avatar} ${esc(formatNum(gVal))}</div>
+                  <div class="ruler-label tier-${tier}">${avEmoji(p.avatar)} ${esc(formatNum(gVal))}</div>
                   <div class="ruler-dot" style="background:${p.color};"></div>
                 </div>`;
             }).join('')}
@@ -1573,7 +1748,7 @@
             <div class="bet-result-strip">
               ${gs.betOptions.filter(o => (gs.betsByOption[o.key] || []).length > 0).map(o => {
                 const isWin = o.key === res.winningBetKey;
-                const bettors = (gs.betsByOption[o.key] || []).map(id => getPlayer(id)?.avatar || '').join('');
+                const bettors = (gs.betsByOption[o.key] || []).map(id => avEmoji(getPlayer(id)?.avatar)).join('');
                 const lbl = o.key === 'ALL_TOO_HIGH' ? t('allTooHigh') : formatNum(o.value);
                 return `<span class="bet-res-chip ${isWin ? 'winner' : ''}">${isWin ? '✓ ' : ''}${esc(lbl)}: ${bettors}</span>`;
               }).join('')}
@@ -1589,7 +1764,7 @@
             return `
               <div class="score-row ${i === 0 ? 'rank-1' : ''}">
                 <div class="score-left">
-                  <div class="p-avatar" style="background:${p.color};">${p.avatar}</div>
+                  <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
                   <div>
                     <div class="p-name">${esc(p.name)} <span style="font-size:12px;color:#64748B;">(${b.guess !== null ? esc(formatNum(b.guess)) : '—'})</span></div>
                     <div class="score-badges">
@@ -1598,7 +1773,7 @@
                   </div>
                 </div>
                 <div style="text-align:right;flex-shrink:0;">
-                  <div style="font-weight:900;font-size:18px;">${p.score}</div>
+                  <div style="font-weight:900;font-size:18px;font-family:var(--font-display);" data-count-from="${prevScores[p.id] ?? p.score}" data-count-to="${p.score}">${p.score}</div>
                   ${b.delta > 0 ? `<div style="font-size:12px;font-weight:900;color:#16A34A;">+${b.delta}</div>` : ''}
                 </div>
               </div>`;
@@ -1624,7 +1799,7 @@
     $app.innerHTML = `
       <h1 class="sheet-title" style="text-align:center;">${esc(t('gameOverTitle'))}</h1>
       <div class="tag-row" style="justify-content:center;margin-bottom:16px;">
-        ${aw.mvpId ? `<span class="pill pill-static pill-yellow">${esc(t('awardMvp'))}: ${esc(getPlayer(aw.mvpId)?.avatar || '')} ${esc(getPlayer(aw.mvpId)?.name || '')}</span>` : ''}
+        ${aw.mvpId ? `<span class="pill pill-static pill-yellow">${esc(t('awardMvp'))}: ${esc(avEmoji(getPlayer(aw.mvpId)?.avatar))} ${esc(getPlayer(aw.mvpId)?.name || '')}</span>` : ''}
         ${aw.calculatorId ? `<span class="pill pill-static pill-mint">${esc(t('awardCalc'))}: ${esc(getPlayer(aw.calculatorId)?.name || '')}</span>` : ''}
         ${aw.bettorId ? `<span class="pill pill-static pill-pink">${esc(t('awardBet'))}: ${esc(getPlayer(aw.bettorId)?.name || '')}</span>` : ''}
       </div>
@@ -1634,7 +1809,7 @@
           <div class="score-row ${idx === 0 ? 'rank-1' : ''}">
             <div class="score-left">
               <strong style="width:24px;font-size:18px;">${idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : '#' + (idx + 1)}</strong>
-              <div class="p-avatar" style="background:${p.color};">${p.avatar}</div>
+              <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
               <div class="p-name">${esc(p.name)}</div>
             </div>
             <div style="font-weight:900;font-size:20px;">${p.score} pts</div>
@@ -1812,10 +1987,10 @@
         <div class="bomb-stage ${isMyTurn ? 'my-turn' : ''}">
           <div class="bomb-prompt-big" style="font-size:26px;">${esc(promptTitle)}</div>
           ${promptSub ? `<div style="font-size:12px;color:#475569;font-weight:700;margin-bottom:8px;">${esc(promptSub)}</div>` : ''}
-          <div class="bomb-icon-anim">💣</div>
+          <div class="bomb-icon-anim" style="color:var(--red);">${Ico.get('bomb', 56)}</div>
           <div id="wb-countdown" class="bomb-countdown">${gs.turnDuration}.0s</div>
           <div style="font-size:18px;font-weight:900;margin-top:4px;">
-            ${isMyTurn ? esc(t('yourTurnBomb')) : `${activeP?.avatar || ''} ${esc(t('turnOfPlayer')(activeP?.name || ''))}`}
+            ${isMyTurn ? esc(t('yourTurnBomb')) : `${avEmoji(activeP?.avatar)} ${esc(t('turnOfPlayer')(activeP?.name || ''))}`}
           </div>
         </div>
 
@@ -1859,7 +2034,7 @@
             const p = getPlayer(id);
             return `
               <div class="player-chip ${id === gs.activePlayerId ? 'active-turn' : ''}">
-                <div class="p-avatar" style="background:${p?.color || '#FFF'};">${p?.avatar || ''}</div>
+                <div class="p-avatar" style="background:${p?.color || '#FFF'};">${avHtml(p?.avatar, 32)}</div>
                 <div class="p-meta">
                   <div class="p-name">${esc(p?.name || '')}<span class="lang-tag">${LANG_SHORT[p?.lang] || '中'}</span></div>
                   <div class="p-sub">${id === gs.activePlayerId ? '💣 HOLDING' : `${p?.score || 0} pts`}</div>
@@ -1938,11 +2113,11 @@
             return `
               <div class="score-row ${idx === 0 ? 'rank-1' : ''}">
                 <div class="score-left">
-                  <div class="p-avatar" style="background:${p.color};">${p.avatar}</div>
+                  <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
                   <div class="p-name">${esc(p.name)} ${p.id === b.victimId ? '💥' : p.id === b.trapMasterId ? '😈' : ''}</div>
                 </div>
                 <div style="text-align:right;">
-                  <div style="font-weight:900;font-size:18px;">${p.score}</div>
+                  <div style="font-weight:900;font-size:18px;font-family:var(--font-display);" data-count-from="${prevScores[p.id] ?? p.score}" data-count-to="${p.score}">${p.score}</div>
                   ${delta > 0 ? `<div style="font-size:12px;font-weight:900;color:#16A34A;">+${delta}</div>` : ''}
                 </div>
               </div>`;
@@ -1971,7 +2146,7 @@
           <div class="score-row ${idx === 0 ? 'rank-1' : ''}">
             <div class="score-left">
               <strong style="width:24px;font-size:18px;">${idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : '#' + (idx + 1)}</strong>
-              <div class="p-avatar" style="background:${p.color};">${p.avatar}</div>
+              <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
               <div class="p-name">${esc(p.name)}</div>
             </div>
             <div style="font-weight:900;font-size:20px;">${p.score} pts</div>
@@ -2010,7 +2185,7 @@
     return `M ${cx} ${cy} L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${radius} ${radius} 0 0 1 ${p2.x.toFixed(1)} ${p2.y.toFixed(1)} Z`;
   }
 
-  function buildWavelengthSvg({ target, showTarget, needleVal, showNeedle, pins = [] }) {
+  function buildWavelengthSvg({ target, showTarget, needleVal, showNeedle, pins = [], animateShutter = false }) {
     const cx = 180, cy = 188, R = 152;
     let zonesHtml = '';
     if (showTarget && target !== null && target !== undefined) {
@@ -2080,9 +2255,10 @@
         ${zonesHtml}
         ${ticksHtml}
         <path d="M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy} Z" fill="none" stroke="#1C1917" stroke-width="4"/>
+        ${animateShutter ? `<path class="wl-shutter-curtain" d="M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy} Z" fill="#C7D2FE" stroke="#18181B" stroke-width="3.5"/>` : ''}
         ${pinsHtml}
         ${needleHtml}
-        <circle cx="${cx}" cy="${cy}" r="18" fill="#DF5A3B" stroke="#1C1917" stroke-width="3.5"/>
+        <circle cx="${cx}" cy="${cy}" r="18" fill="#E54D2E" stroke="#18181B" stroke-width="3.5"/>
         <circle cx="${cx}" cy="${cy}" r="6" fill="#FFFFFF" stroke="#1C1917" stroke-width="2.5"/>
       </svg>
     `;
@@ -2122,6 +2298,7 @@
     svg.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       dragging = true;
+      isDraggingDial = true;
       svg.setPointerCapture?.(e.pointerId);
       updateVisual(calcFromClient(e.clientX, e.clientY));
     });
@@ -2129,7 +2306,7 @@
       if (!dragging) return;
       updateVisual(calcFromClient(e.clientX, e.clientY));
     });
-    const stopDrag = () => { dragging = false; };
+    const stopDrag = () => { dragging = false; isDraggingDial = false; };
     svg.addEventListener('pointerup', stopDrag);
     svg.addEventListener('pointercancel', stopDrag);
 
@@ -2190,7 +2367,7 @@
         $app.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <span class="pill pill-static pill-yellow">${esc(t('roundOf')(gs.round, gs.totalRounds))}</span>
-            <span class="pill pill-static pill-lavender">${psychic?.avatar || '🔮'} ${esc(psychic?.name || '')}</span>
+            <span class="pill pill-static pill-lavender">${avEmoji(psychic?.avatar)} ${esc(psychic?.name || '')}</span>
           </div>
 
           <div class="question-card" style="text-align:center;">
@@ -2215,12 +2392,12 @@
       $app.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <span class="pill pill-static pill-yellow">${esc(t('roundOf')(gs.round, gs.totalRounds))}</span>
-          <span class="pill pill-static pill-sky">${gs.submittedGuessIds.length} / ${guessers.length} 🎯</span>
+          <span class="pill pill-static pill-sky">${Ico.get('target', 13)} <span id="wl-guess-progress">${gs.submittedGuessIds.length} / ${guessers.length}</span></span>
         </div>
 
         ${gs.clue ? `
           <div class="clue-banner">
-            <div style="font-size:12px;font-weight:800;color:#78350F;">${psychic?.avatar || '🔮'} ${esc(psychic?.name || '')} · ${esc(t('wlClueLabel'))}</div>
+            <div style="font-size:12px;font-weight:800;color:#78350F;">${avEmoji(psychic?.avatar)} ${esc(psychic?.name || '')} · ${esc(t('wlClueLabel'))}</div>
             <div class="clue-big">“${esc(gs.clue)}”</div>
           </div>
         ` : ''}
@@ -2256,7 +2433,7 @@
             const done = gs.submittedGuessIds.includes(p.id);
             return `
               <div class="player-chip ${done ? 'highlight' : ''}">
-                <div class="p-avatar" style="background:${p.color};">${p.avatar}</div>
+                <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
                 <div class="p-meta">
                   <div class="p-name">${esc(p.name)}</div>
                   <div class="p-sub">${done ? '✅ Locked' : '🎛️ ...'}</div>
@@ -2286,7 +2463,7 @@
       const res = gs.roundResult;
       const pins = room.players
         .filter(p => p.id !== gs.psychicId && gs.guesses && gs.guesses[p.id] !== undefined)
-        .map(p => ({ val: gs.guesses[p.id], avatar: p.avatar, color: p.color }));
+        .map(p => ({ val: gs.guesses[p.id], avatar: avEmoji(p.avatar), color: p.color }));
       const sorted = [...room.players].sort((a, b) => b.score - a.score);
       const zoneLabel = (z, pts) => z === 'bullseye' ? t('wlBullseye') : z === 'close' ? t('wlClose') : z === 'near' ? t('wlNear') : z === 'psychic' ? t('wlPsychicPts')(pts) : t('wlMiss');
 
@@ -2297,7 +2474,7 @@
         </div>
 
         <div class="wl-dial-wrap">
-          ${buildWavelengthSvg({ target: res.target, showTarget: true, needleVal: res.target, showNeedle: false, pins })}
+          ${buildWavelengthSvg({ target: res.target, showTarget: true, needleVal: res.target, showNeedle: false, pins, animateShutter: true })}
           ${endpointsHtml}
         </div>
 
@@ -2308,14 +2485,14 @@
             return `
               <div class="score-row ${idx === 0 ? 'rank-1' : ''}">
                 <div class="score-left">
-                  <div class="p-avatar" style="background:${p.color};">${p.avatar}</div>
+                  <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
                   <div>
                     <div class="p-name">${esc(p.name)} ${b.guess !== null ? `<span style="font-size:12px;color:#64748B;">(${b.guess})</span>` : ''}</div>
                     <span class="mini-badge ${bCls}">${esc(zoneLabel(b.zone, b.pts))}</span>
                   </div>
                 </div>
                 <div style="text-align:right;">
-                  <div style="font-weight:900;font-size:18px;">${p.score}</div>
+                  <div style="font-weight:900;font-size:18px;font-family:var(--font-display);" data-count-from="${prevScores[p.id] ?? p.score}" data-count-to="${p.score}">${p.score}</div>
                   ${b.pts > 0 ? `<div style="font-size:12px;font-weight:900;color:#16A34A;">+${b.pts}</div>` : ''}
                 </div>
               </div>`;
@@ -2341,7 +2518,7 @@
     $app.innerHTML = `
       <h1 class="sheet-title" style="text-align:center;">${esc(t('gameOverTitle'))}</h1>
       <div class="tag-row" style="justify-content:center;margin-bottom:16px;">
-        ${aw.mvpId ? `<span class="pill pill-static pill-yellow">${esc(t('awardMvp'))}: ${esc(getPlayer(aw.mvpId)?.avatar || '')} ${esc(getPlayer(aw.mvpId)?.name || '')}</span>` : ''}
+        ${aw.mvpId ? `<span class="pill pill-static pill-yellow">${esc(t('awardMvp'))}: ${esc(avEmoji(getPlayer(aw.mvpId)?.avatar))} ${esc(getPlayer(aw.mvpId)?.name || '')}</span>` : ''}
         ${aw.telepathId ? `<span class="pill pill-static pill-pink">${esc(t('wlAwardTelepath'))}: ${esc(getPlayer(aw.telepathId)?.name || '')}</span>` : ''}
         ${aw.psychicId ? `<span class="pill pill-static pill-mint">${esc(t('wlAwardPsychic'))}: ${esc(getPlayer(aw.psychicId)?.name || '')}</span>` : ''}
       </div>
@@ -2351,7 +2528,7 @@
           <div class="score-row ${idx === 0 ? 'rank-1' : ''}">
             <div class="score-left">
               <strong style="width:24px;font-size:18px;">${idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : '#' + (idx + 1)}</strong>
-              <div class="p-avatar" style="background:${p.color};">${p.avatar}</div>
+              <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
               <div class="p-name">${esc(p.name)}</div>
             </div>
             <div style="font-weight:900;font-size:20px;">${p.score} pts</div>
@@ -2411,7 +2588,7 @@
           <div class="qs-cat-name">${esc(catLabel)}</div>
           ${gs.doubleActiveIds.length ? `
             <div style="margin-top:10px;font-size:13px;font-weight:800;">
-              ⚡ ×2: ${gs.doubleActiveIds.map(id => `${getPlayer(id)?.avatar || ''} ${esc(getPlayer(id)?.name || '')}`).join(', ')}
+              ⚡ ×2: ${gs.doubleActiveIds.map(id => `${avEmoji(getPlayer(id)?.avatar)} ${esc(getPlayer(id)?.name || '')}`).join(', ')}
             </div>
           ` : ''}
         </div>
@@ -2513,7 +2690,7 @@
           ${opts.map((optText, i) => {
             const isCorrect = i === rev.correctIdx;
             const isMyWrong = gs.myAnswer === i && !isCorrect;
-            const pickers = (rev.optionPicks[i] || []).map(id => getPlayer(id)?.avatar || '').join(' ');
+            const pickers = (rev.optionPicks[i] || []).map(id => avEmoji(getPlayer(id)?.avatar)).join(' ');
             return `
               <div class="qs-opt-btn opt-${i} ${isCorrect ? 'correct' : isMyWrong ? 'wrong-pick' : 'dimmed'}" style="cursor:default;flex-direction:column;align-items:flex-start;gap:4px;">
                 <div style="display:flex;align-items:center;gap:8px;width:100%;">
@@ -2533,7 +2710,7 @@
             return `
               <div class="score-row ${idx === 0 ? 'rank-1' : ''}">
                 <div class="score-left">
-                  <div class="p-avatar" style="background:${p.color};">${p.avatar}</div>
+                  <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
                   <div>
                     <div class="p-name">${esc(p.name)}</div>
                     <div class="score-badges">
@@ -2544,7 +2721,7 @@
                   </div>
                 </div>
                 <div style="text-align:right;">
-                  <div style="font-weight:900;font-size:18px;">${p.score}</div>
+                  <div style="font-weight:900;font-size:18px;font-family:var(--font-display);" data-count-from="${prevScores[p.id] ?? p.score}" data-count-to="${p.score}">${p.score}</div>
                   ${b.pts > 0 ? `<div style="font-size:12px;font-weight:900;color:#16A34A;">+${b.pts}</div>` : ''}
                 </div>
               </div>`;
@@ -2570,7 +2747,7 @@
     $app.innerHTML = `
       <h1 class="sheet-title" style="text-align:center;">${esc(t('gameOverTitle'))}</h1>
       <div class="tag-row" style="justify-content:center;margin-bottom:16px;">
-        ${aw.mvpId ? `<span class="pill pill-static pill-yellow">${esc(t('awardMvp'))}: ${esc(getPlayer(aw.mvpId)?.avatar || '')} ${esc(getPlayer(aw.mvpId)?.name || '')}</span>` : ''}
+        ${aw.mvpId ? `<span class="pill pill-static pill-yellow">${esc(t('awardMvp'))}: ${esc(avEmoji(getPlayer(aw.mvpId)?.avatar))} ${esc(getPlayer(aw.mvpId)?.name || '')}</span>` : ''}
         ${aw.fastestId ? `<span class="pill pill-static pill-sky">${esc(t('qsAwardFast'))}: ${esc(getPlayer(aw.fastestId)?.name || '')}</span>` : ''}
         ${aw.streakerId ? `<span class="pill pill-static pill-pink">${esc(t('qsAwardStreak')(aw.maxStreakVal))}: ${esc(getPlayer(aw.streakerId)?.name || '')}</span>` : ''}
       </div>
@@ -2580,7 +2757,7 @@
           <div class="score-row ${idx === 0 ? 'rank-1' : ''}">
             <div class="score-left">
               <strong style="width:24px;font-size:18px;">${idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : '#' + (idx + 1)}</strong>
-              <div class="p-avatar" style="background:${p.color};">${p.avatar}</div>
+              <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
               <div class="p-name">${esc(p.name)}</div>
             </div>
             <div style="font-weight:900;font-size:20px;">${p.score} pts</div>
@@ -2614,12 +2791,12 @@
 
     const params = new URLSearchParams(location.search);
     const urlRoom = (params.get('room') || '').trim().toUpperCase();
-    const savedRoom = (sessionStorage.getItem('pb_room') || '').trim().toUpperCase();
+    let savedRoom = '';
+    try { savedRoom = (sessionStorage.getItem('pb_room') || '').trim().toUpperCase(); } catch (_) {}
 
     if (urlRoom && urlRoom.length >= 4) {
-      // If scanning a NEW room QR code, wipe stale sessionStorage immediately!
       if (savedRoom && savedRoom !== urlRoom) {
-        sessionStorage.removeItem('pb_room');
+        try { sessionStorage.removeItem('pb_room'); } catch (_) {}
       }
       socket.emit('rejoin_room', { code: urlRoom, playerId, lang }, (res) => {
         if (!res || !res.ok) {

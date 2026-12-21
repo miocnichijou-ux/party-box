@@ -293,7 +293,15 @@ window.I18N = {
     qsSpeedBonus: (v) => `⚡手速 +${v}`,
     qsStreakBonus: (n) => `🔥${n}连对`,
     qsAwardFast: '⚡ 最强手速王',
-    qsAwardStreak: (n) => `🔥 连对王 (${n}连)`
+    qsAwardStreak: (n) => `🔥 连对王 (${n}连)`,
+    langShortBtn: '中文',
+    themeDark: '夜间模式',
+    themeLight: '日间模式',
+    qrEnlarge: '放大二维码',
+    qrCollapse: '收起邀请卡',
+    qrExpand: '展开邀请二维码',
+    qrModalTitle: '扫码加入房间',
+    chooseLangHint: '选择你的显示语言（可随时切换）'
   },
 
   en: {
@@ -590,7 +598,15 @@ window.I18N = {
     qsSpeedBonus: (v) => `⚡Speed +${v}`,
     qsStreakBonus: (n) => `🔥${n} Streak`,
     qsAwardFast: '⚡ Fastest Fingers',
-    qsAwardStreak: (n) => `🔥 Streak Master (${n}×)`
+    qsAwardStreak: (n) => `🔥 Streak Master (${n}×)`,
+    langShortBtn: 'EN',
+    themeDark: 'Dark Mode',
+    themeLight: 'Light Mode',
+    qrEnlarge: 'Enlarge QR',
+    qrCollapse: 'Hide QR',
+    qrExpand: 'Show Invite QR',
+    qrModalTitle: 'Scan to Join Room',
+    chooseLangHint: 'Pick your language (changeable anytime)'
   },
 
   ja: {
@@ -887,6 +903,14 @@ window.I18N = {
     qsSpeedBonus: (v) => `⚡早押し +${v}`,
     qsStreakBonus: (n) => `🔥${n}連勝`,
     qsAwardFast: '⚡ 最速早押し王',
-    qsAwardStreak: (n) => `🔥 連勝マスター (${n}連続)`
+    qsAwardStreak: (n) => `🔥 連勝マスター (${n}連続)`,
+    langShortBtn: '日本語',
+    themeDark: 'ダークモード',
+    themeLight: 'ライトモード',
+    qrEnlarge: 'QRを拡大',
+    qrCollapse: '招待QRを畳む',
+    qrExpand: '招待QRを表示',
+    qrModalTitle: 'QRをスキャンして参加',
+    chooseLangHint: '表示言語を選択（いつでも変更OK）'
   }
 };

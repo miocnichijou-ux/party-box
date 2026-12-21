@@ -59,7 +59,7 @@ function getLanIps() {
 app.get('/health', (req, res) => {
   res.json({
     ok: true,
-    version: '3.0.0',
+    version: '4.0.0',
     uptime: Math.floor(process.uptime()),
     activeRooms: rooms.size
   });
@@ -1044,7 +1044,7 @@ io.on('connection', (socket) => {
         id: playerId,
         socketId: socket.id,
         name: String(name || 'Player').trim().slice(0, 16) || 'Player',
-        avatar: avatar || '🦊',
+        avatar: avatar || 'fox',
         color: color || '#FDE68A',
         lang: cleanLang(lang),
         connected: true,
@@ -1082,7 +1082,7 @@ io.on('connection', (socket) => {
         id: playerId,
         socketId: socket.id,
         name: String(name || 'Player').trim().slice(0, 16) || `Player ${room.players.length + 1}`,
-        avatar: avatar || '🐱',
+        avatar: avatar || 'cat',
         color: color || '#BAE6FD',
         lang: cleanLang(lang),
         connected: true,
@@ -1608,7 +1608,7 @@ server.listen(PORT, '0.0.0.0', () => {
   const ips = getLanIps();
   const wb = DATA.word_bomb;
   console.log('\n=============================================================');
-  console.log('  🎲 Party Box v3 破冰桌游 (5合1 中/英/日三语云端版) 已启动!');
+  console.log('  🎲 Party Box v4 破冰桌游 (5合1 中/英/日三语云端版) 已启动!');
   console.log('=============================================================');
   console.log(`  Port: ${PORT}  |  Health: /health`);
   console.log(`  本机访问 / Local:   http://localhost:${PORT}`);

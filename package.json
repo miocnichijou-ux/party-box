@@ -1,7 +1,7 @@
 {
   "name": "party-box",
-  "version": "3.0.0",
-  "description": "破冰桌游 Party Box v3 - 5合1中英日三语聚会游戏（支持本地与一键上云）",
+  "version": "4.0.0",
+  "description": "破冰桌游 Party Box v4 - 5合1高颜值桌面App级中英日三语聚会游戏",
   "main": "server.js",
   "engines": {
     "node": ">=18.0.0"
