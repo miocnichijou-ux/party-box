@@ -371,7 +371,7 @@ window.I18N = {
     nmOctoPickSecond: '🐙 双触手押注中！请再点第 2 张卡片！',
     nmUseDinoBtn: '🦖 发动【陨石加注】押中 +5 / 押错 -2！',
     nmDinoArmed: '🦖 陨石加注已装填！押中 +5 分，押错 -2 分！',
-    ht_qs_cat: '🐱 招财玄学 +80',
+    ht_qs_cat: '🐱 招财玄学 +90',
     ht_qs_shiba: '🐶 忠犬同行 +45',
     ht_qs_shiba_solo: '🐶 稳健同行 +30',
     ht_qs_panda_zen: '🐼 禅定 +35',
@@ -401,7 +401,15 @@ window.I18N = {
     ht_nm_unicorn: '🦄 星轨连中 +2',
     ht_nm_dino_hit: '🦖 陨石All-In +5！',
     ht_nm_dino_miss: '🦖 陨石坠机 -2',
-    ht_nm_lion: (v) => `🦁 王者抽税 +${v}`
+    ht_nm_lion: (v) => `🦁 王者抽税 +${v}`,
+    ht_qs_cat_hit: (v) => `🐱 C命中收税 +${v}`,
+    ht_qs_cat_tax: (v) => `🐱 招财收C +${v}`,
+    ht_qs_cat_solo_miss: '🐱 招财安慰 +20',
+    ht_qs_bunny_1: '🐰 脱兔第1名 ×2',
+    ht_qs_bunny_2: '🐰 脱兔第2名 ×1.6',
+    ht_qs_bunny_3: '🐰 脱兔第3名 ×1.3',
+    ht_qs_bunny_solo_2: '🐰 脱兔疾速 ×1.5',
+    ht_nm_bunny_tier: (v) => `🐰 脱兔抢跑 +${v}`
   },
 
   en: {
@@ -776,7 +784,7 @@ window.I18N = {
     nmOctoPickSecond: '🐙 Twin-Chip active! Pick a 2nd card to lock!',
     nmUseDinoBtn: '🦖 Meteor All-In — +5 if Hit / -2 if Miss!',
     nmDinoArmed: '🦖 METEOR ALL-IN ARMED! +5 if hit, -2 if miss!',
-    ht_qs_cat: '🐱 Lucky C +80',
+    ht_qs_cat: '🐱 Lucky C +90',
     ht_qs_shiba: '🐶 Pack +45',
     ht_qs_shiba_solo: '🐶 Steady +30',
     ht_qs_panda_zen: '🐼 Zen +35',
@@ -806,7 +814,15 @@ window.I18N = {
     ht_nm_unicorn: '🦄 Star Streak +2',
     ht_nm_dino_hit: '🦖 Meteor All-In +5!',
     ht_nm_dino_miss: '🦖 Meteor Crash -2',
-    ht_nm_lion: (v) => `🦁 King’s Tax +${v}`
+    ht_nm_lion: (v) => `🦁 King’s Tax +${v}`,
+    ht_qs_cat_hit: (v) => `🐱 Lucky C Jackpot +${v}`,
+    ht_qs_cat_tax: (v) => `🐱 C-Tax +${v}`,
+    ht_qs_cat_solo_miss: '🐱 Lucky C Coin +20',
+    ht_qs_bunny_1: '🐰 Sonic #1 ×2',
+    ht_qs_bunny_2: '🐰 Sonic #2 ×1.6',
+    ht_qs_bunny_3: '🐰 Sonic #3 ×1.3',
+    ht_qs_bunny_solo_2: '🐰 Swift ×1.5',
+    ht_nm_bunny_tier: (v) => `🐰 Quick-Draw +${v}`
   },
 
   ja: {
@@ -1181,7 +1197,7 @@ window.I18N = {
     nmOctoPickSecond: '🐙 ダブル触手発動中！2枚目のカードを選んでね！',
     nmUseDinoBtn: '🦖【メテオ賭け】的中+5点 / 外れ-2点！',
     nmDinoArmed: '🦖 メテオ・オールイン装填！的中+5点、外れ-2点！',
-    ht_qs_cat: '🐱 招福C +80',
+    ht_qs_cat: '🐱 招福C +90',
     ht_qs_shiba: '🐶 忠犬 +45',
     ht_qs_shiba_solo: '🐶 安定 +30',
     ht_qs_panda_zen: '🐼 禅定 +35',
@@ -1211,6 +1227,14 @@ window.I18N = {
     ht_nm_unicorn: '🦄 連続的中 +2',
     ht_nm_dino_hit: '🦖 メテオ的中 +5！',
     ht_nm_dino_miss: '🦖 メテオ外れ -2',
-    ht_nm_lion: (v) => `🦁 王様の税 +${v}`
+    ht_nm_lion: (v) => `🦁 王様の税 +${v}`,
+    ht_qs_cat_hit: (v) => `🐱 C的中徴収 +${v}`,
+    ht_qs_cat_tax: (v) => `🐱 C徴収 +${v}`,
+    ht_qs_cat_solo_miss: '🐱 招福コイン +20',
+    ht_qs_bunny_1: '🐰 脱兎1位 ×2',
+    ht_qs_bunny_2: '🐰 脱兎2位 ×1.6',
+    ht_qs_bunny_3: '🐰 脱兎3位 ×1.3',
+    ht_qs_bunny_solo_2: '🐰 疾風 ×1.5',
+    ht_nm_bunny_tier: (v) => `🐰 電光石火 +${v}`
   }
 };

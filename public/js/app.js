@@ -3523,9 +3523,14 @@
         heroTags.push({ key: 'qs_panda_zen', val: 35 });
       } else {
         speedBonus = Math.round(remainRatio * 50);
-        if (heroSkills && hid === 'bunny' && elapsed <= 4000) {
-          speedBonus *= 2;
-          heroTags.push({ key: 'qs_bunny', val: speedBonus });
+        if (heroSkills && hid === 'bunny') {
+          if (elapsed <= 4000) {
+            speedBonus *= 2;
+            heroTags.push({ key: 'qs_bunny_1', val: speedBonus });
+          } else if (elapsed <= 7000) {
+            speedBonus = Math.round(speedBonus * 1.5);
+            heroTags.push({ key: 'qs_bunny_solo_2', val: speedBonus });
+          }
         }
       }
 
@@ -3541,8 +3546,8 @@
 
       if (heroSkills) {
         if (hid === 'cat' && picks.includes(2)) {
-          pts += 80;
-          heroTags.push({ key: 'qs_cat', val: 80 });
+          pts += 90;
+          heroTags.push({ key: 'qs_cat', val: 90 });
         }
         if (hid === 'shiba' && elapsed <= totalMs * 0.5) {
           pts += 30;
@@ -3607,6 +3612,11 @@
         }
       }
 
+      if (heroSkills && hid === 'cat' && picks.includes(2)) {
+        s.score += 20;
+        pts += 20;
+        heroTags.push({ key: 'qs_cat_solo_miss', val: 20 });
+      }
       if (heroSkills && hid === 'dino' && hs.meteorActive) {
         const loss = Math.min(s.score, 100);
         s.score -= loss;

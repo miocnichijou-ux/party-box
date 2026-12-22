@@ -86,13 +86,13 @@
         },
         "name": {
           "zh": "招财玄学",
-          "en": "Lucky C-Charm",
-          "ja": "招福のC運"
+          "en": "Lucky C-Tax",
+          "ja": "招福のC徴収"
         },
         "desc": {
-          "zh": "每当你选择选项 C 且答对时，招财进宝额外 +80 分！",
-          "en": "Whenever option C is correct and you pick it, score a lucky +80 bonus pts!",
-          "ja": "選択肢「C」を選んで正解するたび、招福ボーナス +80点！"
+          "zh": "多人：场上每有 1 位玩家选 C，麻薯获得 +20 分；若 C 正确改为每人 +40 分（单题上限 +180，答错也能收钱！单人：选 C 答对 +90，答错安慰 +20）。",
+          "en": "Multi: Earn +20 pts for EVERY player who picks C, or +40 pts each if C is right (cap +180, even if you miss!). Solo: +90 if C right, +20 if C wrong.",
+          "ja": "対戦：誰かがCを選ぶたび1人につき +20点！Cが正解なら1人につき +40点（上限+180、自分が外しても獲得！ソロ：C正解+90、C外れ+20）。"
         }
       },
       "number_master": {
@@ -312,37 +312,37 @@
       "quiz_show": {
         "type": "passive",
         "tag": {
-          "zh": "被动 · 极速",
+          "zh": "被动 · 阶梯极速",
           "en": "Passive · Speed",
-          "ja": "パッシブ"
+          "ja": "パッシブ・段階"
         },
         "name": {
           "zh": "脱兔先机",
-          "en": "Sonic First",
-          "ja": "脱兎の先手"
+          "en": "Sonic Tiers",
+          "ja": "脱兎の段階先手"
         },
         "desc": {
-          "zh": "多人：全场第 1 个锁对答案手速分翻倍（最高 +100）；单人：4 秒内秒答翻倍！",
-          "en": "Multi: First player to lock the right answer doubles speed bonus (up to +100); Solo: answer within 4s!",
-          "ja": "対戦：1番最初に正解ロックで早押し点2倍（最大+100）！ソロ：4秒以内の即答で2倍！"
+          "zh": "按人数分阶梯：2–3人仅第1名答对速度分×2；4–7人前2名（×2 / ×1.6）；8–10人前3名（×2 / ×1.6 / ×1.3）！（单人：4秒内×2，7秒内×1.5）",
+          "en": "Scales by room size: <4P 1st only (×2); 4–7P Top 2 (×2 / ×1.6); 8–10P Top 3 (×2 / ×1.6 / ×1.3) speed bonus! (Solo: ≤4s ×2, ≤7s ×1.5)",
+          "ja": "人数で段階強化：2〜3人は1位のみ×2、4〜7人は上位2名(×2/×1.6)、8〜10人は上位3名(×2/×1.6/×1.3)の早押し倍率！（ソロ：4秒×2 / 7秒×1.5）"
         }
       },
       "number_master": {
         "type": "passive",
         "tag": {
-          "zh": "被动 · 极速",
+          "zh": "被动 · 阶梯极速",
           "en": "Passive · Speed",
-          "ja": "パッシブ"
+          "ja": "パッシブ・段階"
         },
         "name": {
           "zh": "脱兔抢跑",
-          "en": "Quick-Draw Guess",
-          "ja": "電光石火の予想"
+          "en": "Quick-Draw Tiers",
+          "ja": "電光石火の段階予想"
         },
         "desc": {
-          "zh": "盲猜阶段全场第 1 个锁定数字，且误差在答案 25% 以内时，额外 +2 分！",
-          "en": "Lock your guess 1st in the room AND land within 25% of the answer for +2 bonus pts!",
-          "ja": "誰よりも早く予想を確定し、正解との誤差25%以内なら追加 +2点！"
+          "zh": "盲猜误差在 25% 内且抢先锁数：2–3人第1(+2)；4–7人前2(+2/+1)；8–10人前3(+3/+2/+1)！",
+          "en": "Lock early AND land within 25%: <4P 1st (+2); 4–7P Top 2 (+2/+1); 8–10P Top 3 (+3/+2/+1)!",
+          "ja": "誤差25%以内で素早く確定：2〜3人は1位(+2)、4〜7人は上位2名(+2/+1)、8〜10人は上位3名(+3/+2/+1)！"
         }
       }
     }
