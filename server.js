@@ -91,7 +91,7 @@ function getLanIps() {
 app.get('/health', (req, res) => {
   res.json({
     ok: true,
-    version: '6.0.0',
+    version: '6.1.0',
     uptime: Math.floor(process.uptime()),
     activeRooms: rooms.size
   });
@@ -636,7 +636,7 @@ function startNumberMaster(room) {
     question: null,
     phaseEndsAt: 0,
     guesses: {},
-    firstGuesserId: null,
+    guessOrder: [],
     betOptions: [],
     bets: {}, // pid -> [optionKey, ...]
     betsByOption: {},
@@ -663,7 +663,7 @@ function nextNumberMasterRound(room) {
   gs.question = pickUnused(pool, room.usedIds.number_master);
   gs.stage = 'GUESSING';
   gs.guesses = {};
-  gs.firstGuesserId = null;
+  gs.guessOrder = [];
   gs.betOptions = [];
   gs.bets = {};
   gs.betsByOption = {};
@@ -831,13 +831,28 @@ function scoreNumberMasterRound(room) {
       }
     }
 
-    // Bunny: first to guess AND within 25%
-    if (heroSkills && p.heroId === 'bunny' && p.id === gs.firstGuesserId && gs.guesses[p.id] !== undefined) {
+    // Bunny: tiered quick-draw guess bonus by room size (<4P / 4-7P / 8-10P), must be within 25%
+    if (heroSkills && p.heroId === 'bunny' && gs.guesses[p.id] !== undefined) {
+      const lockRank = (gs.guessOrder || []).indexOf(p.id) + 1;
+      const roomN = room.players.filter(pl => pl.connected).length;
       const diff = Math.abs(gs.guesses[p.id] - ans);
       const tol25 = ans === 0 ? 0 : Math.abs(ans) * 0.25;
-      if (diff <= tol25) {
-        delta += 2;
-        heroTags.push({ key: 'nm_bunny', val: 2 });
+      if (lockRank >= 1 && diff <= tol25) {
+        let bPts = 0;
+        if (roomN >= 8) {
+          if (lockRank === 1) bPts = 3;
+          else if (lockRank === 2) bPts = 2;
+          else if (lockRank === 3) bPts = 1;
+        } else if (roomN >= 4) {
+          if (lockRank === 1) bPts = 2;
+          else if (lockRank === 2) bPts = 1;
+        } else {
+          if (lockRank === 1) bPts = 2;
+        }
+        if (bPts > 0) {
+          delta += bPts;
+          heroTags.push({ key: 'nm_bunny_tier', val: bPts });
+        }
       }
     }
 
@@ -1270,10 +1285,8 @@ function scoreQuizRound(room) {
   const preFirstIds = new Set(room.players.filter(p => preMaxScore > 0 && p.score === preMaxScore).map(p => p.id));
   const bottomHalfIds = gs.round >= 2 ? getBottomHalfSet(room.players) : new Set();
 
-  // First pass: identify correct players & fastest correct player (Bunny)
-  const correctIds = [];
-  let fastestCorrectId = null;
-  let minTime = Infinity;
+  // First pass: identify correct players in speed order (for Bunny tiers) & count option C pickers (for Cat)
+  const correctRecords = [];
   const optionPicks = [[], [], [], []];
 
   for (const p of room.players) {
@@ -1283,14 +1296,17 @@ function scoreQuizRound(room) {
       if (idx >= 0 && idx <= 3) optionPicks[idx].push(p.id);
     }
     if (picks.includes(correctIdx)) {
-      correctIds.push(p.id);
-      if (ansObj.timeMs < minTime) {
-        minTime = ansObj.timeMs;
-        fastestCorrectId = p.id;
-      }
+      correctRecords.push({ id: p.id, timeMs: ansObj.timeMs });
     }
   }
-  const correctCount = correctIds.length;
+  correctRecords.sort((a, b) => a.timeMs - b.timeMs);
+  const correctRankMap = {};
+  correctRecords.forEach((rec, idx) => { correctRankMap[rec.id] = idx + 1; });
+
+  const correctCount = correctRecords.length;
+  const cPickersCount = optionPicks[2].length;
+  const isCCorrect = (correctIdx === 2);
+  const catTaxBonus = cPickersCount > 0 ? Math.min(180, cPickersCount * (isCCorrect ? 40 : 20)) : 0;
   const breakdown = {};
 
   for (const p of room.players) {
@@ -1315,9 +1331,21 @@ function scoreQuizRound(room) {
         heroTags.push({ key: 'qs_panda_zen', val: 35 });
       } else {
         speedBonus = Math.round(remainRatio * 50);
-        if (heroSkills && p.heroId === 'bunny' && p.id === fastestCorrectId) {
-          speedBonus *= 2;
-          heroTags.push({ key: 'qs_bunny', val: speedBonus });
+        if (heroSkills && p.heroId === 'bunny') {
+          const speedRank = correctRankMap[p.id] || 99;
+          let mult = 1;
+          let tagKey = null;
+          if (speedRank === 1) {
+            mult = 2.0; tagKey = 'qs_bunny_1';
+          } else if (speedRank === 2 && connectedCount >= 4) {
+            mult = 1.6; tagKey = 'qs_bunny_2';
+          } else if (speedRank === 3 && connectedCount >= 8) {
+            mult = 1.3; tagKey = 'qs_bunny_3';
+          }
+          if (tagKey) {
+            speedBonus = Math.round(speedBonus * mult);
+            heroTags.push({ key: tagKey, val: speedBonus });
+          }
         }
       }
 
@@ -1332,9 +1360,9 @@ function scoreQuizRound(room) {
       let pts = 100 + speedBonus + streakBonus + flatExtra;
 
       if (heroSkills) {
-        if (p.heroId === 'cat' && picks.includes(2)) {
-          pts += 80;
-          heroTags.push({ key: 'qs_cat', val: 80 });
+        if (p.heroId === 'cat' && catTaxBonus > 0) {
+          pts += catTaxBonus;
+          heroTags.push({ key: isCCorrect ? 'qs_cat_hit' : 'qs_cat_tax', val: catTaxBonus });
         }
         if (p.heroId === 'shiba' && correctCount >= Math.ceil(connectedCount / 2)) {
           pts += 45;
@@ -1395,6 +1423,11 @@ function scoreQuizRound(room) {
         gs.streaks[p.id] = 0;
       }
 
+      if (heroSkills && p.heroId === 'cat' && catTaxBonus > 0) {
+        p.score += catTaxBonus;
+        pts += catTaxBonus;
+        heroTags.push({ key: isCCorrect ? 'qs_cat_hit' : 'qs_cat_tax', val: catTaxBonus });
+      }
       if (heroSkills && p.heroId === 'dino' && hs.meteorActive) {
         const loss = Math.min(p.score, 100);
         p.score -= loss;
@@ -1853,7 +1886,7 @@ io.on('connection', (socket) => {
     if (!Number.isFinite(num)) return;
 
     if (room.gameState.guesses[meta.playerId] === undefined) {
-      if (!room.gameState.firstGuesserId) room.gameState.firstGuesserId = meta.playerId;
+      room.gameState.guessOrder.push(meta.playerId);
       room.gameState.guesses[meta.playerId] = num;
     }
     const connected = room.players.filter(p => p.connected);
@@ -2198,7 +2231,7 @@ server.listen(PORT, '0.0.0.0', () => {
   const ips = getLanIps();
   const wb = DATA.word_bomb;
   console.log('\n=============================================================');
-  console.log('  🎲 Party Box v6 破冰桌游 (12英雄技能 + 764题库) 已启动!');
+  console.log('  🎲 Party Box v6.1 破冰桌游 (12英雄技能 + 764题库) 已启动!');
   console.log('=============================================================');
   console.log(`  Port: ${PORT}  |  Health: /health`);
   console.log(`  本机访问 / Local:   http://localhost:${PORT}`);

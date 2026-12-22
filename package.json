@@ -1,6 +1,6 @@
 {
   "name": "party-box",
-  "version": "6.0.0",
+  "version": "6.1.0",
   "description": "破冰桌游 Party Box v6 - 12英雄大图技能模式 + 764三语大题库",
   "main": "server.js",
   "engines": {
