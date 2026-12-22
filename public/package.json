@@ -1,0 +1,17 @@
+{
+  "name": "party-box",
+  "version": "5.0.0",
+  "description": "破冰桌游 Party Box v5 - 764组超级三语题库 + 智力积分赛单人模式",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.7.5"
+  }
+}
