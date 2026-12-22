@@ -1,7 +1,7 @@
 {
   "name": "party-box",
-  "version": "5.0.0",
-  "description": "破冰桌游 Party Box v5 - 764组超级三语题库 + 智力积分赛单人模式",
+  "version": "6.0.0",
+  "description": "破冰桌游 Party Box v6 - 12英雄大图技能模式 + 764三语大题库",
   "main": "server.js",
   "engines": {
     "node": ">=18.0.0"

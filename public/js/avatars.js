@@ -195,5 +195,11 @@ window.Avatars = (() => {
     return LIST[Math.floor(Math.random() * LIST.length)];
   }
 
-  return { LIST, normalizeId, render, renderPlainEmoji, randomItem };
+  function getRawSvg(raw) {
+    const id = normalizeId(raw);
+    const full = SVGS[id] || SVGS.fox;
+    return full.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  }
+
+  return { LIST, normalizeId, render, renderPlainEmoji, randomItem, getRawSvg };
 })();

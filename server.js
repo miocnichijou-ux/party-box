@@ -19,8 +19,9 @@ const io = new Server(server, {
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Load all 5 trilingual datasets
+// Load all 5 trilingual datasets + 12 heroes
 const DATA = {
+  heroes: JSON.parse(fs.readFileSync(path.join(__dirname, 'data/heroes.json'), 'utf8')),
   undercover: JSON.parse(fs.readFileSync(path.join(__dirname, 'data/undercover.json'), 'utf8')),
   number_master: JSON.parse(fs.readFileSync(path.join(__dirname, 'data/number_master.json'), 'utf8')),
   word_bomb: JSON.parse(fs.readFileSync(path.join(__dirname, 'data/word_bomb.json'), 'utf8')),
@@ -28,8 +29,39 @@ const DATA = {
   quiz_show: JSON.parse(fs.readFileSync(path.join(__dirname, 'data/quiz_show.json'), 'utf8'))
 };
 
+const HERO_BY_ID = {};
+const HERO_EMOJI_MAP = {};
+DATA.heroes.forEach(h => {
+  HERO_BY_ID[h.id] = h;
+  HERO_EMOJI_MAP[h.emoji] = h.id;
+});
+const HERO_IDS = DATA.heroes.map(h => h.id);
+
+function normalizeHeroId(raw) {
+  if (!raw) return 'fox';
+  if (HERO_BY_ID[raw]) return raw;
+  if (HERO_EMOJI_MAP[raw]) return HERO_EMOJI_MAP[raw];
+  return 'fox';
+}
+
+function getHeroName(heroId, lang = 'zh') {
+  const h = HERO_BY_ID[normalizeHeroId(heroId)] || DATA.heroes[0];
+  return h.name[lang] || h.name.en;
+}
+
+function pickAvailableHero(room, preferredRaw, excludePlayerId = null) {
+  const taken = new Set(
+    room.players.filter(p => p.id !== excludePlayerId).map(p => p.heroId)
+  );
+  const pref = normalizeHeroId(preferredRaw);
+  if (!taken.has(pref)) return pref;
+  for (const id of HERO_IDS) {
+    if (!taken.has(id)) return id;
+  }
+  return pref;
+}
+
 const ALL_GAMES = ['undercover', 'number_master', 'word_bomb', 'wavelength', 'quiz_show'];
-const QUIZ_CATS = ['anime', 'games', 'movies', 'celebs', 'music', 'geo'];
 
 // ==========================================
 // NETWORK, HEALTH & UTILITY HELPERS
@@ -59,7 +91,7 @@ function getLanIps() {
 app.get('/health', (req, res) => {
   res.json({
     ok: true,
-    version: '5.0.0',
+    version: '6.0.0',
     uptime: Math.floor(process.uptime()),
     activeRooms: rooms.size
   });
@@ -104,6 +136,33 @@ app.get('/api/covers', (req, res) => {
   res.json(result);
 });
 
+app.get('/api/heroes/art', (req, res) => {
+  const exts = ['png', 'jpg', 'jpeg', 'webp'];
+  const result = {};
+  for (const hid of HERO_IDS) {
+    for (const ext of exts) {
+      const p = path.join(__dirname, 'public', 'assets', 'heroes', `${hid}.${ext}`);
+      if (fs.existsSync(p)) {
+        result[hid] = `/assets/heroes/${hid}.${ext}`;
+        break;
+      }
+    }
+  }
+  res.json(result);
+});
+
+app.get('/api/room/:code/heroes', (req, res) => {
+  const code = String(req.params.code || '').trim().toUpperCase();
+  const room = rooms.get(code);
+  if (!room) return res.json({ ok: false, takenHeroes: [] });
+  res.json({
+    ok: true,
+    gameType: room.gameType,
+    phase: room.phase,
+    heroSkills: room.settings?.heroSkills !== false,
+    takenHeroes: room.players.map(p => p.heroId)
+  });
+});
 
 app.get('/api/quiz/solo', (req, res) => {
   const rawCats = String(req.query.categories || 'all')
@@ -170,10 +229,10 @@ function generateRoomCode() {
 
 function defaultSettings(gameType) {
   if (gameType === 'undercover') return { undercoverCount: 'auto', mrWhite: 0, category: 'all' };
-  if (gameType === 'number_master') return { rounds: 6, guessTime: 25, betting: true, category: 'all' };
+  if (gameType === 'number_master') return { rounds: 6, guessTime: 25, betting: true, heroSkills: true, category: 'all' };
   if (gameType === 'word_bomb') return { mode: 'category', trapMode: 'player_trap', turnTime: 10, rounds: 5 };
   if (gameType === 'wavelength') return { rounds: 6, category: 'all' };
-  if (gameType === 'quiz_show') return { rounds: 10, answerTime: 18, doubleCard: true, finalDouble: true, categories: ['all'] };
+  if (gameType === 'quiz_show') return { rounds: 10, answerTime: 18, doubleCard: true, finalDouble: true, heroSkills: true, categories: ['all'] };
   return {};
 }
 
@@ -233,6 +292,18 @@ function pickUnused(pool, usedSet) {
   return chosen.item;
 }
 
+function getBottomHalfSet(players) {
+  if (players.length < 2) return new Set();
+  const sorted = [...players].sort((a, b) => b.score - a.score);
+  const topScore = sorted[0].score;
+  const cutIdx = Math.floor(sorted.length / 2);
+  const res = new Set();
+  for (let i = cutIdx; i < sorted.length; i++) {
+    if (sorted[i].score < topScore) res.add(sorted[i].id);
+  }
+  return res;
+}
+
 // ==========================================
 // STATE SANITIZATION & BROADCAST
 // ==========================================
@@ -246,8 +317,9 @@ function buildClientState(room, viewerId) {
     serverNow: Date.now(),
     players: room.players.map(p => ({
       id: p.id,
+      heroId: p.heroId,
       name: p.name,
-      avatar: p.avatar,
+      avatar: p.heroId,
       color: p.color,
       lang: p.lang || 'zh',
       connected: p.connected,
@@ -286,10 +358,13 @@ function buildClientState(room, viewerId) {
     };
   } else if (room.gameType === 'number_master') {
     const isResult = gs.stage === 'ROUND_RESULT' || gs.stage === 'GAME_OVER';
+    const myBets = gs.bets[viewerId] || [];
+    const myHs = gs.heroState?.[viewerId] || {};
     base.gameState = {
       stage: gs.stage,
       round: gs.round,
       totalRounds: gs.totalRounds,
+      heroSkills: Boolean(gs.heroSkills),
       question: {
         cat: gs.question.cat,
         q_zh: gs.question.q_zh, q_en: gs.question.q_en, q_ja: gs.question.q_ja,
@@ -299,8 +374,20 @@ function buildClientState(room, viewerId) {
       submittedGuessIds: Object.keys(gs.guesses),
       myGuess: gs.guesses[viewerId] !== undefined ? gs.guesses[viewerId] : null,
       betOptions: gs.stage === 'BETTING' || isResult ? gs.betOptions : [],
-      submittedBetIds: Object.keys(gs.bets),
-      myBet: gs.bets[viewerId] !== undefined ? gs.bets[viewerId] : null,
+      submittedBetIds: Object.keys(gs.bets).filter(pid => {
+        const hs = gs.heroState?.[pid];
+        const needed = (gs.heroSkills && hs?.doubleBetActive) ? 2 : 1;
+        return (gs.bets[pid] || []).length >= needed;
+      }),
+      myBets,
+      myBet: myBets.length ? myBets[0] : null,
+      myHeroState: {
+        charges: myHs.charges ?? 0,
+        peeked: myHs.peeked || null,
+        doubleBetActive: Boolean(myHs.doubleBetActive),
+        allInActive: Boolean(myHs.allInActive),
+        betStreak: myHs.betStreak || 0
+      },
       betsByOption: isResult ? gs.betsByOption : null,
       result: isResult ? gs.roundResult : null,
       awards: gs.stage === 'GAME_OVER' ? gs.awards : null
@@ -349,10 +436,15 @@ function buildClientState(room, viewerId) {
   } else if (room.gameType === 'quiz_show') {
     const isReveal = gs.stage === 'ANSWER_REVEAL' || gs.stage === 'GAME_OVER';
     const isQuestion = gs.stage === 'QUESTION' || isReveal;
+    const myHs = gs.heroState?.[viewerId] || {};
+    const myAns = gs.answers[viewerId];
+    const myDoubleLeft = gs.doubleCardsLeft?.[viewerId] || 0;
+
     base.gameState = {
       stage: gs.stage,
       round: gs.round,
       totalRounds: gs.totalRounds,
+      heroSkills: Boolean(gs.heroSkills),
       isFinalDouble: gs.isFinalDouble,
       category: gs.currentQ ? gs.currentQ.cat : 'anime',
       question: isQuestion && gs.currentQ ? {
@@ -362,11 +454,23 @@ function buildClientState(room, viewerId) {
       } : null,
       phaseEndsAt: gs.phaseEndsAt,
       phaseDuration: gs.phaseDuration,
-      canUseDouble: Boolean(room.settings.doubleCard && !gs.doubleUsed[viewerId]),
+      doubleCardsLeft: myDoubleLeft,
+      canUseDouble: Boolean(myDoubleLeft > 0 && !gs.doubleActive[viewerId]),
       myDoubleActive: Boolean(gs.doubleActive[viewerId]),
       doubleActiveIds: Object.keys(gs.doubleActive).filter(id => gs.doubleActive[id]),
-      answeredIds: Object.keys(gs.answers),
-      myAnswer: gs.answers[viewerId] ? gs.answers[viewerId].optIdx : null,
+      answeredIds: Object.keys(gs.answers).filter(id => gs.answers[id]?.locked),
+      myPicks: myAns ? myAns.picks : [],
+      myLocked: Boolean(myAns && myAns.locked),
+      myAnswer: (myAns && myAns.picks.length) ? myAns.picks[0] : null,
+      myHeroState: {
+        cd: myHs.cd ?? 0,
+        charges: myHs.charges ?? 0,
+        shieldLeft: myHs.shieldLeft ?? 0,
+        eliminatedOpt: myHs.eliminatedOpt !== undefined ? myHs.eliminatedOpt : null,
+        twinActive: Boolean(myHs.twinActive),
+        meteorActive: Boolean(myHs.meteorActive),
+        comebackGranted: Boolean(myHs.comebackGranted)
+      },
       streaks: gs.streaks,
       reveal: isReveal ? gs.roundResult : null,
       awards: gs.stage === 'GAME_OVER' ? gs.awards : null
@@ -505,21 +609,36 @@ function tallyUndercoverVotes(room) {
 }
 
 // ==========================================
-// GAME 2: NUMBER MASTER ENGINE
+// GAME 2: NUMBER MASTER ENGINE (With 12 Hero Skills!)
 // ==========================================
 function startNumberMaster(room) {
   clearRoomTimer(room);
   room.players.forEach(p => { p.score = 0; });
   room.phase = 'PLAYING';
+  const heroSkills = room.settings.heroSkills !== false;
+  const heroState = {};
+  room.players.forEach(p => {
+    heroState[p.id] = {
+      charges: (p.heroId === 'fox' || p.heroId === 'octopus') ? 2 : (p.heroId === 'dino' ? 1 : 0),
+      peeked: null,
+      doubleBetActive: false,
+      allInActive: false,
+      betStreak: 0
+    };
+  });
+
   room.gameState = {
     stage: 'GUESSING',
     round: 0,
     totalRounds: Number(room.settings.rounds) || 6,
+    heroSkills,
+    heroState,
     question: null,
     phaseEndsAt: 0,
     guesses: {},
+    firstGuesserId: null,
     betOptions: [],
-    bets: {},
+    bets: {}, // pid -> [optionKey, ...]
     betsByOption: {},
     roundResult: null,
     stats: {},
@@ -544,10 +663,21 @@ function nextNumberMasterRound(room) {
   gs.question = pickUnused(pool, room.usedIds.number_master);
   gs.stage = 'GUESSING';
   gs.guesses = {};
+  gs.firstGuesserId = null;
   gs.betOptions = [];
   gs.bets = {};
   gs.betsByOption = {};
   gs.roundResult = null;
+
+  // Reset per-round hero flags
+  for (const p of room.players) {
+    if (!gs.heroState[p.id]) {
+      gs.heroState[p.id] = { charges: 0, peeked: null, doubleBetActive: false, allInActive: false, betStreak: 0 };
+    }
+    gs.heroState[p.id].peeked = null;
+    gs.heroState[p.id].doubleBetActive = false;
+    gs.heroState[p.id].allInActive = false;
+  }
 
   const durationMs = (Number(room.settings.guessTime) || 25) * 1000;
   gs.phaseEndsAt = Date.now() + durationMs;
@@ -574,7 +704,7 @@ function finishNumberMasterGuessing(room) {
 
   if (room.settings.betting && sortedVals.length > 0) {
     gs.stage = 'BETTING';
-    const betMs = 18000;
+    const betMs = 20000;
     gs.phaseEndsAt = Date.now() + betMs;
     broadcastRoom(room);
     room.timer = setTimeout(() => scoreNumberMasterRound(room), betMs + 300);
@@ -589,6 +719,9 @@ function scoreNumberMasterRound(room) {
   if (!gs || (gs.stage !== 'BETTING' && gs.stage !== 'GUESSING')) return;
 
   const ans = gs.question.answer;
+  const heroSkills = Boolean(gs.heroSkills);
+  const bottomHalfIds = gs.round >= 2 ? getBottomHalfSet(room.players) : new Set();
+
   const guessEntries = Object.entries(gs.guesses).map(([pid, val]) => ({
     playerId: pid, value: val, diff: Math.abs(val - ans)
   }));
@@ -597,47 +730,157 @@ function scoreNumberMasterRound(room) {
   for (const g of guessEntries) if (g.diff < minDiff) minDiff = g.diff;
   const closestIds = guessEntries.filter(g => g.diff === minDiff).map(g => g.playerId);
 
-  const bullseyeThreshold = ans === 0 ? 0 : Math.abs(ans) * 0.05;
-  const bullseyeIds = guessEntries.filter(g => g.diff <= bullseyeThreshold).map(g => g.playerId);
+  // Bullseye (Panda widens 5% -> 12%!)
+  const bullseyeIds = [];
+  const pandaWideIds = new Set();
+  for (const g of guessEntries) {
+    const pl = room.players.find(p => p.id === g.playerId);
+    const stdTol = ans === 0 ? 0 : Math.abs(ans) * 0.05;
+    const isPanda = heroSkills && pl?.heroId === 'panda';
+    const tol = isPanda ? (ans === 0 ? 0 : Math.abs(ans) * 0.12) : stdTol;
+    if (g.diff <= tol) {
+      bullseyeIds.push(g.playerId);
+      if (isPanda && g.diff > stdTol) pandaWideIds.add(g.playerId);
+    }
+  }
+
+  // Penguin: only guesser who did not go over (<= ans) when >= 2 guessers
+  const underGuessers = guessEntries.filter(g => g.value <= ans);
+  const onlyUnderPlayerId = (guessEntries.length >= 2 && underGuessers.length === 1) ? underGuessers[0].playerId : null;
 
   const underOrEqual = gs.betOptions
     .filter(opt => opt.value !== null && opt.value <= ans)
     .sort((a, b) => b.value - a.value);
-  const winningBetKey = underOrEqual.length > 0 ? underOrEqual[0].key : 'ALL_TOO_HIGH';
+  const winningOpt = underOrEqual.length > 0 ? underOrEqual[0] : gs.betOptions[0];
+  const winningBetKey = winningOpt ? winningOpt.key : 'ALL_TOO_HIGH';
+  const winningGuesserIds = winningOpt ? (winningOpt.guesserIds || []) : [];
 
+  // Aggregate bets (supports Octopus 2-card bets!)
   const betsByOption = {};
-  for (const [pid, key] of Object.entries(gs.bets)) {
-    if (!betsByOption[key]) betsByOption[key] = [];
-    betsByOption[key].push(pid);
+  const betWinners = [];
+  let totalBettors = 0;
+  for (const [pid, keys] of Object.entries(gs.bets)) {
+    const arr = Array.isArray(keys) ? keys : [keys];
+    if (arr.length > 0) totalBettors++;
+    for (const k of arr) {
+      if (!betsByOption[k]) betsByOption[k] = [];
+      betsByOption[k].push(pid);
+    }
+    if (arr.includes(winningBetKey)) betWinners.push(pid);
   }
   gs.betsByOption = betsByOption;
 
-  const betWinners = betsByOption[winningBetKey] || [];
-  const totalBettors = Object.keys(gs.bets).length;
   const isSoloBet = betWinners.length === 1 && totalBettors >= 2;
 
   const breakdown = {};
   for (const p of room.players) {
+    const hs = gs.heroState[p.id] || {};
     let delta = 0;
     const badges = [];
-    if (closestIds.includes(p.id)) {
+    const heroTags = [];
+
+    const isClosest = closestIds.includes(p.id);
+    const isBullseye = bullseyeIds.includes(p.id);
+    const wonBet = betWinners.includes(p.id);
+    const placedAnyBet = Array.isArray(gs.bets[p.id]) && gs.bets[p.id].length > 0;
+
+    if (isClosest) {
       delta += 3; badges.push('closest');
       if (gs.stats[p.id]) gs.stats[p.id].closestCount++;
     }
-    if (bullseyeIds.includes(p.id)) {
+    if (isBullseye) {
       delta += 2; badges.push('bullseye');
       if (gs.stats[p.id]) gs.stats[p.id].bullseyeCount++;
+      if (pandaWideIds.has(p.id)) heroTags.push({ key: 'nm_panda', val: 2 });
     }
-    if (betWinners.includes(p.id)) {
-      delta += 2; badges.push('bet_win');
+
+    if (wonBet) {
+      if (heroSkills && p.heroId === 'dino' && hs.allInActive) {
+        delta += 5;
+        heroTags.push({ key: 'nm_dino_hit', val: 5 });
+      } else {
+        delta += 2;
+        badges.push('bet_win');
+      }
       if (gs.stats[p.id]) gs.stats[p.id].betWins++;
       if (isSoloBet) { delta += 2; badges.push('solo_bet'); }
+
+      if (heroSkills && p.heroId === 'octopus' && hs.doubleBetActive && (gs.bets[p.id] || []).length >= 2) {
+        heroTags.push({ key: 'nm_octopus', val: 0 });
+      }
+      if (heroSkills && p.heroId === 'cat' && winningBetKey !== 'ALL_TOO_HIGH' && !winningGuesserIds.includes(p.id)) {
+        delta += 1;
+        heroTags.push({ key: 'nm_cat', val: 1 });
+      }
+      if (heroSkills && p.heroId === 'shiba' && betWinners.length >= 2) {
+        delta += 1;
+        heroTags.push({ key: 'nm_shiba', val: 1 });
+      }
+      if (heroSkills && p.heroId === 'unicorn') {
+        hs.betStreak = (hs.betStreak || 0) + 1;
+        if (hs.betStreak >= 2) {
+          delta += 2;
+          heroTags.push({ key: 'nm_unicorn', val: 2 });
+        }
+      }
+    } else {
+      if (hs.betStreak) hs.betStreak = 0;
+      if (heroSkills && p.heroId === 'dino' && hs.allInActive && placedAnyBet) {
+        delta -= 2;
+        heroTags.push({ key: 'nm_dino_miss', val: -2 });
+      }
     }
-    p.score += delta;
+
+    // Bunny: first to guess AND within 25%
+    if (heroSkills && p.heroId === 'bunny' && p.id === gs.firstGuesserId && gs.guesses[p.id] !== undefined) {
+      const diff = Math.abs(gs.guesses[p.id] - ans);
+      const tol25 = ans === 0 ? 0 : Math.abs(ans) * 0.25;
+      if (diff <= tol25) {
+        delta += 2;
+        heroTags.push({ key: 'nm_bunny', val: 2 });
+      }
+    }
+
+    // Penguin: won ALL_TOO_HIGH or sole non-over guesser
+    if (heroSkills && p.heroId === 'penguin') {
+      if ((wonBet && winningBetKey === 'ALL_TOO_HIGH') || p.id === onlyUnderPlayerId) {
+        delta += 2;
+        heroTags.push({ key: 'nm_penguin', val: 2 });
+      }
+    }
+
+    // Bear: bottom half comeback on Closest or Bet Win
+    if (heroSkills && p.heroId === 'bear' && bottomHalfIds.has(p.id) && (isClosest || wonBet)) {
+      delta += 2;
+      heroTags.push({ key: 'nm_bear', val: 2 });
+    }
+
+    // Lion: King's Tax when others win on Lion's guess card
+    if (heroSkills && p.heroId === 'lion' && winningBetKey !== 'ALL_TOO_HIGH' && winningGuesserIds.includes(p.id)) {
+      const otherWinners = betWinners.filter(bid => bid !== p.id).length;
+      const tax = Math.min(3, otherWinners);
+      if (tax > 0) {
+        delta += tax;
+        heroTags.push({ key: 'nm_lion', val: tax });
+      }
+    }
+
+    // Frog: even round bonus (+1 if scored positive)
+    if (heroSkills && p.heroId === 'frog' && gs.round % 2 === 0 && delta > 0) {
+      delta += 1;
+      heroTags.push({ key: 'nm_frog', val: 1 });
+    }
+
+    const oldScore = p.score;
+    p.score = Math.max(0, p.score + delta);
+    const actualDelta = p.score - oldScore;
+
     breakdown[p.id] = {
       guess: gs.guesses[p.id] !== undefined ? gs.guesses[p.id] : null,
-      bet: gs.bets[p.id] || null,
-      delta, badges
+      bets: gs.bets[p.id] || [],
+      delta: actualDelta,
+      badges,
+      heroTags
     };
   }
 
@@ -830,7 +1073,7 @@ function nextWavelengthRound(room, rerollOnly = false) {
     if (filtered.length) pool = filtered;
   }
   gs.spectrum = pickUnused(pool, room.usedIds.wavelength);
-  gs.target = 10 + Math.floor(Math.random() * 81); // 10..90 so 4/3/2 zones always fit neatly on dial!
+  gs.target = 10 + Math.floor(Math.random() * 81);
   gs.clue = '';
   gs.guesses = {};
   gs.roundResult = null;
@@ -863,7 +1106,6 @@ function scoreWavelengthRound(room) {
     breakdown[p.id] = { guess: val, diff, pts, zone };
   }
 
-  // Psychic reward based on how well their clue resonated!
   let psychicPts = 0;
   if (bestGuesserPts === 4) psychicPts = 3;
   else if (bestGuesserPts === 3) psychicPts = 2;
@@ -896,34 +1138,53 @@ function finalizeWavelength(room) {
 }
 
 // ==========================================
-// GAME 5: QUIZ SHOW ENGINE (智力积分赛)
+// GAME 5: QUIZ SHOW ENGINE (With 12 Hero Skills!)
 // ==========================================
 function startQuizShow(room) {
   clearRoomTimer(room);
   room.players.forEach(p => { p.score = 0; });
   room.phase = 'PLAYING';
+  const heroSkills = room.settings.heroSkills !== false;
+  const heroState = {};
+  const doubleCardsLeft = {};
+  const streaks = {};
+  const stats = {};
+
+  room.players.forEach(p => {
+    doubleCardsLeft[p.id] = room.settings.doubleCard ? 1 : 0;
+    streaks[p.id] = 0;
+    stats[p.id] = { correct: 0, maxStreak: 0, speedBonusSum: 0 };
+    heroState[p.id] = {
+      cd: 0,
+      charges: p.heroId === 'octopus' ? 2 : (p.heroId === 'dino' ? 1 : 0),
+      shieldLeft: p.heroId === 'panda' ? 1 : 0,
+      eliminatedOpt: null,
+      twinActive: false,
+      meteorActive: false,
+      hadBeenFirst: false,
+      comebackGranted: false
+    };
+  });
+
   room.gameState = {
     stage: 'CATEGORY_PREVIEW',
     round: 0,
     totalRounds: Number(room.settings.rounds) || 10,
+    heroSkills,
+    heroState,
     isFinalDouble: false,
     currentQ: null,
     phaseEndsAt: 0,
     phaseDuration: 5,
     questionStartedAt: 0,
-    doubleUsed: {},
+    doubleCardsLeft,
     doubleActive: {},
-    answers: {},
-    streaks: {},
-    stats: {},
+    answers: {}, // pid -> { picks: [], locked: bool, timeMs }
+    streaks,
+    stats,
     roundResult: null,
     awards: null
   };
-  room.players.forEach(p => {
-    room.gameState.doubleUsed[p.id] = false;
-    room.gameState.streaks[p.id] = 0;
-    room.gameState.stats[p.id] = { correct: 0, maxStreak: 0, speedBonusSum: 0 };
-  });
   nextQuizShowRound(room);
 }
 
@@ -936,6 +1197,16 @@ function nextQuizShowRound(room) {
   gs.answers = {};
   gs.roundResult = null;
 
+  // Tick cooldowns & reset per-round hero flags
+  for (const p of room.players) {
+    const hs = gs.heroState[p.id];
+    if (!hs) continue;
+    if (hs.cd > 0) hs.cd -= 1;
+    hs.eliminatedOpt = null;
+    hs.twinActive = false;
+    hs.meteorActive = false;
+  }
+
   const selectedCats = Array.isArray(room.settings.categories) ? room.settings.categories : ['all'];
   let pool = DATA.quiz_show;
   if (!selectedCats.includes('all') && selectedCats.length > 0) {
@@ -944,7 +1215,6 @@ function nextQuizShowRound(room) {
   }
 
   const raw = pickUnused(pool, room.usedIds.quiz_show);
-  // Shuffle the 4 options identically across zh/en/ja!
   const perm = shuffle([0, 1, 2, 3]);
   const correctIdx = perm.indexOf(raw.ans);
 
@@ -958,9 +1228,9 @@ function nextQuizShowRound(room) {
     note_zh: raw.note_zh, note_en: raw.note_en, note_ja: raw.note_ja
   };
 
-  // If doubleCard is enabled and at least one player still has a double card (or it's final round hype), show Category Preview for 5.5s
-  const anyoneHasDouble = room.settings.doubleCard && room.players.some(p => p.connected && !gs.doubleUsed[p.id]);
-  if (anyoneHasDouble || gs.isFinalDouble) {
+  const anyoneHasDouble = room.players.some(p => p.connected && (gs.doubleCardsLeft[p.id] || 0) > 0);
+  const anyDinoReady = gs.heroSkills && room.players.some(p => p.connected && p.heroId === 'dino' && (gs.heroState[p.id]?.charges || 0) > 0);
+  if (anyoneHasDouble || anyDinoReady || gs.isFinalDouble) {
     gs.stage = 'CATEGORY_PREVIEW';
     gs.phaseDuration = 6;
     gs.phaseEndsAt = Date.now() + 6000;
@@ -991,24 +1261,121 @@ function scoreQuizRound(room) {
 
   const totalMs = (gs.phaseDuration || 18) * 1000;
   const correctIdx = gs.currentQ.correctIdx;
-  const breakdown = {};
+  const heroSkills = Boolean(gs.heroSkills);
+  const connectedPlayers = room.players.filter(p => p.connected);
+  const connectedCount = Math.max(1, connectedPlayers.length);
+
+  // Pre-round ranking snapshots for Lion & Bear
+  const preMaxScore = Math.max(0, ...room.players.map(p => p.score));
+  const preFirstIds = new Set(room.players.filter(p => preMaxScore > 0 && p.score === preMaxScore).map(p => p.id));
+  const bottomHalfIds = gs.round >= 2 ? getBottomHalfSet(room.players) : new Set();
+
+  // First pass: identify correct players & fastest correct player (Bunny)
+  const correctIds = [];
+  let fastestCorrectId = null;
+  let minTime = Infinity;
   const optionPicks = [[], [], [], []];
 
   for (const p of room.players) {
     const ansObj = gs.answers[p.id];
-    const usedDouble = Boolean(gs.doubleActive[p.id]);
-    if (ansObj && ansObj.optIdx >= 0 && ansObj.optIdx <= 3) {
-      optionPicks[ansObj.optIdx].push(p.id);
+    const picks = ansObj ? ansObj.picks : [];
+    for (const idx of picks) {
+      if (idx >= 0 && idx <= 3) optionPicks[idx].push(p.id);
     }
+    if (picks.includes(correctIdx)) {
+      correctIds.push(p.id);
+      if (ansObj.timeMs < minTime) {
+        minTime = ansObj.timeMs;
+        fastestCorrectId = p.id;
+      }
+    }
+  }
+  const correctCount = correctIds.length;
+  const breakdown = {};
 
-    if (ansObj && ansObj.optIdx === correctIdx) {
+  for (const p of room.players) {
+    const ansObj = gs.answers[p.id];
+    const picks = ansObj ? ansObj.picks : [];
+    const usedDouble = Boolean(gs.doubleActive[p.id]);
+    const hs = gs.heroState[p.id] || {};
+    const heroTags = [];
+    const isCorrect = picks.includes(correctIdx);
+
+    if (isCorrect) {
       gs.streaks[p.id] = (gs.streaks[p.id] || 0) + 1;
       const streak = gs.streaks[p.id];
       const elapsed = Math.max(0, ansObj.timeMs - gs.questionStartedAt);
       const remainRatio = Math.max(0, Math.min(1, 1 - elapsed / totalMs));
-      const speedBonus = Math.round(remainRatio * 50);
-      const streakBonus = streak >= 2 ? Math.min(streak - 1, 3) * 25 : 0;
-      let pts = 100 + speedBonus + streakBonus;
+
+      let speedBonus = 0;
+      let flatExtra = 0;
+
+      if (heroSkills && p.heroId === 'panda') {
+        flatExtra += 35;
+        heroTags.push({ key: 'qs_panda_zen', val: 35 });
+      } else {
+        speedBonus = Math.round(remainRatio * 50);
+        if (heroSkills && p.heroId === 'bunny' && p.id === fastestCorrectId) {
+          speedBonus *= 2;
+          heroTags.push({ key: 'qs_bunny', val: speedBonus });
+        }
+      }
+
+      let streakBonus = 0;
+      if (heroSkills && p.heroId === 'unicorn' && streak >= 3) {
+        streakBonus = (streak - 1) * 35;
+        heroTags.push({ key: 'qs_unicorn', val: streakBonus });
+      } else if (streak >= 2) {
+        streakBonus = Math.min(streak - 1, 3) * 25;
+      }
+
+      let pts = 100 + speedBonus + streakBonus + flatExtra;
+
+      if (heroSkills) {
+        if (p.heroId === 'cat' && picks.includes(2)) {
+          pts += 80;
+          heroTags.push({ key: 'qs_cat', val: 80 });
+        }
+        if (p.heroId === 'shiba' && correctCount >= Math.ceil(connectedCount / 2)) {
+          pts += 45;
+          heroTags.push({ key: 'qs_shiba', val: 45 });
+        }
+        if (p.heroId === 'penguin') {
+          if (correctCount === 1 && connectedCount >= 2) {
+            pts += 140;
+            heroTags.push({ key: 'qs_penguin_solo', val: 140 });
+          } else if (correctCount < connectedCount / 2) {
+            pts += 75;
+            heroTags.push({ key: 'qs_penguin_cold', val: 75 });
+          }
+        }
+        if (p.heroId === 'bear' && bottomHalfIds.has(p.id)) {
+          pts += 65;
+          heroTags.push({ key: 'qs_bear', val: 65 });
+        }
+        if (p.heroId === 'lion' && preFirstIds.has(p.id)) {
+          pts += 25;
+          heroTags.push({ key: 'qs_lion_crown', val: 25 });
+        }
+        if (p.heroId === 'octopus' && hs.twinActive && picks.length >= 2) {
+          pts = Math.round(pts * 0.85);
+          heroTags.push({ key: 'qs_octopus', val: 85 });
+        }
+        if (p.heroId === 'frog') {
+          if (gs.round % 2 === 0) {
+            pts = Math.round(pts * 1.35);
+            heroTags.push({ key: 'qs_frog_up', val: 135 });
+          } else {
+            pts = Math.round(pts * 0.85);
+            heroTags.push({ key: 'qs_frog_down', val: 85 });
+          }
+        }
+        if (p.heroId === 'dino' && hs.meteorActive) {
+          pts *= 3;
+          heroTags.push({ key: 'qs_dino_hit', val: 3 });
+        }
+      }
+
       if (usedDouble) pts *= 2;
       if (gs.isFinalDouble) pts *= 2;
 
@@ -1018,10 +1385,40 @@ function scoreQuizRound(room) {
         if (streak > gs.stats[p.id].maxStreak) gs.stats[p.id].maxStreak = streak;
         gs.stats[p.id].speedBonusSum += speedBonus;
       }
-      breakdown[p.id] = { optIdx: ansObj.optIdx, correct: true, pts, speedBonus, streak, usedDouble };
+      breakdown[p.id] = { optIdx: picks[0] ?? null, picks, correct: true, pts, speedBonus, streak, usedDouble, heroTags };
     } else {
-      gs.streaks[p.id] = 0;
-      breakdown[p.id] = { optIdx: ansObj ? ansObj.optIdx : null, correct: false, pts: 0, speedBonus: 0, streak: 0, usedDouble };
+      let pts = 0;
+      if (heroSkills && p.heroId === 'panda' && (gs.streaks[p.id] || 0) > 0 && (hs.shieldLeft || 0) > 0) {
+        hs.shieldLeft -= 1;
+        heroTags.push({ key: 'qs_panda_shield', val: 0 });
+      } else {
+        gs.streaks[p.id] = 0;
+      }
+
+      if (heroSkills && p.heroId === 'dino' && hs.meteorActive) {
+        const loss = Math.min(p.score, 100);
+        p.score -= loss;
+        pts = -loss;
+        heroTags.push({ key: 'qs_dino_miss', val: -loss });
+      }
+      breakdown[p.id] = { optIdx: picks[0] ?? null, picks, correct: false, pts, speedBonus: 0, streak: gs.streaks[p.id], usedDouble, heroTags };
+    }
+  }
+
+  // Post-round Lion Comeback Check (if Lion was #1 previously and just fell off #1 -> +1 free x2 card!)
+  if (heroSkills) {
+    const postMaxScore = Math.max(0, ...room.players.map(p => p.score));
+    for (const p of room.players) {
+      if (p.heroId !== 'lion') continue;
+      const hs = gs.heroState[p.id];
+      if (!hs) continue;
+      if (postMaxScore > 0 && p.score === postMaxScore) {
+        hs.hadBeenFirst = true;
+      } else if (hs.hadBeenFirst && !hs.comebackGranted && p.score < postMaxScore) {
+        hs.comebackGranted = true;
+        gs.doubleCardsLeft[p.id] = (gs.doubleCardsLeft[p.id] || 0) + 1;
+        if (breakdown[p.id]) breakdown[p.id].heroTags.push({ key: 'qs_lion_roar', val: 1 });
+      }
     }
   }
 
@@ -1061,9 +1458,13 @@ function finalizeQuizShow(room) {
 // SOCKET.IO HANDLERS
 // ==========================================
 io.on('connection', (socket) => {
-  socket.on('create_room', ({ playerId, name, avatar, color, lang, gameType, settings }, cb) => {
+  socket.on('create_room', ({ playerId, heroId, avatar, lang, gameType, settings }, cb) => {
     const code = generateRoomCode();
-    const gType = ALL_GAMES.includes(gameType) ? gameType : 'number_master';
+    const gType = ALL_GAMES.includes(gameType) ? gameType : 'quiz_show';
+    const hid = normalizeHeroId(heroId || avatar);
+    const hero = HERO_BY_ID[hid];
+    const cleanL = cleanLang(lang);
+
     const room = {
       code,
       hostId: playerId,
@@ -1073,10 +1474,11 @@ io.on('connection', (socket) => {
       players: [{
         id: playerId,
         socketId: socket.id,
-        name: String(name || 'Player').trim().slice(0, 16) || 'Player',
-        avatar: avatar || 'fox',
-        color: color || '#FDE68A',
-        lang: cleanLang(lang),
+        heroId: hid,
+        name: hero.name[cleanL] || hero.name.en,
+        avatar: hid,
+        color: hero.color,
+        lang: cleanL,
         connected: true,
         score: 0
       }],
@@ -1092,29 +1494,46 @@ io.on('connection', (socket) => {
     broadcastRoom(room);
   });
 
-  socket.on('join_room', ({ code, playerId, name, avatar, color, lang }, cb) => {
+  socket.on('join_room', ({ code, playerId, heroId, avatar, lang }, cb) => {
     const cleanCode = String(code || '').trim().toUpperCase();
     const room = rooms.get(cleanCode);
     if (!room) return cb && cb({ ok: false, error: 'ROOM_NOT_FOUND' });
+
+    const cleanL = cleanLang(lang);
+    const wantedHero = normalizeHeroId(heroId || avatar);
 
     let player = room.players.find(p => p.id === playerId);
     if (player) {
       player.socketId = socket.id;
       player.connected = true;
-      if (name) player.name = String(name).trim().slice(0, 16) || player.name;
-      if (avatar) player.avatar = avatar;
-      if (color) player.color = color;
-      if (lang) player.lang = cleanLang(lang);
+      if (lang) player.lang = cleanL;
+      // Allow updating hero if in lobby and not taken
+      if (room.phase === 'LOBBY') {
+        const takenByOther = room.players.some(p => p.id !== playerId && p.heroId === wantedHero);
+        if (!takenByOther) {
+          const hero = HERO_BY_ID[wantedHero];
+          player.heroId = wantedHero;
+          player.avatar = wantedHero;
+          player.color = hero.color;
+          player.name = hero.name[player.lang] || hero.name.en;
+        }
+      }
     } else {
       if (room.phase !== 'LOBBY') return cb && cb({ ok: false, error: 'GAME_IN_PROGRESS' });
       if (room.players.length >= 10) return cb && cb({ ok: false, error: 'ROOM_FULL' });
+      const takenByOther = room.players.some(p => p.heroId === wantedHero);
+      if (takenByOther) {
+        return cb && cb({ ok: false, error: 'HERO_TAKEN', takenHeroes: room.players.map(p => p.heroId) });
+      }
+      const hero = HERO_BY_ID[wantedHero];
       player = {
         id: playerId,
         socketId: socket.id,
-        name: String(name || 'Player').trim().slice(0, 16) || `Player ${room.players.length + 1}`,
-        avatar: avatar || 'cat',
-        color: color || '#BAE6FD',
-        lang: cleanLang(lang),
+        heroId: wantedHero,
+        name: hero.name[cleanL] || hero.name.en,
+        avatar: wantedHero,
+        color: hero.color,
+        lang: cleanL,
         connected: true,
         score: 0
       };
@@ -1128,6 +1547,26 @@ io.on('connection', (socket) => {
     broadcastRoom(room);
   });
 
+  socket.on('change_hero', ({ heroId }, cb) => {
+    const meta = socketToMeta.get(socket.id);
+    if (!meta) return;
+    const room = rooms.get(meta.roomCode);
+    if (!room || room.phase !== 'LOBBY') return cb && cb({ ok: false });
+    const p = room.players.find(x => x.id === meta.playerId);
+    if (!p) return;
+    const wanted = normalizeHeroId(heroId);
+    const takenByOther = room.players.some(x => x.id !== p.id && x.heroId === wanted);
+    if (takenByOther) return cb && cb({ ok: false, error: 'HERO_TAKEN' });
+
+    const hero = HERO_BY_ID[wanted];
+    p.heroId = wanted;
+    p.avatar = wanted;
+    p.color = hero.color;
+    p.name = hero.name[p.lang] || hero.name.en;
+    cb && cb({ ok: true });
+    broadcastRoom(room);
+  });
+
   socket.on('rejoin_room', ({ code, playerId, lang }, cb) => {
     const cleanCode = String(code || '').trim().toUpperCase();
     const room = rooms.get(cleanCode);
@@ -1137,7 +1576,10 @@ io.on('connection', (socket) => {
 
     player.socketId = socket.id;
     player.connected = true;
-    if (lang) player.lang = cleanLang(lang);
+    if (lang) {
+      player.lang = cleanLang(lang);
+      player.name = getHeroName(player.heroId, player.lang);
+    }
     room.lastActivity = Date.now();
     socketToMeta.set(socket.id, { roomCode: cleanCode, playerId });
     socket.join(cleanCode);
@@ -1153,6 +1595,7 @@ io.on('connection', (socket) => {
     const p = room.players.find(x => x.id === meta.playerId);
     if (!p) return;
     p.lang = cleanLang(lang);
+    p.name = getHeroName(p.heroId, p.lang);
     broadcastRoom(room);
   });
 
@@ -1165,7 +1608,7 @@ io.on('connection', (socket) => {
     const p = room.players.find(x => x.id === meta.playerId);
     if (!p) return;
     io.to(room.code).emit('reaction_burst', {
-      emoji, senderName: p.name, senderAvatar: p.avatar, id: Math.random().toString(36).slice(2, 8)
+      emoji, senderHeroId: p.heroId, senderName: p.name, senderAvatar: p.heroId, id: Math.random().toString(36).slice(2, 8)
     });
   });
 
@@ -1359,6 +1802,48 @@ io.on('connection', (socket) => {
   });
 
   // --- NUMBER MASTER EVENTS ---
+  socket.on('nm_use_skill', (_, cb) => {
+    const meta = socketToMeta.get(socket.id);
+    if (!meta) return;
+    const room = rooms.get(meta.roomCode);
+    if (!room || room.gameType !== 'number_master' || !room.gameState?.heroSkills) return;
+    const gs = room.gameState;
+    const p = room.players.find(x => x.id === meta.playerId);
+    const hs = gs.heroState?.[meta.playerId];
+    if (!p || !hs || hs.charges <= 0) return cb && cb({ ok: false });
+
+    if (p.heroId === 'fox' && gs.stage === 'GUESSING' && !hs.peeked) {
+      const otherIds = Object.keys(gs.guesses).filter(id => id !== p.id);
+      if (otherIds.length === 0) return cb && cb({ ok: false, error: 'NO_GUESS_YET' });
+      const targetId = otherIds[Math.floor(Math.random() * otherIds.length)];
+      const targetP = room.players.find(x => x.id === targetId);
+      hs.charges -= 1;
+      hs.peeked = { playerId: targetId, heroId: targetP?.heroId || 'fox', value: gs.guesses[targetId] };
+      cb && cb({ ok: true });
+      broadcastRoom(room);
+      return;
+    }
+
+    if (p.heroId === 'octopus' && gs.stage === 'BETTING' && !hs.doubleBetActive) {
+      const existing = gs.bets[p.id] || [];
+      if (existing.length >= 2) return cb && cb({ ok: false });
+      hs.charges -= 1;
+      hs.doubleBetActive = true;
+      cb && cb({ ok: true });
+      broadcastRoom(room);
+      return;
+    }
+
+    if (p.heroId === 'dino' && gs.stage === 'BETTING' && !hs.allInActive) {
+      hs.charges -= 1;
+      hs.allInActive = true;
+      cb && cb({ ok: true });
+      broadcastRoom(room);
+      return;
+    }
+    cb && cb({ ok: false });
+  });
+
   socket.on('nm_submit_guess', ({ value }) => {
     const meta = socketToMeta.get(socket.id);
     if (!meta) return;
@@ -1367,7 +1852,10 @@ io.on('connection', (socket) => {
     const num = Number(value);
     if (!Number.isFinite(num)) return;
 
-    room.gameState.guesses[meta.playerId] = num;
+    if (room.gameState.guesses[meta.playerId] === undefined) {
+      if (!room.gameState.firstGuesserId) room.gameState.firstGuesserId = meta.playerId;
+      room.gameState.guesses[meta.playerId] = num;
+    }
     const connected = room.players.filter(p => p.connected);
     if (connected.every(p => room.gameState.guesses[p.id] !== undefined)) finishNumberMasterGuessing(room);
     else broadcastRoom(room);
@@ -1378,11 +1866,27 @@ io.on('connection', (socket) => {
     if (!meta) return;
     const room = rooms.get(meta.roomCode);
     if (!room || room.gameType !== 'number_master' || room.gameState.stage !== 'BETTING') return;
-    if (!room.gameState.betOptions.some(o => o.key === optionKey)) return;
+    const gs = room.gameState;
+    if (!gs.betOptions.some(o => o.key === optionKey)) return;
 
-    room.gameState.bets[meta.playerId] = optionKey;
+    const hs = gs.heroState?.[meta.playerId];
+    const allowTwo = Boolean(gs.heroSkills && hs?.doubleBetActive && gs.betOptions.length >= 2);
+    const cur = gs.bets[meta.playerId] || [];
+
+    if (allowTwo) {
+      if (cur.includes(optionKey) || cur.length >= 2) return;
+      gs.bets[meta.playerId] = [...cur, optionKey];
+    } else {
+      gs.bets[meta.playerId] = [optionKey];
+    }
+
     const connected = room.players.filter(p => p.connected);
-    if (connected.every(p => room.gameState.bets[p.id] !== undefined)) scoreNumberMasterRound(room);
+    const allDone = connected.every(p => {
+      const phs = gs.heroState?.[p.id];
+      const needed = (gs.heroSkills && phs?.doubleBetActive && gs.betOptions.length >= 2) ? 2 : 1;
+      return (gs.bets[p.id] || []).length >= needed;
+    });
+    if (allDone) scoreNumberMasterRound(room);
     else broadcastRoom(room);
   });
 
@@ -1533,11 +2037,8 @@ io.on('connection', (socket) => {
 
     gs.guesses[meta.playerId] = v;
     const guessers = room.players.filter(p => p.connected && p.id !== gs.psychicId);
-    if (guessers.length > 0 && guessers.every(p => gs.guesses[p.id] !== undefined)) {
-      scoreWavelengthRound(room);
-    } else {
-      broadcastRoom(room);
-    }
+    if (guessers.length > 0 && guessers.every(p => gs.guesses[p.id] !== undefined)) scoreWavelengthRound(room);
+    else broadcastRoom(room);
   });
 
   socket.on('wl_force_reveal', () => {
@@ -1566,10 +2067,51 @@ io.on('connection', (socket) => {
     const room = rooms.get(meta.roomCode);
     if (!room || room.gameType !== 'quiz_show' || room.gameState.stage !== 'CATEGORY_PREVIEW') return;
     const gs = room.gameState;
-    if (!room.settings.doubleCard || gs.doubleUsed[meta.playerId]) return;
-    gs.doubleUsed[meta.playerId] = true;
+    if ((gs.doubleCardsLeft[meta.playerId] || 0) <= 0 || gs.doubleActive[meta.playerId]) return;
+    gs.doubleCardsLeft[meta.playerId] -= 1;
     gs.doubleActive[meta.playerId] = true;
     broadcastRoom(room);
+  });
+
+  socket.on('qs_use_skill', (_, cb) => {
+    const meta = socketToMeta.get(socket.id);
+    if (!meta) return;
+    const room = rooms.get(meta.roomCode);
+    if (!room || room.gameType !== 'quiz_show' || !room.gameState?.heroSkills) return;
+    const gs = room.gameState;
+    const p = room.players.find(x => x.id === meta.playerId);
+    const hs = gs.heroState?.[meta.playerId];
+    if (!p || !hs) return cb && cb({ ok: false });
+
+    const myAns = gs.answers[p.id];
+    const locked = Boolean(myAns && myAns.locked);
+
+    if (p.heroId === 'fox' && gs.stage === 'QUESTION' && !locked && hs.cd === 0 && hs.eliminatedOpt === null) {
+      const wrongIndices = [0, 1, 2, 3].filter(i => i !== gs.currentQ.correctIdx);
+      hs.eliminatedOpt = wrongIndices[Math.floor(Math.random() * wrongIndices.length)];
+      hs.cd = 3;
+      cb && cb({ ok: true });
+      broadcastRoom(room);
+      return;
+    }
+
+    if (p.heroId === 'octopus' && gs.stage === 'QUESTION' && !locked && hs.charges > 0 && !hs.twinActive) {
+      hs.charges -= 1;
+      hs.twinActive = true;
+      cb && cb({ ok: true });
+      broadcastRoom(room);
+      return;
+    }
+
+    if (p.heroId === 'dino' && (gs.stage === 'CATEGORY_PREVIEW' || (gs.stage === 'QUESTION' && !locked)) && hs.charges > 0 && !hs.meteorActive) {
+      hs.charges -= 1;
+      hs.meteorActive = true;
+      cb && cb({ ok: true });
+      broadcastRoom(room);
+      return;
+    }
+
+    cb && cb({ ok: false });
   });
 
   socket.on('qs_skip_phase', () => {
@@ -1587,13 +2129,31 @@ io.on('connection', (socket) => {
     const room = rooms.get(meta.roomCode);
     if (!room || room.gameType !== 'quiz_show' || room.gameState.stage !== 'QUESTION') return;
     const gs = room.gameState;
-    if (gs.answers[meta.playerId]) return; // lock first choice
+    const hs = gs.heroState?.[meta.playerId] || {};
+    const cur = gs.answers[meta.playerId];
+    if (cur && cur.locked) return;
+
     const idx = Number(optIdx);
     if (idx < 0 || idx > 3) return;
+    if (hs.eliminatedOpt === idx) return;
 
-    gs.answers[meta.playerId] = { optIdx: idx, timeMs: Date.now() };
+    const allowTwo = Boolean(gs.heroSkills && hs.twinActive);
+    if (allowTwo) {
+      if (!cur) {
+        gs.answers[meta.playerId] = { picks: [idx], locked: false, timeMs: Date.now() };
+        broadcastRoom(room);
+        return;
+      }
+      if (cur.picks.includes(idx)) return;
+      cur.picks.push(idx);
+      cur.locked = true;
+      cur.timeMs = Date.now();
+    } else {
+      gs.answers[meta.playerId] = { picks: [idx], locked: true, timeMs: Date.now() };
+    }
+
     const connected = room.players.filter(p => p.connected);
-    if (connected.every(p => gs.answers[p.id])) scoreQuizRound(room);
+    if (connected.every(p => gs.answers[p.id]?.locked)) scoreQuizRound(room);
     else broadcastRoom(room);
   });
 
@@ -1638,7 +2198,7 @@ server.listen(PORT, '0.0.0.0', () => {
   const ips = getLanIps();
   const wb = DATA.word_bomb;
   console.log('\n=============================================================');
-  console.log('  🎲 Party Box v5 破冰桌游 (5合1 中/英/日三语云端版) 已启动!');
+  console.log('  🎲 Party Box v6 破冰桌游 (12英雄技能 + 764题库) 已启动!');
   console.log('=============================================================');
   console.log(`  Port: ${PORT}  |  Health: /health`);
   console.log(`  本机访问 / Local:   http://localhost:${PORT}`);
@@ -1648,6 +2208,6 @@ server.listen(PORT, '0.0.0.0', () => {
     });
   }
   console.log('-------------------------------------------------------------');
-  console.log(`  脑电波 ${DATA.wavelength.length}组 | 智力赛 ${DATA.quiz_show.length}题 | 估数字 ${DATA.number_master.length}题 | 卧底 ${DATA.undercover.length}组 | 雷区 ${wb.category.length + wb.pinyin.length + wb.kana.length + wb.letter_cat.length}题`);
+  console.log(`  英雄: ${DATA.heroes.length} 位 | 脑电波 ${DATA.wavelength.length} | 智力赛 ${DATA.quiz_show.length} | 估数字 ${DATA.number_master.length} | 卧底 ${DATA.undercover.length} | 雷区 ${wb.category.length + wb.pinyin.length + wb.kana.length + wb.letter_cat.length}`);
   console.log('=============================================================\n');
 });

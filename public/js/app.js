@@ -2,6 +2,7 @@
   const socket = io();
   const Ico = window.Icons;
   const Av = window.Avatars;
+  const Hero = window.Heroes;
 
   const REACTIONS = ['😂', '😱', '👏', '🔥', '💀', '🤯'];
   const LANG_SHORT = { zh: '中', en: 'EN', ja: '日' };
@@ -64,12 +65,15 @@
   document.documentElement.lang = lang === 'ja' ? 'ja' : lang === 'en' ? 'en' : 'zh-CN';
 
   let showUcBridge = storeGet('pb_uc_bridge') === '1';
-  const randAv = Av.randomItem();
+  const randHero = Hero.LIST[Math.floor(Math.random() * Hero.LIST.length)];
+  const savedHeroId = Hero.normalizeId(storeGet('pb_hero') || storeGet('pb_avatar') || randHero.id);
+  const initHero = Hero.get(savedHeroId);
   let profile = {
-    name: storeGet('pb_name') || '',
-    avatar: Av.normalizeId(storeGet('pb_avatar') || randAv.id),
-    color: storeGet('pb_color') || randAv.bg
+    heroId: initHero.id,
+    avatar: initHero.id,
+    color: initHero.color
   };
+  let quickJoinMeta = { gameType: 'quiz_show', heroSkills: true, takenHeroes: [] };
 
   let view = 'HOME'; // HOME | SETUP | QUICK_JOIN | ROOM | SOLO_QUIZ
   let quizPlayMode = 'multi'; // 'multi' | 'solo'
@@ -135,6 +139,26 @@
   function avEmoji(raw) {
     return Av.renderPlainEmoji(raw);
   }
+  function playerHeroId(p) {
+    return Hero.normalizeId(p?.heroId || p?.avatar || 'fox');
+  }
+  function playerName(p) {
+    if (!p) return '';
+    return Hero.getName(playerHeroId(p), lang);
+  }
+  function myHeroId() {
+    if (room) {
+      const me = getPlayer(playerId);
+      if (me) return playerHeroId(me);
+    }
+    return profile.heroId;
+  }
+  function formatHeroTag(ht) {
+    if (!ht || !ht.key) return '';
+    const v = t('ht_' + ht.key);
+    if (typeof v === 'function') return v(ht.val);
+    return v;
+  }
 
   function t(key) {
     return (window.I18N[lang] && window.I18N[lang][key] !== undefined) ? window.I18N[lang][key] : key;
@@ -162,16 +186,20 @@
   }
 
   function saveProfile() {
-    storeSet('pb_name', profile.name);
-    storeSet('pb_avatar', profile.avatar);
-    storeSet('pb_color', profile.color);
+    const h = Hero.get(profile.heroId);
+    profile.heroId = h.id;
+    profile.avatar = h.id;
+    profile.color = h.color;
+    storeSet('pb_hero', h.id);
+    storeSet('pb_avatar', h.id);
+    storeSet('pb_color', h.color);
   }
 
   function defaultSettingsFor(gameType) {
     if (gameType === 'undercover') return { undercoverCount: 'auto', mrWhite: 0, category: 'all' };
-    if (gameType === 'number_master') return { rounds: 6, guessTime: 25, betting: true, category: 'all' };
+    if (gameType === 'number_master') return { rounds: 6, guessTime: 25, betting: true, heroSkills: true, category: 'all' };
     if (gameType === 'wavelength') return { rounds: 6, category: 'all' };
-    if (gameType === 'quiz_show') return { rounds: 10, answerTime: 18, doubleCard: true, finalDouble: true, categories: ['all'] };
+    if (gameType === 'quiz_show') return { rounds: 10, answerTime: 18, doubleCard: true, finalDouble: true, heroSkills: true, categories: ['all'] };
     return { mode: 'category', trapMode: 'player_trap', turnTime: 10, rounds: 5 };
   }
 
@@ -499,8 +527,9 @@
     window.FX.animateCounters($app);
   });
 
-  socket.on('reaction_burst', ({ emoji, senderName, senderAvatar }) => {
-    spawnReactionFloat(emoji, senderName, senderAvatar);
+  socket.on('reaction_burst', ({ emoji, senderHeroId, senderName, senderAvatar }) => {
+    const displayName = senderHeroId ? Hero.getShortName(senderHeroId, lang) : senderName;
+    spawnReactionFloat(emoji, displayName, senderHeroId || senderAvatar);
   });
 
   socket.on('kicked', () => {
@@ -630,14 +659,23 @@
     if (view === 'HOME') renderHome();
     else if (view === 'SETUP') renderSetup();
     else if (view === 'QUICK_JOIN') renderQuickJoin();
-    else if (view === 'SOLO_QUIZ') renderSoloQuiz();
-    else if (view === 'ROOM' && room) {
+    else if (view === 'SOLO_QUIZ') {
+      renderSoloQuiz();
+      if (soloState) {
+        $app.insertAdjacentHTML('afterbegin', renderHeroHud('quiz_show'));
+        bindHeroHud('quiz_show');
+      }
+    } else if (view === 'ROOM' && room) {
       if (room.phase === 'LOBBY') renderLobby();
-      else if (room.gameType === 'undercover') renderUndercover();
-      else if (room.gameType === 'number_master') renderNumberMaster();
-      else if (room.gameType === 'word_bomb') renderWordBomb();
-      else if (room.gameType === 'wavelength') renderWavelength();
-      else if (room.gameType === 'quiz_show') renderQuizShow();
+      else {
+        if (room.gameType === 'undercover') renderUndercover();
+        else if (room.gameType === 'number_master') renderNumberMaster();
+        else if (room.gameType === 'word_bomb') renderWordBomb();
+        else if (room.gameType === 'wavelength') renderWavelength();
+        else if (room.gameType === 'quiz_show') renderQuizShow();
+        $app.insertAdjacentHTML('afterbegin', renderHeroHud(room.gameType));
+        bindHeroHud(room.gameType);
+      }
     }
 
     if (focusInfo) {
@@ -720,58 +758,297 @@
       quickJoinCode = code;
       view = 'QUICK_JOIN';
       render();
+      loadQuickJoinRoomMeta(code);
     };
     document.getElementById('home-join-btn').addEventListener('click', goJoin);
     codeInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') goJoin(); });
   }
 
   // ==========================================
-  // PROFILE WIDGET
+  // HERO GALLERY, SPOTLIGHT, HUD & INSPECTOR MODAL
   // ==========================================
-  function renderProfileBox() {
+  function renderHeroGallery({ gameType, skillsEnabled = true, selectedId = profile.heroId, takenIds = [] }) {
+    const takenSet = new Set(takenIds.map(Hero.normalizeId));
+    const hasGameSkills = (gameType === 'quiz_show' || gameType === 'number_master');
+    const showSkill = hasGameSkills && skillsEnabled;
+
     return `
-      <div class="profile-strip" style="flex-direction:column; align-items:stretch;">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <div class="p-avatar" style="width:48px;height:48px;background:${profile.color};">${avHtml(profile.avatar, 42)}</div>
-          <input id="profile-name-input" class="text-input" maxlength="14" placeholder="${esc(t('namePlaceholder'))}" value="${esc(profile.name)}" />
-        </div>
-        <div class="avatar-grid">
-          ${Av.LIST.map(item => `
-            <button type="button" class="avatar-opt ${profile.avatar === item.id ? 'active' : ''}" data-pick-avatar="${item.id}" data-pick-color="${item.bg}" title="${item.id}">
-              ${avHtml(item.id, 38)}
-            </button>
-          `).join('')}
+      <div class="hero-gallery">
+        ${Hero.LIST.map(h => {
+          const isSel = h.id === selectedId;
+          const isTaken = takenSet.has(h.id) && !isSel;
+          const sk = Hero.getSkill(h.id, gameType);
+          const typeChip = showSkill && sk
+            ? `<span class="hero-type-chip ${sk.type === 'active' ? 'active-type' : ''}">${esc(sk.tag[lang] || sk.tag.en)}</span>`
+            : `<span class="hero-type-chip classic-type">${esc(hasGameSkills ? t('heroSkillsDisabledBadge') : t('heroClassicBadge'))}</span>`;
+          return `
+            <button type="button" class="hero-card ${isSel ? 'selected' : ''} ${isTaken ? 'taken' : ''}" data-pick-hero="${h.id}" ${isTaken ? 'disabled' : ''}>
+              <div class="hero-art-box">
+                ${Hero.renderPortrait(h.id)}
+                ${typeChip}
+                ${isSel ? `<span class="hero-sel-badge">${Ico.get('check', 14)}</span>` : ''}
+                ${isTaken ? `<div class="hero-taken-mask">🔒 ${esc(t('heroLockedTag'))}</div>` : ''}
+              </div>
+              <div class="hero-card-body">
+                <div class="hero-card-name">${esc(h.name[lang] || h.name.en)}</div>
+                ${showSkill && sk ? `
+                  <div class="hero-card-skill-title">${sk.type === 'active' ? '⚡' : '✨'} ${esc(sk.name[lang] || sk.name.en)}</div>
+                  <div class="hero-card-skill-desc">${esc(sk.desc[lang] || sk.desc.en)}</div>
+                ` : `
+                  <div class="hero-card-skill-desc">${esc(hasGameSkills ? t('heroSkillsDisabledBadge') : t('heroClassicBadge'))}</div>
+                `}
+              </div>
+            </button>`;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function renderHeroSpotlight({ gameType, skillsEnabled = true, heroId = profile.heroId }) {
+    const h = Hero.get(heroId);
+    const hasGameSkills = (gameType === 'quiz_show' || gameType === 'number_master');
+    const sk = (hasGameSkills && skillsEnabled) ? Hero.getSkill(h.id, gameType) : null;
+    return `
+      <div class="hero-spotlight">
+        <div class="hero-spotlight-thumb" style="background:${h.color};">${Hero.renderPortrait(h.id)}</div>
+        <div class="hero-spotlight-meta">
+          <div class="hero-spotlight-name">${esc(h.name[lang] || h.name.en)}</div>
+          <div class="hero-spotlight-skill">
+            ${sk ? `<b>${sk.type === 'active' ? '⚡' : '✨'} ${esc(sk.name[lang] || sk.name.en)}</b>：${esc(sk.desc[lang] || sk.desc.en)}` : esc(hasGameSkills ? t('heroSkillsDisabledBadge') : t('heroClassicBadge'))}
+          </div>
         </div>
       </div>
     `;
   }
 
-  function bindProfileEvents() {
-    const inp = document.getElementById('profile-name-input');
-    if (inp) {
-      inp.addEventListener('input', (e) => {
-        profile.name = e.target.value;
-        saveProfile();
-      });
-    }
-    $app.querySelectorAll('[data-pick-avatar]').forEach(btn => {
+  function bindHeroGalleryEvents(onPick, container = $app) {
+    container.querySelectorAll('[data-pick-hero]').forEach(btn => {
       btn.addEventListener('click', () => {
-        window.SoundFX.click();
-        profile.avatar = btn.dataset.pickAvatar;
-        profile.color = btn.dataset.pickColor;
-        saveProfile();
-        render();
+        if (btn.disabled) return;
+        window.SoundFX.pop();
+        onPick(btn.dataset.pickHero);
       });
     });
   }
 
+  function getLiveSkillStatus(gameType) {
+    const hid = myHeroId();
+    const sk = Hero.getSkill(hid, gameType);
+    const isSolo = (view === 'SOLO_QUIZ' && soloState);
+    const skillsEnabled = isSolo ? Boolean(soloState.heroSkills) : Boolean(room?.settings?.heroSkills !== false);
+    if (!sk) return { text: t('heroClassicBadge'), ready: false, sk: null, skillsEnabled: false };
+    if (!skillsEnabled) return { text: t('heroSkillsDisabledBadge'), ready: false, sk, skillsEnabled: false };
+
+    const hs = isSolo ? soloState.heroState : room?.gameState?.myHeroState;
+    if (!hs) return { text: `${sk.name[lang] || sk.name.en} · ${sk.tag[lang] || sk.tag.en}`, ready: false, sk, skillsEnabled: true };
+
+    if (gameType === 'quiz_show') {
+      if (hid === 'fox') {
+        if (hs.eliminatedOpt !== null && hs.eliminatedOpt !== undefined) return { text: t('heroStatusActive'), ready: false, sk, skillsEnabled: true };
+        if (hs.cd > 0) return { text: t('heroStatusCd')(hs.cd), ready: false, sk, skillsEnabled: true };
+        return { text: t('heroStatusReady'), ready: true, sk, skillsEnabled: true };
+      }
+      if (hid === 'octopus') {
+        if (hs.twinActive) return { text: t('heroStatusActive'), ready: false, sk, skillsEnabled: true };
+        return hs.charges > 0 ? { text: t('heroStatusLeft')(hs.charges), ready: true, sk, skillsEnabled: true } : { text: t('heroStatusUsed'), ready: false, sk, skillsEnabled: true };
+      }
+      if (hid === 'dino') {
+        if (hs.meteorActive) return { text: t('heroStatusActive'), ready: false, sk, skillsEnabled: true };
+        return hs.charges > 0 ? { text: t('heroStatusLeft')(hs.charges), ready: true, sk, skillsEnabled: true } : { text: t('heroStatusUsed'), ready: false, sk, skillsEnabled: true };
+      }
+      if (hid === 'panda') {
+        return { text: `${sk.name[lang] || sk.name.en} · ${t('heroStatusShield')(hs.shieldLeft ?? 0)}`, ready: false, sk, skillsEnabled: true };
+      }
+      return { text: `${sk.name[lang] || sk.name.en} · ${t('heroStatusPassive')}`, ready: false, sk, skillsEnabled: true };
+    }
+
+    if (gameType === 'number_master') {
+      if (hid === 'fox') {
+        if (hs.peeked) return { text: t('heroStatusActive'), ready: false, sk, skillsEnabled: true };
+        return hs.charges > 0 ? { text: t('heroStatusLeft')(hs.charges), ready: true, sk, skillsEnabled: true } : { text: t('heroStatusUsed'), ready: false, sk, skillsEnabled: true };
+      }
+      if (hid === 'octopus') {
+        if (hs.doubleBetActive) return { text: t('heroStatusActive'), ready: false, sk, skillsEnabled: true };
+        return hs.charges > 0 ? { text: t('heroStatusLeft')(hs.charges), ready: true, sk, skillsEnabled: true } : { text: t('heroStatusUsed'), ready: false, sk, skillsEnabled: true };
+      }
+      if (hid === 'dino') {
+        if (hs.allInActive) return { text: t('heroStatusActive'), ready: false, sk, skillsEnabled: true };
+        return hs.charges > 0 ? { text: t('heroStatusLeft')(hs.charges), ready: true, sk, skillsEnabled: true } : { text: t('heroStatusUsed'), ready: false, sk, skillsEnabled: true };
+      }
+      return { text: `${sk.name[lang] || sk.name.en} · ${t('heroStatusPassive')}`, ready: false, sk, skillsEnabled: true };
+    }
+
+    return { text: t('heroClassicBadge'), ready: false, sk: null, skillsEnabled: false };
+  }
+
+  function renderHeroHud(gameType) {
+    const h = Hero.get(myHeroId());
+    const st = getLiveSkillStatus(gameType);
+    return `
+      <div id="hero-hud-bar" class="hero-hud-bar ${st.ready ? 'skill-ready' : ''}" data-hud-game="${gameType}">
+        <div class="hero-hud-left">
+          <div class="p-avatar" style="width:36px;height:36px;background:${h.color};">${avHtml(h.id, 30)}</div>
+          <div class="hero-hud-info">
+            <div class="hero-hud-name">${esc(h.name[lang] || h.name.en)}</div>
+            <div class="hero-hud-sub">${esc(st.text)}</div>
+          </div>
+        </div>
+        <span class="hero-hud-cta">${Ico.get('sparkles', 13)} ${esc(t('heroHudInspect'))}</span>
+      </div>
+    `;
+  }
+
+  function bindHeroHud(gameType) {
+    const bar = document.getElementById('hero-hud-bar');
+    if (bar) {
+      bar.addEventListener('click', () => {
+        window.SoundFX.click();
+        openHeroInspector(gameType, 'mine');
+      });
+    }
+  }
+
+  function openHeroInspector(gameType, activeTab = 'mine') {
+    const isSolo = (view === 'SOLO_QUIZ' && Boolean(soloState));
+    const hasRoster = Boolean(room && !isSolo);
+    const tab = (hasRoster && activeTab === 'roster') ? 'roster' : 'mine';
+    const h = Hero.get(myHeroId());
+    const st = getLiveSkillStatus(gameType);
+    const hasGameSkills = (gameType === 'quiz_show' || gameType === 'number_master');
+    const skillsOn = isSolo ? Boolean(soloState?.heroSkills) : Boolean(room?.settings?.heroSkills !== false);
+
+    $modalTitle.innerHTML = `${Ico.get('sparkles', 20)} <span>${esc(t('heroHudInspect'))}</span>`;
+
+    const tabsHtml = hasRoster ? `
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab-btn ${tab === 'mine' ? 'active' : ''}" data-insp-tab="mine">${esc(t('heroTabMine'))}</button>
+        <button type="button" class="modal-tab-btn ${tab === 'roster' ? 'active' : ''}" data-insp-tab="roster">${esc(t('heroTabRoster'))} (${room.players.length})</button>
+      </div>
+    ` : '';
+
+    let bodyHtml = '';
+    if (tab === 'mine') {
+      const sk = st.sk;
+      bodyHtml = `
+        <div class="hero-inspect-hero-card">
+          <div class="hero-inspect-art">${Hero.renderPortrait(h.id)}</div>
+          <div class="hero-inspect-body">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <strong style="font-family:var(--font-display);font-size:21px;">${esc(h.name[lang] || h.name.en)}</strong>
+              <span class="pill pill-static ${st.ready ? 'pill-red' : 'pill-yellow'}">${esc(st.text)}</span>
+            </div>
+            ${sk && skillsOn ? `
+              <div style="margin-bottom:6px;">
+                <span class="pill pill-static ${sk.type === 'active' ? 'pill-pink' : 'pill-mint'}">${esc(sk.type === 'active' ? t('heroActiveType') : t('heroPassiveType'))}</span>
+                <span class="pill pill-static pill-sky" style="margin-left:4px;">${esc(sk.tag[lang] || sk.tag.en)}</span>
+              </div>
+              <div style="font-size:16px;font-weight:900;margin-bottom:4px;">${esc(sk.name[lang] || sk.name.en)}</div>
+              <p style="margin:0;font-size:14px;line-height:1.5;">${esc(sk.desc[lang] || sk.desc.en)}</p>
+            ` : `
+              <p style="margin:0;font-size:14px;">${esc(hasGameSkills ? t('heroSkillsDisabledBadge') : t('heroClassicBadge'))}</p>
+            `}
+            ${isSolo && skillsOn ? `<div class="fact-box" style="margin-top:10px;font-size:12.5px;">💡 ${esc(t('heroModalSoloNote'))}</div>` : ''}
+          </div>
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <div class="roster-list">
+          ${room.players.map(p => {
+            const ph = Hero.get(playerHeroId(p));
+            const psk = (hasGameSkills && skillsOn) ? Hero.getSkill(ph.id, gameType) : null;
+            return `
+              <div class="roster-item ${p.id === playerId ? 'is-me' : ''}">
+                <div class="p-avatar" style="width:42px;height:42px;background:${ph.color};">${avHtml(ph.id, 36)}</div>
+                <div style="min-width:0;flex:1;">
+                  <div style="font-weight:900;font-size:14.5px;">
+                    ${esc(ph.name[lang] || ph.name.en)}
+                    <span class="lang-tag">${LANG_SHORT[p.lang] || '中'}</span>
+                    ${p.id === playerId ? `<span class="mini-badge gold" style="margin-left:4px;">${esc(t('youBadge'))}</span>` : ''}
+                  </div>
+                  ${psk ? `
+                    <div style="font-size:12.5px;font-weight:800;color:var(--red);margin-top:2px;">${psk.type === 'active' ? '⚡' : '✨'} ${esc(psk.name[lang] || psk.name.en)} (${esc(psk.tag[lang] || psk.tag.en)})</div>
+                    <div style="font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px;">${esc(psk.desc[lang] || psk.desc.en)}</div>
+                  ` : `<div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(hasGameSkills ? t('heroSkillsDisabledBadge') : t('heroClassicBadge'))}</div>`}
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    $modalBody.innerHTML = tabsHtml + bodyHtml;
+    $modalOverlay.classList.remove('hidden');
+
+    $modalBody.querySelectorAll('[data-insp-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.SoundFX.click();
+        openHeroInspector(gameType, btn.dataset.inspTab);
+      });
+    });
+  }
+
+  function openLobbyHeroSwapModal() {
+    if (!room || room.phase !== 'LOBBY') return;
+    const takenOthers = room.players.filter(p => p.id !== playerId).map(p => playerHeroId(p));
+    $modalTitle.innerHTML = `${Ico.get('users', 20)} <span>${esc(t('changeHeroTitle'))}</span>`;
+    $modalBody.innerHTML = renderHeroGallery({
+      gameType: room.gameType,
+      skillsEnabled: room.settings?.heroSkills !== false,
+      selectedId: myHeroId(),
+      takenIds: takenOthers
+    });
+    $modalOverlay.classList.remove('hidden');
+    bindHeroGalleryEvents((hid) => {
+      socket.emit('change_hero', { heroId: hid }, (res) => {
+        if (res && !res.ok && res.error === 'HERO_TAKEN') {
+          window.SoundFX.error();
+          toast(t('heroTakenToast'));
+          openLobbyHeroSwapModal();
+        } else {
+          profile.heroId = hid;
+          saveProfile();
+          $modalOverlay.classList.add('hidden');
+        }
+      });
+    }, $modalBody);
+  }
+
   // ==========================================
-  // VIEW 2: QUICK JOIN
+  // VIEW 2: QUICK JOIN (Hero Select Gallery — Zero Typing!)
   // ==========================================
+  async function loadQuickJoinRoomMeta(code) {
+    try {
+      const res = await fetch('/api/room/' + encodeURIComponent(code) + '/heroes');
+      if (res.ok) {
+        const data = await res.json();
+        if (data.ok) {
+          quickJoinMeta = {
+            gameType: data.gameType || 'quiz_show',
+            heroSkills: data.heroSkills !== false,
+            takenHeroes: data.takenHeroes || []
+          };
+          if (quickJoinMeta.takenHeroes.includes(profile.heroId)) {
+            const avail = Hero.LIST.find(h => !quickJoinMeta.takenHeroes.includes(h.id));
+            if (avail) { profile.heroId = avail.id; saveProfile(); }
+          }
+          if (view === 'QUICK_JOIN') render();
+        }
+      }
+    } catch (_) {}
+  }
+
   function renderQuickJoin() {
+    const taken = quickJoinMeta.takenHeroes || [];
+    if (taken.includes(profile.heroId)) {
+      const avail = Hero.LIST.find(h => !taken.includes(h.id));
+      if (avail) { profile.heroId = avail.id; saveProfile(); }
+    }
+    const gName = window.I18N[lang].games[quickJoinMeta.gameType]?.name || '';
+
     $app.innerHTML = `
-      <div style="text-align:center; margin-bottom:14px;">
-        <span class="pill pill-static pill-yellow">${esc(t('enterRoomTitle'))}</span>
+      <div style="text-align:center; margin-bottom:12px;">
+        <span class="pill pill-static pill-yellow">${esc(t('enterRoomTitle'))}${gName ? ' · ' + esc(gName) : ''}</span>
         <div class="room-code-big">${esc(quickJoinCode)}</div>
       </div>
 
@@ -782,12 +1059,21 @@
         <button type="button" class="inline-lang-pill ${lang === 'ja' ? 'active' : ''}" data-qj-lang="ja">日本語</button>
       </div>
 
-      <div class="section-label">${esc(t('yourProfile'))}</div>
-      ${renderProfileBox()}
+      <div class="section-label">
+        <span>${esc(t('pickHeroTitle'))}</span>
+        <span class="section-hint">${esc(t('pickHeroHint'))}</span>
+      </div>
+      ${renderHeroGallery({ gameType: quickJoinMeta.gameType, skillsEnabled: quickJoinMeta.heroSkills, selectedId: profile.heroId, takenIds: taken })}
+      ${renderHeroSpotlight({ gameType: quickJoinMeta.gameType, skillsEnabled: quickJoinMeta.heroSkills, heroId: profile.heroId })}
 
       <button id="btn-confirm-join" class="btn btn-primary btn-full">${esc(t('enterRoomBtn'))} ${Ico.get('arrowRight', 18)}</button>
     `;
-    bindProfileEvents();
+
+    bindHeroGalleryEvents((hid) => {
+      profile.heroId = hid;
+      saveProfile();
+      render();
+    });
 
     $app.querySelectorAll('[data-qj-lang]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -797,24 +1083,23 @@
       });
     });
 
-    const doJoin = () => {
-      // Lock in the currently selected language explicitly before joining!
+    document.getElementById('btn-confirm-join').addEventListener('click', () => {
       applyLang(lang, true);
-      const defPrefix = lang === 'ja' ? 'プレイヤー' : lang === 'zh' ? '玩家' : 'Player';
-      const name = (profile.name || '').trim() || (defPrefix + Math.floor(10 + Math.random() * 89));
-      profile.name = name;
       saveProfile();
       window.SoundFX.pop();
-      socket.emit('join_room', { code: quickJoinCode, playerId, name, avatar: profile.avatar, color: profile.color, lang }, (res) => {
+      socket.emit('join_room', { code: quickJoinCode, playerId, heroId: profile.heroId, lang }, (res) => {
         if (!res || !res.ok) {
           window.SoundFX.error();
-          if (res?.error === 'GAME_IN_PROGRESS') toast(t('errInProgress'));
+          if (res?.error === 'HERO_TAKEN') {
+            quickJoinMeta.takenHeroes = res.takenHeroes || [];
+            toast(t('heroTakenToast'));
+            render();
+          } else if (res?.error === 'GAME_IN_PROGRESS') toast(t('errInProgress'));
           else if (res?.error === 'ROOM_FULL') toast(t('errFull'));
           else toast(t('errNotFound'));
         }
       });
-    };
-    document.getElementById('btn-confirm-join').addEventListener('click', doJoin);
+    });
   }
 
   // ==========================================
@@ -867,6 +1152,12 @@
             <span class="mode-icon">🎯</span>
             <span class="mode-title">${esc(t('nmBetOff'))}</span>
           </button>
+        </div>
+
+        <div class="section-label">${esc(t('heroSkillsLabel'))}</div>
+        <div class="option-pills" ${dis}>
+          <button type="button" class="opt-pill ${settings.heroSkills !== false ? 'active' : ''}" data-set-key="heroSkills" data-set-val="true" data-set-type="bool">${esc(t('heroSkillsOn'))}</button>
+          <button type="button" class="opt-pill ${settings.heroSkills === false ? 'active' : ''}" data-set-key="heroSkills" data-set-val="false" data-set-type="bool">${esc(t('heroSkillsOff'))}</button>
         </div>
 
         <div class="section-label">${esc(t('categoryLabel'))}</div>
@@ -973,6 +1264,12 @@
               <button type="button" class="opt-pill ${!settings.finalDouble ? 'active' : ''}" data-set-key="finalDouble" data-set-val="false" data-set-type="bool">${esc(t('ucOff'))}</button>
             </div>
           </div>
+        </div>
+
+        <div class="section-label">${esc(t('heroSkillsLabel'))}</div>
+        <div class="option-pills" ${dis}>
+          <button type="button" class="opt-pill ${settings.heroSkills !== false ? 'active' : ''}" data-set-key="heroSkills" data-set-val="true" data-set-type="bool">${esc(t('heroSkillsOn'))}</button>
+          <button type="button" class="opt-pill ${settings.heroSkills === false ? 'active' : ''}" data-set-key="heroSkills" data-set-val="false" data-set-type="bool">${esc(t('heroSkillsOff'))}</button>
         </div>
       `;
     }
@@ -1105,13 +1402,24 @@
       ${renderQuizSoloTopicAndTimer(setupSettings)}
 
       <div class="divider"></div>
+      <div class="section-label" style="margin-top:0;">
+        <span>${esc(t('pickHeroTitle'))}</span>
+        <span class="section-hint">${esc(t('pickHeroHint'))}</span>
+      </div>
+      ${renderHeroGallery({ gameType: 'quiz_show', skillsEnabled: setupSettings.heroSkills !== false, selectedId: profile.heroId })}
+      ${renderHeroSpotlight({ gameType: 'quiz_show', skillsEnabled: setupSettings.heroSkills !== false, heroId: profile.heroId })}
+
       <button id="btn-start-solo" class="btn btn-primary btn-full">${Ico.get('play', 18)} ${esc(t('soloStartBtn'))}</button>
     ` : `
       ${renderSettingsControls(selectedGame, setupSettings, true)}
 
       <div class="divider"></div>
-      <div class="section-label" style="margin-top:0;">${esc(t('yourProfile'))}</div>
-      ${renderProfileBox()}
+      <div class="section-label" style="margin-top:0;">
+        <span>${esc(t('pickHeroTitle'))}</span>
+        <span class="section-hint">${esc(t('pickHeroHint'))}</span>
+      </div>
+      ${renderHeroGallery({ gameType: selectedGame, skillsEnabled: setupSettings.heroSkills !== false, selectedId: profile.heroId })}
+      ${renderHeroSpotlight({ gameType: selectedGame, skillsEnabled: setupSettings.heroSkills !== false, heroId: profile.heroId })}
 
       <button id="btn-create-room" class="btn btn-primary btn-full">${esc(t('createRoom'))} 🚀</button>
 
@@ -1174,29 +1482,29 @@
       render();
     }, setupSettings);
 
+    bindHeroGalleryEvents((hid) => {
+      profile.heroId = hid;
+      saveProfile();
+      render();
+    });
+
     if (isSolo) {
       document.getElementById('btn-start-solo')?.addEventListener('click', () => {
         applyLang(lang, true);
+        saveProfile();
         window.SoundFX.pop();
         startSoloQuiz();
       });
       return;
     }
 
-    bindProfileEvents();
-
     document.getElementById('btn-create-room')?.addEventListener('click', () => {
       applyLang(lang, true);
-      const defHost = lang === 'ja' ? 'ホスト' : lang === 'zh' ? '房主' : 'Host';
-      const name = (profile.name || '').trim() || defHost;
-      profile.name = name;
       saveProfile();
       window.SoundFX.pop();
       socket.emit('create_room', {
         playerId,
-        name,
-        avatar: profile.avatar,
-        color: profile.color,
+        heroId: profile.heroId,
         lang,
         gameType: selectedGame,
         settings: setupSettings
@@ -1212,16 +1520,11 @@
       document.getElementById('setup-join-btn')?.addEventListener('click', () => {
         const code = (codeInput.value || '').trim().toUpperCase();
         if (code.length < 4) return toast(t('errNotFound'));
-        const defP = lang === 'ja' ? 'プレイヤー' : lang === 'zh' ? '玩家' : 'Player';
-        const name = (profile.name || '').trim() || (defP + Math.floor(10 + Math.random() * 89));
-        profile.name = name;
-        saveProfile();
-        socket.emit('join_room', { code, playerId, name, avatar: profile.avatar, color: profile.color, lang }, (res) => {
-          if (!res || !res.ok) {
-            window.SoundFX.error();
-            toast(res?.error === 'GAME_IN_PROGRESS' ? t('errInProgress') : res?.error === 'ROOM_FULL' ? t('errFull') : t('errNotFound'));
-          }
-        });
+        window.SoundFX.click();
+        quickJoinCode = code;
+        view = 'QUICK_JOIN';
+        render();
+        loadQuickJoinRoomMeta(code);
       });
     }
   }
@@ -1247,11 +1550,22 @@
         }).join('')}
       </div>
 
-      <div class="section-label">${esc(t('qsAnswerTime'))}</div>
-      <div class="option-pills">
-        ${[12, 18, 25].map(v => `
-          <button type="button" class="opt-pill ${Number(settings.answerTime || 18) === v ? 'active' : ''}" data-set-key="answerTime" data-set-val="${v}" data-set-type="num">${v}s</button>
-        `).join('')}
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div>
+          <div class="section-label">${esc(t('qsAnswerTime'))}</div>
+          <div class="option-pills">
+            ${[12, 18, 25].map(v => `
+              <button type="button" class="opt-pill ${Number(settings.answerTime || 18) === v ? 'active' : ''}" data-set-key="answerTime" data-set-val="${v}" data-set-type="num">${v}s</button>
+            `).join('')}
+          </div>
+        </div>
+        <div>
+          <div class="section-label">${esc(t('heroSkillsLabel'))}</div>
+          <div class="option-pills">
+            <button type="button" class="opt-pill ${settings.heroSkills !== false ? 'active' : ''}" data-set-key="heroSkills" data-set-val="true" data-set-type="bool">${esc(t('heroSkillsOn'))}</button>
+            <button type="button" class="opt-pill ${settings.heroSkills === false ? 'active' : ''}" data-set-key="heroSkills" data-set-val="false" data-set-type="bool">${esc(t('heroSkillsOff'))}</button>
+          </div>
+        </div>
       </div>
     `;
   }
@@ -1325,16 +1639,21 @@
         </div>
       ` : ''}
 
+      ${renderHeroHud(room.gameType)}
+
       <div class="section-label">
         <span>${esc(t('playersTitle'))} (${onlineCount}/${room.players.length})</span>
-        <span class="section-hint">${onlineCount < minNeeded ? esc(t('minPlayersWarn')(minNeeded)) : '✅ Ready'}</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="btn-swap-hero" type="button" class="pill pill-yellow" style="padding:4px 10px;font-size:12px;">${Ico.get('refresh', 13)} ${esc(t('changeHeroBtn'))}</button>
+          <span class="section-hint">${onlineCount < minNeeded ? esc(t('minPlayersWarn')(minNeeded)) : '✅ Ready'}</span>
+        </div>
       </div>
       <div class="player-grid">
         ${room.players.map(p => `
           <div class="player-chip ${!p.connected ? 'offline' : ''} ${p.id === playerId ? 'highlight' : ''}">
             <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
             <div class="p-meta">
-              <div class="p-name">${esc(p.name)}<span class="lang-tag">${LANG_SHORT[p.lang] || '中'}</span></div>
+              <div class="p-name">${esc(playerName(p))}<span class="lang-tag">${LANG_SHORT[p.lang] || '中'}</span></div>
               <div class="p-sub">
                 ${p.id === room.hostId ? '👑 ' + esc(t('hostBadge')) : ''}
                 ${p.id === playerId ? ' · ' + esc(t('youBadge')) : ''}
@@ -1343,7 +1662,7 @@
             </div>
             ${isHost && p.id !== playerId ? `
               <div class="chip-actions">
-                ${p.connected ? `<button class="mini-icon-btn" data-transfer="${p.id}" data-transfer-name="${esc(p.name)}" title="${esc(t('transferHostTitle'))}">${Ico.get('crown', 15)}</button>` : ''}
+                ${p.connected ? `<button class="mini-icon-btn" data-transfer="${p.id}" data-transfer-name="${esc(playerName(p))}" title="${esc(t('transferHostTitle'))}">${Ico.get('crown', 15)}</button>` : ''}
                 <button class="mini-icon-btn" data-kick="${p.id}" title="Kick">${Ico.get('close', 14)}</button>
               </div>
             ` : ''}
@@ -1365,6 +1684,8 @@
     `;
 
     bindReactionButtons();
+    bindHeroHud(room.gameType);
+    document.getElementById('btn-swap-hero')?.addEventListener('click', () => { window.SoundFX.click(); openLobbyHeroSwapModal(); });
 
     const openQrModal = () => {
       window.SoundFX.click();
@@ -1494,7 +1815,7 @@
             <div class="p-avatar" style="background:${first?.color || '#FDE68A'};">${avHtml(first?.avatar, 32)}</div>
             <div>
               <div style="font-size:12px;color:#64748B;font-weight:800;">🎤 ${esc(t('firstSpeaker'))}</div>
-              <div style="font-size:16px;font-weight:900;">${esc(first?.name || '')}</div>
+              <div style="font-size:16px;font-weight:900;">${esc(playerName(first))}</div>
             </div>
           </div>
           <span class="pill pill-static pill-sky">${esc(gs.direction === 'cw' ? t('dirCW') : t('dirCCW'))}</span>
@@ -1508,7 +1829,7 @@
               <div class="player-chip ${!alive ? 'eliminated' : ''} ${p.id === gs.firstSpeakerId ? 'highlight' : ''}">
                 <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
                 <div class="p-meta">
-                  <div class="p-name">${esc(p.name)}<span class="lang-tag">${LANG_SHORT[p.lang] || '中'}</span></div>
+                  <div class="p-name">${esc(playerName(p))}<span class="lang-tag">${LANG_SHORT[p.lang] || '中'}</span></div>
                   <div class="p-sub">${elim ? esc(roleLabel(elim.role)) : (p.id === gs.firstSpeakerId ? '🎤 #1' : '●')}</div>
                 </div>
               </div>`;
@@ -1572,14 +1893,14 @@
               return `
                 <button class="vote-option ${drafts.ucVote === id ? 'selected' : ''}" data-vote-id="${id}">
                   <div class="p-avatar" style="background:${p?.color || '#FFF'};">${avHtml(p?.avatar, 32)}</div>
-                  <div style="font-weight:800;font-size:15px;">${esc(p?.name || '')}</div>
+                  <div style="font-weight:800;font-size:15px;">${esc(playerName(p))}</div>
                 </button>`;
             }).join('')}
           </div>
           <button id="uc-confirm-vote" class="btn btn-primary btn-full" ${!drafts.ucVote ? 'disabled' : ''}>${esc(t('confirmVote'))}</button>
         ` : gs.myVote ? `
           <div class="question-card" style="text-align:center;background:var(--mint-soft);">
-            ✅ ${esc(t('votedWait'))} (${esc(getPlayer(gs.myVote)?.name || '')})
+            ✅ ${esc(t('votedWait'))} (${esc(playerName(getPlayer(gs.myVote)))})
           </div>
         ` : ''}
 
@@ -1615,7 +1936,7 @@
       $app.innerHTML = `
         <div class="boom-card" style="background:var(--pink);">
           <div style="font-size:44px;">🃏</div>
-          <h2 style="margin:6px 0;">${esc(t('mrWhiteChance')(mw?.name || ''))}</h2>
+          <h2 style="margin:6px 0;">${esc(t('mrWhiteChance')(playerName(mw)))}</h2>
           ${gs.mrWhiteGuessText ? `<div class="pill pill-static pill-yellow" style="font-size:20px;padding:8px 18px;margin-top:8px;">“${esc(gs.mrWhiteGuessText)}”</div>` : ''}
         </div>
 
@@ -1657,7 +1978,7 @@
       $app.innerHTML = `
         <div class="question-card" style="text-align:center;background:${vs.isTie ? 'var(--sky-soft)' : 'var(--coral-soft)'};">
           <div style="font-size:40px;">${vs.isTie ? '⚖️' : '🚨'}</div>
-          <h2 style="margin:6px 0 4px;">${esc(vs.isTie ? t('tieTitle') : t('eliminatedTitle')(elimP?.name || ''))}</h2>
+          <h2 style="margin:6px 0 4px;">${esc(vs.isTie ? t('tieTitle') : t('eliminatedTitle')(playerName(elimP)))}</h2>
           ${elimP ? `<span class="pill pill-static pill-yellow" style="font-size:14px;">${esc(roleLabel(vs.eliminatedRole))}</span>` : ''}
         </div>
 
@@ -1668,7 +1989,7 @@
             return `
               <div class="bar-row">
                 <div class="bar-head">
-                  <span>${avEmoji(p?.avatar)} ${esc(p?.name || '')} <span style="font-size:12px;color:#64748B;">${voters}</span></span>
+                  <span>${avEmoji(p?.avatar)} ${esc(playerName(p))} <span style="font-size:12px;color:#64748B;">${voters}</span></span>
                   <span>${c}</span>
                 </div>
                 <div class="bar-track"><div class="bar-fill" style="width:${(c / maxC) * 100}%"></div></div>
@@ -1707,7 +2028,7 @@
               <div class="score-left">
                 <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
                 <div>
-                  <div class="p-name">${esc(p.name)}</div>
+                  <div class="p-name">${esc(playerName(p))}</div>
                   <span class="mini-badge ${badgeCls}">${esc(roleLabel(r))}</span>
                 </div>
               </div>
@@ -1730,16 +2051,20 @@
   }
 
   // ==========================================
-  // GAME 2 VIEW: NUMBER MASTER (v2 Trilingual + 3-Tier Ruler + Skip Timer)
+  // GAME 2 VIEW: NUMBER MASTER (v6 with 12 Hero Skills!)
   // ==========================================
   function renderNumberMaster() {
     const gs = room.gameState;
     const isHost = room.hostId === playerId;
     const qText = gs.question[`q_${lang}`] || gs.question.q_en;
     const uText = gs.question[`unit_${lang}`] || gs.question.unit_en;
+    const hid = myHeroId();
+    const hs = gs.myHeroState || {};
 
     if (gs.stage === 'GUESSING') {
       const submitted = gs.myGuess !== null;
+      const canFoxPeek = gs.heroSkills && hid === 'fox' && !submitted && hs.charges > 0 && !hs.peeked;
+
       $app.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <span class="pill pill-static pill-yellow">${esc(t('roundOf')(gs.round, gs.totalRounds))}</span>
@@ -1755,6 +2080,12 @@
           <span class="pill pill-static pill-mint">${esc(t('unitLabel'))}: ${esc(uText)}</span>
           <div class="question-text">${esc(qText)}</div>
         </div>
+
+        ${hs.peeked ? `
+          <div class="peek-intel-box">${esc(t('nmFoxPeekResult')(Hero.getName(hs.peeked.heroId, lang), formatNum(hs.peeked.value)))}</div>
+        ` : canFoxPeek ? `
+          <button id="nm-use-skill" type="button" class="hero-skill-btn">${esc(t('nmUseFoxBtn')(hs.charges))}</button>
+        ` : ''}
 
         ${!submitted ? `
           <div class="join-row" style="margin-bottom:14px;">
@@ -1774,7 +2105,7 @@
               <div class="player-chip ${done ? 'highlight' : ''}">
                 <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
                 <div class="p-meta">
-                  <div class="p-name">${esc(p.name)}</div>
+                  <div class="p-name">${esc(playerName(p))}</div>
                   <div class="p-sub">${done ? '✅ Locked' : '🤔 ...'}</div>
                 </div>
               </div>`;
@@ -1783,6 +2114,17 @@
 
         ${isHost ? `<button id="nm-skip-timer" class="btn btn-sm btn-yellow btn-full">${esc(t('skipTimerBtn'))}</button>` : ''}
       `;
+
+      document.getElementById('nm-use-skill')?.addEventListener('click', () => {
+        socket.emit('nm_use_skill', {}, (res) => {
+          if (res && !res.ok && res.error === 'NO_GUESS_YET') {
+            window.SoundFX.error();
+            toast(t('nmFoxNoGuess'));
+          } else {
+            window.SoundFX.fanfare();
+          }
+        });
+      });
 
       const inp = document.getElementById('nm-guess-input');
       if (inp) {
@@ -1800,6 +2142,12 @@
     }
 
     if (gs.stage === 'BETTING') {
+      const myBets = gs.myBets || [];
+      const needTwo = Boolean(gs.heroSkills && hs.doubleBetActive && gs.betOptions.length >= 2);
+      const betsDone = myBets.length >= (needTwo ? 2 : 1);
+      const canOcto = gs.heroSkills && hid === 'octopus' && hs.charges > 0 && !hs.doubleBetActive && myBets.length === 0 && gs.betOptions.length >= 2;
+      const canDino = gs.heroSkills && hid === 'dino' && hs.charges > 0 && !hs.allInActive;
+
       $app.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <span class="pill pill-static pill-yellow">${esc(t('roundOf')(gs.round, gs.totalRounds))}</span>
@@ -1808,16 +2156,20 @@
 
         <div class="timer-bar-wrap">
           <div class="timer-track"><div id="nm-timer-fill" class="timer-fill warn" style="width:100%;"></div></div>
-          <div id="nm-timer-num" class="timer-num">18s</div>
+          <div id="nm-timer-num" class="timer-num">20s</div>
         </div>
 
         <h2 class="sheet-title" style="font-size:22px;">${esc(t('betTitle'))}</h2>
         <p class="sheet-sub" style="margin-bottom:10px;">${esc(t('betSub'))}</p>
-        <div style="font-size:13.5px;font-weight:800;color:#475569;margin-bottom:10px;">📌 ${esc(qText)} (${esc(uText)})</div>
+        <div style="font-size:13.5px;font-weight:800;color:var(--muted);margin-bottom:10px;">📌 ${esc(qText)} (${esc(uText)})</div>
+
+        ${canOcto ? `<button id="nm-use-skill" type="button" class="hero-skill-btn">${esc(t('nmUseOctoBtn')(hs.charges))}</button>` : ''}
+        ${needTwo && myBets.length < 2 ? `<div class="peek-intel-box">${esc(t('nmOctoPickSecond'))} (${myBets.length}/2)</div>` : ''}
+        ${hs.allInActive ? `<div class="hero-skill-btn armed">${esc(t('nmDinoArmed'))}</div>` : canDino ? `<button id="nm-use-skill" type="button" class="hero-skill-btn dino-btn">${esc(t('nmUseDinoBtn'))}</button>` : ''}
 
         <div class="bet-strip">
           ${gs.betOptions.map(opt => {
-            const isSel = gs.myBet === opt.key;
+            const isSel = myBets.includes(opt.key);
             if (opt.key === 'ALL_TOO_HIGH') {
               return `
                 <button class="bet-card special ${isSel ? 'selected' : ''}" data-bet-key="ALL_TOO_HIGH">
@@ -1827,7 +2179,7 @@
             }
             const names = opt.guesserIds.map(id => {
               const p = getPlayer(id);
-              return p ? `${avEmoji(p.avatar)} ${p.name}` : '';
+              return p ? `${avEmoji(p.avatar)} ${playerName(p)}` : '';
             }).join(', ');
             return `
               <button class="bet-card ${isSel ? 'selected' : ''}" data-bet-key="${esc(opt.key)}">
@@ -1837,9 +2189,14 @@
           }).join('')}
         </div>
 
-        ${gs.myBet ? `<div style="text-align:center;font-weight:800;color:#16A34A;margin:8px 0;">✅ ${esc(t('betLocked'))}</div>` : ''}
+        ${betsDone ? `<div style="text-align:center;font-weight:800;color:#16A34A;margin:8px 0;">✅ ${esc(t('betLocked'))}</div>` : ''}
         ${isHost ? `<button id="nm-skip-timer" class="btn btn-sm btn-yellow btn-full" style="margin-top:8px;">${esc(t('skipTimerBtn'))}</button>` : ''}
       `;
+
+      document.getElementById('nm-use-skill')?.addEventListener('click', () => {
+        window.SoundFX.fanfare();
+        socket.emit('nm_use_skill', {});
+      });
 
       $app.querySelectorAll('[data-bet-key]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1856,7 +2213,6 @@
       const fact = res[`fact_${lang}`] || res.fact_en;
       const badgeText = (b) => b === 'closest' ? t('badgeClosest') : b === 'bullseye' ? t('badgeBullseye') : b === 'solo_bet' ? t('badgeSoloBet') : t('badgeBetWin');
 
-      // Sort guesses ascending so adjacent pins get staggered across 3 tiers (prevents overlap!)
       const guessedPlayers = room.players
         .filter(p => res.breakdown[p.id]?.guess !== null)
         .sort((a, b) => res.breakdown[a.id].guess - res.breakdown[b.id].guess);
@@ -1888,7 +2244,7 @@
               const gVal = res.breakdown[p.id].guess;
               const tier = idx % 3;
               return `
-                <div class="ruler-pin" style="left:${pct(gVal)}%;" title="${esc(p.name)}: ${gVal}">
+                <div class="ruler-pin" style="left:${pct(gVal)}%;" title="${esc(playerName(p))}: ${gVal}">
                   <div class="ruler-label tier-${tier}">${avEmoji(p.avatar)} ${esc(formatNum(gVal))}</div>
                   <div class="ruler-dot" style="background:${p.color};"></div>
                 </div>`;
@@ -1899,7 +2255,7 @@
           </div>
 
           ${hasBets ? `
-            <div style="font-size:11.5px;font-weight:800;color:#64748B;text-align:center;margin-top:4px;">🪙 ${esc(t('betSummaryLabel'))}</div>
+            <div style="font-size:11.5px;font-weight:800;color:var(--muted);text-align:center;margin-top:4px;">🪙 ${esc(t('betSummaryLabel'))}</div>
             <div class="bet-result-strip">
               ${gs.betOptions.filter(o => (gs.betsByOption[o.key] || []).length > 0).map(o => {
                 const isWin = o.key === res.winningBetKey;
@@ -1915,21 +2271,22 @@
 
         <div class="score-list">
           ${sortedPlayers.map((p, i) => {
-            const b = res.breakdown[p.id] || { guess: null, delta: 0, badges: [] };
+            const b = res.breakdown[p.id] || { guess: null, delta: 0, badges: [], heroTags: [] };
             return `
               <div class="score-row ${i === 0 ? 'rank-1' : ''}">
                 <div class="score-left">
                   <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
                   <div>
-                    <div class="p-name">${esc(p.name)} <span style="font-size:12px;color:#64748B;">(${b.guess !== null ? esc(formatNum(b.guess)) : '—'})</span></div>
+                    <div class="p-name">${esc(playerName(p))} <span style="font-size:12px;color:var(--muted);">(${b.guess !== null ? esc(formatNum(b.guess)) : '—'})</span></div>
                     <div class="score-badges">
-                      ${b.badges.map(bg => `<span class="mini-badge ${bg === 'solo_bet' ? 'gold' : bg === 'bullseye' ? 'pink' : ''}">${esc(badgeText(bg))}</span>`).join('')}
+                      ${(b.badges || []).map(bg => `<span class="mini-badge ${bg === 'solo_bet' ? 'gold' : bg === 'bullseye' ? 'pink' : ''}">${esc(badgeText(bg))}</span>`).join('')}
+                      ${(b.heroTags || []).map(ht => `<span class="mini-badge ${ht.val < 0 ? 'hero-neg' : 'hero-tag'}">${esc(formatHeroTag(ht))}</span>`).join('')}
                     </div>
                   </div>
                 </div>
                 <div style="text-align:right;flex-shrink:0;">
                   <div style="font-weight:900;font-size:18px;font-family:var(--font-display);" data-count-from="${prevScores[p.id] ?? p.score}" data-count-to="${p.score}">${p.score}</div>
-                  ${b.delta > 0 ? `<div style="font-size:12px;font-weight:900;color:#16A34A;">+${b.delta}</div>` : ''}
+                  ${b.delta > 0 ? `<div style="font-size:12px;font-weight:900;color:#16A34A;">+${b.delta}</div>` : b.delta < 0 ? `<div style="font-size:12px;font-weight:900;color:#EF4444;">${b.delta}</div>` : ''}
                 </div>
               </div>`;
           }).join('')}
@@ -1939,7 +2296,7 @@
           <button id="nm-next" class="btn btn-primary btn-full">
             ${gs.round >= gs.totalRounds ? '🏆 ' + esc(t('viewFinal')) : esc(t('nextQuestion')) + ' →'}
           </button>
-        ` : `<div style="text-align:center;color:#64748B;font-weight:800;">⏳ ${esc(t('waitingHost'))}</div>`}
+        ` : `<div style="text-align:center;color:var(--muted);font-weight:800;">⏳ ${esc(t('waitingHost'))}</div>`}
         ${renderReactionBar()}
       `;
 
@@ -1954,9 +2311,9 @@
     $app.innerHTML = `
       <h1 class="sheet-title" style="text-align:center;">${esc(t('gameOverTitle'))}</h1>
       <div class="tag-row" style="justify-content:center;margin-bottom:16px;">
-        ${aw.mvpId ? `<span class="pill pill-static pill-yellow">${esc(t('awardMvp'))}: ${esc(avEmoji(getPlayer(aw.mvpId)?.avatar))} ${esc(getPlayer(aw.mvpId)?.name || '')}</span>` : ''}
-        ${aw.calculatorId ? `<span class="pill pill-static pill-mint">${esc(t('awardCalc'))}: ${esc(getPlayer(aw.calculatorId)?.name || '')}</span>` : ''}
-        ${aw.bettorId ? `<span class="pill pill-static pill-pink">${esc(t('awardBet'))}: ${esc(getPlayer(aw.bettorId)?.name || '')}</span>` : ''}
+        ${aw.mvpId ? `<span class="pill pill-static pill-yellow">${esc(t('awardMvp'))}: ${esc(avEmoji(getPlayer(aw.mvpId)?.avatar))} ${esc(playerName(getPlayer(aw.mvpId)))}</span>` : ''}
+        ${aw.calculatorId ? `<span class="pill pill-static pill-mint">${esc(t('awardCalc'))}: ${esc(playerName(getPlayer(aw.calculatorId)))}</span>` : ''}
+        ${aw.bettorId ? `<span class="pill pill-static pill-pink">${esc(t('awardBet'))}: ${esc(playerName(getPlayer(aw.bettorId)))}</span>` : ''}
       </div>
 
       <div class="score-list">
@@ -1965,7 +2322,7 @@
             <div class="score-left">
               <strong style="width:24px;font-size:18px;">${idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : '#' + (idx + 1)}</strong>
               <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
-              <div class="p-name">${esc(p.name)}</div>
+              <div class="p-name">${esc(playerName(p))}</div>
             </div>
             <div style="font-weight:900;font-size:20px;">${p.score} pts</div>
           </div>
@@ -1977,7 +2334,7 @@
           <button id="btn-again" class="btn btn-primary">🔄 ${esc(t('playAgain'))}</button>
           <button id="btn-to-lobby" class="btn btn-yellow">🎲 ${esc(t('backLobby'))}</button>
         </div>
-      ` : `<div style="text-align:center;color:#64748B;font-weight:800;">⏳ ${esc(t('waitingHost'))}</div>`}
+      ` : `<div style="text-align:center;color:var(--muted);font-weight:800;">⏳ ${esc(t('waitingHost'))}</div>`}
       ${renderReactionBar()}
     `;
     bindReactionButtons();
@@ -2110,7 +2467,7 @@
           <span class="pill pill-static pill-yellow" style="margin-bottom:12px;">${esc(t('roundOf')(gs.round, gs.totalRounds))}</span>
           <div class="question-card" style="text-align:center;">
             <div style="font-size:44px;">😈</div>
-            <h2 style="margin:6px 0;">${esc(t('trapWaitTitle')(tm?.name || ''))}</h2>
+            <h2 style="margin:6px 0;">${esc(t('trapWaitTitle')(playerName(tm)))}</h2>
             <p style="margin:0 0 12px;color:#475569;font-size:14px;">${esc(t('trapWaitSub'))}</p>
             <div class="pill pill-static pill-mint" style="font-size:19px;padding:8px 18px;">${esc(promptTitle)}</div>
             ${promptSub ? `<div style="font-size:12px;color:#64748B;margin-top:8px;font-weight:700;">${esc(promptSub)}</div>` : ''}
@@ -2145,7 +2502,7 @@
           <div class="bomb-icon-anim" style="color:var(--red);">${Ico.get('bomb', 56)}</div>
           <div id="wb-countdown" class="bomb-countdown">${gs.turnDuration}.0s</div>
           <div style="font-size:18px;font-weight:900;margin-top:4px;">
-            ${isMyTurn ? esc(t('yourTurnBomb')) : `${avEmoji(activeP?.avatar)} ${esc(t('turnOfPlayer')(activeP?.name || ''))}`}
+            ${isMyTurn ? esc(t('yourTurnBomb')) : `${avEmoji(activeP?.avatar)} ${esc(t('turnOfPlayer')(playerName(activeP)))}`}
           </div>
         </div>
 
@@ -2191,7 +2548,7 @@
               <div class="player-chip ${id === gs.activePlayerId ? 'active-turn' : ''}">
                 <div class="p-avatar" style="background:${p?.color || '#FFF'};">${avHtml(p?.avatar, 32)}</div>
                 <div class="p-meta">
-                  <div class="p-name">${esc(p?.name || '')}<span class="lang-tag">${LANG_SHORT[p?.lang] || '中'}</span></div>
+                  <div class="p-name">${esc(playerName(p))}<span class="lang-tag">${LANG_SHORT[p?.lang] || '中'}</span></div>
                   <div class="p-sub">${id === gs.activePlayerId ? '💣 HOLDING' : `${p?.score || 0} pts`}</div>
                 </div>
               </div>`;
@@ -2247,7 +2604,7 @@
         <div class="boom-card">
           <div style="font-size:54px;line-height:1;">💥</div>
           <h2 style="margin:8px 0 6px;font-size:21px;font-weight:900;">
-            ${b.reason === 'TRAP' ? esc(t('boomTrap')(victim?.name || '', trigWord)) : esc(t('boomTimeout')(victim?.name || ''))}
+            ${b.reason === 'TRAP' ? esc(t('boomTrap')(playerName(victim), trigWord)) : esc(t('boomTimeout')(playerName(victim)))}
           </h2>
           <div style="margin-top:10px;font-size:13px;font-weight:800;color:#7F1D1D;">${esc(t('lockedTrapsProof'))}:</div>
           <div class="tag-row" style="justify-content:center;">
@@ -2269,7 +2626,7 @@
               <div class="score-row ${idx === 0 ? 'rank-1' : ''}">
                 <div class="score-left">
                   <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
-                  <div class="p-name">${esc(p.name)} ${p.id === b.victimId ? '💥' : p.id === b.trapMasterId ? '😈' : ''}</div>
+                  <div class="p-name">${esc(playerName(p))} ${p.id === b.victimId ? '💥' : p.id === b.trapMasterId ? '😈' : ''}</div>
                 </div>
                 <div style="text-align:right;">
                   <div style="font-weight:900;font-size:18px;font-family:var(--font-display);" data-count-from="${prevScores[p.id] ?? p.score}" data-count-to="${p.score}">${p.score}</div>
@@ -2302,7 +2659,7 @@
             <div class="score-left">
               <strong style="width:24px;font-size:18px;">${idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : '#' + (idx + 1)}</strong>
               <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
-              <div class="p-name">${esc(p.name)}</div>
+              <div class="p-name">${esc(playerName(p))}</div>
             </div>
             <div style="font-weight:900;font-size:20px;">${p.score} pts</div>
           </div>
@@ -2522,12 +2879,12 @@
         $app.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <span class="pill pill-static pill-yellow">${esc(t('roundOf')(gs.round, gs.totalRounds))}</span>
-            <span class="pill pill-static pill-lavender">${avEmoji(psychic?.avatar)} ${esc(psychic?.name || '')}</span>
+            <span class="pill pill-static pill-lavender">${avEmoji(psychic?.avatar)} ${esc(playerName(psychic))}</span>
           </div>
 
           <div class="question-card" style="text-align:center;">
             <div style="font-size:40px;">🔮</div>
-            <h2 style="margin:6px 0 4px;">${esc(t('wlWaitPsychic')(psychic?.name || ''))}</h2>
+            <h2 style="margin:6px 0 4px;">${esc(t('wlWaitPsychic')(playerName(psychic)))}</h2>
             <p style="margin:0;color:#475569;font-size:13.5px;">${esc(t('wlWaitPsychicSub'))}</p>
           </div>
 
@@ -2552,7 +2909,7 @@
 
         ${gs.clue ? `
           <div class="clue-banner">
-            <div style="font-size:12px;font-weight:800;color:#78350F;">${avEmoji(psychic?.avatar)} ${esc(psychic?.name || '')} · ${esc(t('wlClueLabel'))}</div>
+            <div style="font-size:12px;font-weight:800;color:#78350F;">${avEmoji(psychic?.avatar)} ${esc(playerName(psychic))} · ${esc(t('wlClueLabel'))}</div>
             <div class="clue-big">“${esc(gs.clue)}”</div>
           </div>
         ` : ''}
@@ -2590,7 +2947,7 @@
               <div class="player-chip ${done ? 'highlight' : ''}">
                 <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
                 <div class="p-meta">
-                  <div class="p-name">${esc(p.name)}</div>
+                  <div class="p-name">${esc(playerName(p))}</div>
                   <div class="p-sub">${done ? '✅ Locked' : '🎛️ ...'}</div>
                 </div>
               </div>`;
@@ -2642,7 +2999,7 @@
                 <div class="score-left">
                   <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
                   <div>
-                    <div class="p-name">${esc(p.name)} ${b.guess !== null ? `<span style="font-size:12px;color:#64748B;">(${b.guess})</span>` : ''}</div>
+                    <div class="p-name">${esc(playerName(p))} ${b.guess !== null ? `<span style="font-size:12px;color:#64748B;">(${b.guess})</span>` : ''}</div>
                     <span class="mini-badge ${bCls}">${esc(zoneLabel(b.zone, b.pts))}</span>
                   </div>
                 </div>
@@ -2673,9 +3030,9 @@
     $app.innerHTML = `
       <h1 class="sheet-title" style="text-align:center;">${esc(t('gameOverTitle'))}</h1>
       <div class="tag-row" style="justify-content:center;margin-bottom:16px;">
-        ${aw.mvpId ? `<span class="pill pill-static pill-yellow">${esc(t('awardMvp'))}: ${esc(avEmoji(getPlayer(aw.mvpId)?.avatar))} ${esc(getPlayer(aw.mvpId)?.name || '')}</span>` : ''}
-        ${aw.telepathId ? `<span class="pill pill-static pill-pink">${esc(t('wlAwardTelepath'))}: ${esc(getPlayer(aw.telepathId)?.name || '')}</span>` : ''}
-        ${aw.psychicId ? `<span class="pill pill-static pill-mint">${esc(t('wlAwardPsychic'))}: ${esc(getPlayer(aw.psychicId)?.name || '')}</span>` : ''}
+        ${aw.mvpId ? `<span class="pill pill-static pill-yellow">${esc(t('awardMvp'))}: ${esc(avEmoji(getPlayer(aw.mvpId)?.avatar))} ${esc(playerName(getPlayer(aw.mvpId)))}</span>` : ''}
+        ${aw.telepathId ? `<span class="pill pill-static pill-pink">${esc(t('wlAwardTelepath'))}: ${esc(playerName(getPlayer(aw.telepathId)))}</span>` : ''}
+        ${aw.psychicId ? `<span class="pill pill-static pill-mint">${esc(t('wlAwardPsychic'))}: ${esc(playerName(getPlayer(aw.psychicId)))}</span>` : ''}
       </div>
 
       <div class="score-list">
@@ -2684,7 +3041,7 @@
             <div class="score-left">
               <strong style="width:24px;font-size:18px;">${idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : '#' + (idx + 1)}</strong>
               <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
-              <div class="p-name">${esc(p.name)}</div>
+              <div class="p-name">${esc(playerName(p))}</div>
             </div>
             <div style="font-weight:900;font-size:20px;">${p.score} pts</div>
           </div>
@@ -2705,7 +3062,7 @@
   }
 
   // ==========================================
-  // GAME 5 VIEW: QUIZ SHOW (智力积分赛)
+  // GAME 5 VIEW: QUIZ SHOW (v6 with 12 Hero Skills!)
   // ==========================================
   function quizCatMeta(cat) {
     const map = {
@@ -2724,8 +3081,11 @@
     const isHost = room.hostId === playerId;
     const [catIcon, catLabel] = quizCatMeta(gs.category);
     const LETTERS = ['A', 'B', 'C', 'D'];
+    const hid = myHeroId();
+    const hs = gs.myHeroState || {};
 
     if (gs.stage === 'CATEGORY_PREVIEW') {
+      const canDino = gs.heroSkills && hid === 'dino' && hs.charges > 0 && !hs.meteorActive;
       $app.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <span class="pill pill-static pill-yellow">${esc(t('roundOf')(gs.round, gs.totalRounds))}</span>
@@ -2743,7 +3103,7 @@
           <div class="qs-cat-name">${esc(catLabel)}</div>
           ${gs.doubleActiveIds.length ? `
             <div style="margin-top:10px;font-size:13px;font-weight:800;">
-              ⚡ ×2: ${gs.doubleActiveIds.map(id => `${avEmoji(getPlayer(id)?.avatar)} ${esc(getPlayer(id)?.name || '')}`).join(', ')}
+              ⚡ ×2: ${gs.doubleActiveIds.map(id => `${avEmoji(getPlayer(id)?.avatar)} ${esc(playerName(getPlayer(id)))}`).join(', ')}
             </div>
           ` : ''}
         </div>
@@ -2751,9 +3111,15 @@
         ${gs.myDoubleActive ? `
           <div class="double-card-btn activated">${esc(t('qsDoubleActivated'))}</div>
         ` : gs.canUseDouble ? `
-          <button id="qs-use-double" class="double-card-btn">${esc(t('qsUseDoubleBtn'))}</button>
+          <button id="qs-use-double" class="double-card-btn">${esc(t('soloDoubleLeft')(gs.doubleCardsLeft || 1))}</button>
         ` : room.settings.doubleCard ? `
-          <div style="text-align:center;font-size:13px;font-weight:700;color:#64748B;margin-bottom:12px;">${esc(t('qsDoubleAlreadyUsed'))}</div>
+          <div style="text-align:center;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px;">${esc(t('qsDoubleAlreadyUsed'))}</div>
+        ` : ''}
+
+        ${hs.meteorActive ? `
+          <div class="hero-skill-btn armed">${esc(t('qsDinoArmed'))}</div>
+        ` : canDino ? `
+          <button id="qs-use-skill" type="button" class="hero-skill-btn dino-btn">${esc(t('qsUseDinoBtn'))}</button>
         ` : ''}
 
         ${isHost ? `<button id="qs-skip" class="btn btn-sm btn-yellow btn-full">${esc(t('qsSkipPreview'))}</button>` : ''}
@@ -2762,6 +3128,10 @@
       document.getElementById('qs-use-double')?.addEventListener('click', () => {
         window.SoundFX.fanfare();
         socket.emit('qs_use_double');
+      });
+      document.getElementById('qs-use-skill')?.addEventListener('click', () => {
+        window.SoundFX.fanfare();
+        socket.emit('qs_use_skill', {});
       });
       document.getElementById('qs-skip')?.addEventListener('click', () => {
         window.SoundFX.click();
@@ -2775,15 +3145,22 @@
       const qText = q[`q_${lang}`] || q.q_en;
       const opts = q[`opts_${lang}`] || q.opts_en;
       const myStreak = gs.streaks?.[playerId] || 0;
-      const picked = gs.myAnswer !== null;
+      const myPicks = gs.myPicks || [];
+      const locked = Boolean(gs.myLocked);
+      const elimIdx = hs.eliminatedOpt;
+
+      const canFox = gs.heroSkills && hid === 'fox' && !locked && hs.cd === 0 && elimIdx === null;
+      const canOcto = gs.heroSkills && hid === 'octopus' && !locked && !hs.twinActive && hs.charges > 0 && myPicks.length === 0;
+      const canDino = gs.heroSkills && hid === 'dino' && !locked && !hs.meteorActive && hs.charges > 0 && myPicks.length === 0;
 
       $app.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
-          <div style="display:flex;gap:6px;align-items:center;">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
             <span class="pill pill-static pill-yellow">${esc(t('roundOf')(gs.round, gs.totalRounds))}</span>
             <span class="pill pill-static pill-mint">${esc(catLabel)}</span>
             ${gs.isFinalDouble ? `<span class="pill pill-static pill-red">×2 FINAL</span>` : ''}
             ${gs.myDoubleActive ? `<span class="pill pill-static pill-pink">⚡ ×2 ON</span>` : ''}
+            ${hs.meteorActive ? `<span class="pill pill-static pill-red">🦖 ×3 ON</span>` : ''}
             ${myStreak >= 2 ? `<span class="streak-badge">🔥 ${myStreak}</span>` : ''}
           </div>
           <span class="pill pill-static pill-sky">${gs.answeredIds.length} / ${room.players.filter(p => p.connected).length} ✓</span>
@@ -2798,18 +3175,33 @@
           <div class="question-text" style="margin:2px 0;">${esc(qText)}</div>
         </div>
 
+        ${canFox ? `<button id="qs-use-skill" type="button" class="hero-skill-btn">${esc(t('qsUseFoxBtn'))}</button>` : ''}
+        ${canOcto ? `<button id="qs-use-skill" type="button" class="hero-skill-btn">${esc(t('qsUseOctoBtn')(hs.charges))}</button>` : ''}
+        ${hs.twinActive && !locked ? `<div class="peek-intel-box">${esc(t('qsOctoPickSecond'))} (${myPicks.length}/2)</div>` : ''}
+        ${canDino ? `<button id="qs-use-skill" type="button" class="hero-skill-btn dino-btn">${esc(t('qsUseDinoBtn'))}</button>` : ''}
+        ${hs.meteorActive && !locked ? `<div class="hero-skill-btn armed">${esc(t('qsDinoArmed'))}</div>` : ''}
+
         <div class="qs-options-grid">
-          ${opts.map((optText, i) => `
-            <button type="button" class="qs-opt-btn opt-${i} ${gs.myAnswer === i ? 'picked' : ''} ${picked && gs.myAnswer !== i ? 'dimmed' : ''}" data-qs-opt="${i}" ${picked ? 'disabled' : ''}>
-              <span class="qs-letter">${LETTERS[i]}</span>
-              <span>${esc(optText)}</span>
-            </button>
-          `).join('')}
+          ${opts.map((optText, i) => {
+            const isElim = i === elimIdx;
+            const isPicked = myPicks.includes(i);
+            const isDisabled = locked || isElim || isPicked;
+            return `
+              <button type="button" class="qs-opt-btn opt-${i} ${isPicked ? 'picked' : ''} ${isElim ? 'eliminated-opt' : ''} ${locked && !isPicked ? 'dimmed' : ''}" data-qs-opt="${i}" ${isDisabled ? 'disabled' : ''}>
+                <span class="qs-letter">${isElim ? '✕' : LETTERS[i]}</span>
+                <span>${esc(optText)}</span>
+              </button>`;
+          }).join('')}
         </div>
 
-        ${picked ? `<div style="text-align:center;font-weight:800;color:#16A34A;margin:6px 0 10px;">✅ ${esc(t('qsAnsweredWait'))}</div>` : ''}
+        ${locked ? `<div style="text-align:center;font-weight:800;color:#16A34A;margin:6px 0 10px;">✅ ${esc(t('qsAnsweredWait'))}</div>` : ''}
         ${isHost ? `<button id="qs-skip" class="btn btn-sm btn-yellow btn-full">${esc(t('skipTimerBtn'))}</button>` : ''}
       `;
+
+      document.getElementById('qs-use-skill')?.addEventListener('click', () => {
+        window.SoundFX.fanfare();
+        socket.emit('qs_use_skill', {});
+      });
 
       $app.querySelectorAll('[data-qs-opt]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2831,6 +3223,7 @@
       const opts = q[`opts_${lang}`] || q.opts_en;
       const note = rev[`note_${lang}`] || rev.note_en;
       const myB = rev.breakdown[playerId];
+      const myPicks = myB?.picks || [];
       const sorted = [...room.players].sort((a, b) => b.score - a.score);
 
       $app.innerHTML = `
@@ -2844,7 +3237,7 @@
         <div class="qs-options-grid">
           ${opts.map((optText, i) => {
             const isCorrect = i === rev.correctIdx;
-            const isMyWrong = gs.myAnswer === i && !isCorrect;
+            const isMyWrong = myPicks.includes(i) && !isCorrect;
             const pickers = (rev.optionPicks[i] || []).map(id => avEmoji(getPlayer(id)?.avatar)).join(' ');
             return `
               <div class="qs-opt-btn opt-${i} ${isCorrect ? 'correct' : isMyWrong ? 'wrong-pick' : 'dimmed'}" style="cursor:default;flex-direction:column;align-items:flex-start;gap:4px;">
@@ -2861,23 +3254,24 @@
 
         <div class="score-list">
           ${sorted.map((p, idx) => {
-            const b = rev.breakdown[p.id] || { pts: 0, correct: false, speedBonus: 0, streak: 0, usedDouble: false };
+            const b = rev.breakdown[p.id] || { pts: 0, correct: false, speedBonus: 0, streak: 0, usedDouble: false, heroTags: [] };
             return `
               <div class="score-row ${idx === 0 ? 'rank-1' : ''}">
                 <div class="score-left">
                   <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
                   <div>
-                    <div class="p-name">${esc(p.name)}</div>
+                    <div class="p-name">${esc(playerName(p))}</div>
                     <div class="score-badges">
                       ${b.correct && b.speedBonus >= 15 ? `<span class="mini-badge sky">${esc(t('qsSpeedBonus')(b.speedBonus))}</span>` : ''}
                       ${b.streak >= 2 ? `<span class="mini-badge gold">${esc(t('qsStreakBonus')(b.streak))}</span>` : ''}
                       ${b.usedDouble ? `<span class="mini-badge pink">⚡ ×2</span>` : ''}
+                      ${(b.heroTags || []).map(ht => `<span class="mini-badge ${ht.val < 0 ? 'hero-neg' : 'hero-tag'}">${esc(formatHeroTag(ht))}</span>`).join('')}
                     </div>
                   </div>
                 </div>
                 <div style="text-align:right;">
                   <div style="font-weight:900;font-size:18px;font-family:var(--font-display);" data-count-from="${prevScores[p.id] ?? p.score}" data-count-to="${p.score}">${p.score}</div>
-                  ${b.pts > 0 ? `<div style="font-size:12px;font-weight:900;color:#16A34A;">+${b.pts}</div>` : ''}
+                  ${b.pts > 0 ? `<div style="font-size:12px;font-weight:900;color:#16A34A;">+${b.pts}</div>` : b.pts < 0 ? `<div style="font-size:12px;font-weight:900;color:#EF4444;">${b.pts}</div>` : ''}
                 </div>
               </div>`;
           }).join('')}
@@ -2887,7 +3281,7 @@
           <button id="qs-next" class="btn btn-primary btn-full">
             ${gs.round >= gs.totalRounds ? '🏆 ' + esc(t('viewFinal')) : esc(t('nextQuestion')) + ' →'}
           </button>
-        ` : `<div style="text-align:center;color:#64748B;font-weight:800;">⏳ ${esc(t('waitingHost'))}</div>`}
+        ` : `<div style="text-align:center;color:var(--muted);font-weight:800;">⏳ ${esc(t('waitingHost'))}</div>`}
         ${renderReactionBar()}
       `;
 
@@ -2902,9 +3296,9 @@
     $app.innerHTML = `
       <h1 class="sheet-title" style="text-align:center;">${esc(t('gameOverTitle'))}</h1>
       <div class="tag-row" style="justify-content:center;margin-bottom:16px;">
-        ${aw.mvpId ? `<span class="pill pill-static pill-yellow">${esc(t('awardMvp'))}: ${esc(avEmoji(getPlayer(aw.mvpId)?.avatar))} ${esc(getPlayer(aw.mvpId)?.name || '')}</span>` : ''}
-        ${aw.fastestId ? `<span class="pill pill-static pill-sky">${esc(t('qsAwardFast'))}: ${esc(getPlayer(aw.fastestId)?.name || '')}</span>` : ''}
-        ${aw.streakerId ? `<span class="pill pill-static pill-pink">${esc(t('qsAwardStreak')(aw.maxStreakVal))}: ${esc(getPlayer(aw.streakerId)?.name || '')}</span>` : ''}
+        ${aw.mvpId ? `<span class="pill pill-static pill-yellow">${esc(t('awardMvp'))}: ${esc(avEmoji(getPlayer(aw.mvpId)?.avatar))} ${esc(playerName(getPlayer(aw.mvpId)))}</span>` : ''}
+        ${aw.fastestId ? `<span class="pill pill-static pill-sky">${esc(t('qsAwardFast'))}: ${esc(playerName(getPlayer(aw.fastestId)))}</span>` : ''}
+        ${aw.streakerId ? `<span class="pill pill-static pill-pink">${esc(t('qsAwardStreak')(aw.maxStreakVal))}: ${esc(playerName(getPlayer(aw.streakerId)))}</span>` : ''}
       </div>
 
       <div class="score-list">
@@ -2913,7 +3307,7 @@
             <div class="score-left">
               <strong style="width:24px;font-size:18px;">${idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : '#' + (idx + 1)}</strong>
               <div class="p-avatar" style="background:${p.color};">${avHtml(p.avatar, 32)}</div>
-              <div class="p-name">${esc(p.name)}</div>
+              <div class="p-name">${esc(playerName(p))}</div>
             </div>
             <div style="font-weight:900;font-size:20px;">${p.score} pts</div>
           </div>
@@ -2925,7 +3319,7 @@
           <button id="btn-again" class="btn btn-primary">🔄 ${esc(t('playAgain'))}</button>
           <button id="btn-to-lobby" class="btn btn-yellow">🎲 ${esc(t('backLobby'))}</button>
         </div>
-      ` : `<div style="text-align:center;color:#64748B;font-weight:800;">⏳ ${esc(t('waitingHost'))}</div>`}
+      ` : `<div style="text-align:center;color:var(--muted);font-weight:800;">⏳ ${esc(t('waitingHost'))}</div>`}
       ${renderReactionBar()}
     `;
     bindReactionButtons();
@@ -2933,9 +3327,8 @@
     document.getElementById('btn-to-lobby')?.addEventListener('click', () => { window.SoundFX.click(); socket.emit('back_to_lobby'); });
   }
 
-
   // ==========================================
-  // QUIZ SHOW SOLO MODE ENGINE & VIEW
+  // QUIZ SHOW SOLO MODE ENGINE & VIEW (v6 with ALL 12 Hero Skills!)
   // ==========================================
   function clearSoloTimer() {
     if (soloState && soloState.timer) {
@@ -2955,12 +3348,26 @@
       const data = await res.json();
       if (!data.questions || !data.questions.length) throw new Error('Empty pool');
 
+      const hid = profile.heroId;
+      const heroSkills = setupSettings.heroSkills !== false;
+
       soloState = {
         format: soloFormat,
+        heroId: hid,
+        heroSkills,
+        heroState: {
+          cd: 0,
+          charges: hid === 'octopus' ? 2 : (hid === 'dino' ? 1 : 0),
+          shieldLeft: hid === 'panda' ? 1 : 0,
+          eliminatedOpt: null,
+          twinActive: false,
+          meteorActive: false,
+          comebackGranted: false
+        },
         answerTime: Number(setupSettings.answerTime) || 18,
         questions: data.questions,
         index: -1,
-        stage: 'PREVIEW', // PREVIEW | QUESTION | REVEAL | GAME_OVER
+        stage: 'PREVIEW',
         score: 0,
         prevScore: 0,
         hearts: 3,
@@ -2971,9 +3378,9 @@
         doubleCardsLeft: 1,
         doubleActive: false,
         isFinalDouble: false,
-        myAnswer: null,
+        myPicks: [],
         lastResult: null,
-        history: [], // 'hit' | 'streak' | 'miss'
+        history: [],
         clearedAll: false,
         isNewRecord: false,
         phaseDuration: 4,
@@ -3000,13 +3407,19 @@
       return;
     }
 
+    const hs = soloState.heroState;
+    if (hs.cd > 0) hs.cd -= 1;
+    hs.eliminatedOpt = null;
+    hs.twinActive = false;
+    hs.meteorActive = false;
+
     soloState.doubleActive = false;
-    soloState.myAnswer = null;
+    soloState.myPicks = [];
     soloState.lastResult = null;
     soloState.isFinalDouble = (soloState.format === 'sprint' && soloState.index === soloState.questions.length - 1);
 
-    // Show category preview if player has a boost card or it's the final double round
-    if (soloState.doubleCardsLeft > 0 || soloState.isFinalDouble) {
+    const dinoReady = soloState.heroSkills && soloState.heroId === 'dino' && hs.charges > 0;
+    if (soloState.doubleCardsLeft > 0 || dinoReady || soloState.isFinalDouble) {
       soloState.stage = 'PREVIEW';
       soloState.phaseDuration = 4;
       soloState.phaseEndsAt = Date.now() + 4000;
@@ -3028,70 +3441,200 @@
     lastBeepSec = -1;
     window.SoundFX.pop();
     render();
-    soloState.timer = setTimeout(() => submitSoloAnswer(null), soloState.answerTime * 1000 + 150);
+    soloState.timer = setTimeout(() => finalizeSoloAnswer(true), soloState.answerTime * 1000 + 150);
   }
 
-  function submitSoloAnswer(optIdx) {
-    clearSoloTimer();
-    if (!soloState || soloState.stage !== 'QUESTION') return;
+  function useSoloHeroSkill() {
+    const s = soloState;
+    if (!s || !s.heroSkills) return;
+    const hs = s.heroState;
+    const q = s.questions[s.index];
 
-    const q = soloState.questions[soloState.index];
-    const correct = optIdx !== null && optIdx === q.correctIdx;
-    soloState.myAnswer = optIdx;
-    soloState.prevScore = soloState.score;
+    if (s.heroId === 'fox' && s.stage === 'QUESTION' && hs.cd === 0 && hs.eliminatedOpt === null) {
+      const wrongs = [0, 1, 2, 3].filter(i => i !== q.correctIdx);
+      hs.eliminatedOpt = wrongs[Math.floor(Math.random() * wrongs.length)];
+      hs.cd = 3;
+      window.SoundFX.fanfare();
+      render();
+      return;
+    }
+    if (s.heroId === 'octopus' && s.stage === 'QUESTION' && hs.charges > 0 && !hs.twinActive && s.myPicks.length === 0) {
+      hs.charges -= 1;
+      hs.twinActive = true;
+      window.SoundFX.fanfare();
+      render();
+      return;
+    }
+    if (s.heroId === 'dino' && (s.stage === 'PREVIEW' || (s.stage === 'QUESTION' && s.myPicks.length === 0)) && hs.charges > 0 && !hs.meteorActive) {
+      hs.charges -= 1;
+      hs.meteorActive = true;
+      window.SoundFX.fanfare();
+      render();
+    }
+  }
+
+  function pickSoloOption(optIdx) {
+    const s = soloState;
+    if (!s || s.stage !== 'QUESTION') return;
+    const hs = s.heroState;
+    if (optIdx === hs.eliminatedOpt || s.myPicks.includes(optIdx)) return;
+
+    s.myPicks.push(optIdx);
+    if (s.heroSkills && hs.twinActive && s.myPicks.length < 2) {
+      window.SoundFX.pop();
+      render();
+      return;
+    }
+    finalizeSoloAnswer(false);
+  }
+
+  function finalizeSoloAnswer(timedOut) {
+    clearSoloTimer();
+    const s = soloState;
+    if (!s || s.stage !== 'QUESTION') return;
+
+    const q = s.questions[s.index];
+    const hs = s.heroState;
+    const hid = s.heroId;
+    const heroSkills = Boolean(s.heroSkills);
+    const picks = s.myPicks;
+    const correct = picks.includes(q.correctIdx);
+    s.prevScore = s.score;
 
     let pts = 0;
     let speedBonus = 0;
     let boostRecharged = false;
+    const heroTags = [];
+    const roundNum = s.index + 1;
 
     if (correct) {
-      soloState.correctCount += 1;
-      soloState.streak += 1;
-      if (soloState.streak > soloState.maxStreak) soloState.maxStreak = soloState.streak;
+      s.correctCount += 1;
+      s.streak += 1;
+      if (s.streak > s.maxStreak) s.maxStreak = s.streak;
 
-      const totalMs = soloState.answerTime * 1000;
-      const elapsed = Math.max(0, Date.now() - soloState.questionStartedAt);
-      const remainRatio = Math.max(0, Math.min(1, 1 - elapsed / totalMs));
-      speedBonus = Math.round(remainRatio * 50);
-      const streakBonus = soloState.streak >= 2 ? Math.min(soloState.streak - 1, 3) * 25 : 0;
-      pts = 100 + speedBonus + streakBonus;
-      if (soloState.doubleActive) pts *= 2;
-      if (soloState.isFinalDouble) pts *= 2;
+      const totalMs = s.answerTime * 1000;
+      const elapsed = Math.max(0, Date.now() - s.questionStartedAt);
+      const remainMs = Math.max(0, totalMs - elapsed);
+      const remainRatio = Math.max(0, Math.min(1, remainMs / totalMs));
 
-      soloState.score += pts;
-      soloState.history.push(soloState.doubleActive || soloState.streak >= 3 ? 'streak' : 'hit');
+      let flatExtra = 0;
+      if (heroSkills && hid === 'panda') {
+        flatExtra += 35;
+        heroTags.push({ key: 'qs_panda_zen', val: 35 });
+      } else {
+        speedBonus = Math.round(remainRatio * 50);
+        if (heroSkills && hid === 'bunny' && elapsed <= 4000) {
+          speedBonus *= 2;
+          heroTags.push({ key: 'qs_bunny', val: speedBonus });
+        }
+      }
 
-      // In survival mode, every 5-streak earns +1 bonus x2 card!
-      if (soloState.format === 'survival' && soloState.streak > 0 && soloState.streak % 5 === 0) {
-        soloState.doubleCardsLeft += 1;
+      let streakBonus = 0;
+      if (heroSkills && hid === 'unicorn' && s.streak >= 3) {
+        streakBonus = (s.streak - 1) * 35;
+        heroTags.push({ key: 'qs_unicorn', val: streakBonus });
+      } else if (s.streak >= 2) {
+        streakBonus = Math.min(s.streak - 1, 3) * 25;
+      }
+
+      pts = 100 + speedBonus + streakBonus + flatExtra;
+
+      if (heroSkills) {
+        if (hid === 'cat' && picks.includes(2)) {
+          pts += 80;
+          heroTags.push({ key: 'qs_cat', val: 80 });
+        }
+        if (hid === 'shiba' && elapsed <= totalMs * 0.5) {
+          pts += 30;
+          heroTags.push({ key: 'qs_shiba_solo', val: 30 });
+        }
+        if (hid === 'penguin' && remainMs <= 5000) {
+          pts += 90;
+          heroTags.push({ key: 'qs_penguin_solo_t', val: 90 });
+        }
+        if (hid === 'bear' && ((s.format === 'survival' && s.hearts === 1) || (s.format === 'sprint' && roundNum >= 7))) {
+          pts += 65;
+          heroTags.push({ key: 'qs_bear', val: 65 });
+        }
+        if (hid === 'lion' && s.streak >= 3) {
+          pts += 30;
+          heroTags.push({ key: 'qs_lion_solo', val: 30 });
+        }
+        if (hid === 'octopus' && hs.twinActive && picks.length >= 2) {
+          pts = Math.round(pts * 0.85);
+          heroTags.push({ key: 'qs_octopus', val: 85 });
+        }
+        if (hid === 'frog') {
+          if (roundNum % 2 === 0) {
+            pts = Math.round(pts * 1.35);
+            heroTags.push({ key: 'qs_frog_up', val: 135 });
+          } else {
+            pts = Math.round(pts * 0.85);
+            heroTags.push({ key: 'qs_frog_down', val: 85 });
+          }
+        }
+        if (hid === 'dino' && hs.meteorActive) {
+          pts *= 3;
+          heroTags.push({ key: 'qs_dino_hit', val: 3 });
+        }
+      }
+
+      if (s.doubleActive) pts *= 2;
+      if (s.isFinalDouble) pts *= 2;
+
+      s.score += pts;
+      s.history.push(s.doubleActive || s.streak >= 3 ? 'streak' : 'hit');
+
+      if (s.format === 'survival' && s.streak > 0 && s.streak % 5 === 0) {
+        s.doubleCardsLeft += 1;
         boostRecharged = true;
       }
 
       window.SoundFX.success();
       window.FX.edgeFlash('success');
-      if (soloState.streak >= 3 || soloState.doubleActive || boostRecharged) window.FX.miniPop();
+      if (s.streak >= 3 || s.doubleActive || boostRecharged || (hid === 'dino' && hs.meteorActive)) window.FX.miniPop();
     } else {
-      soloState.streak = 0;
-      soloState.history.push('miss');
-      if (soloState.format === 'survival') {
-        soloState.hearts = Math.max(0, soloState.hearts - 1);
+      const hadHighStreak = s.streak >= 3;
+      if (heroSkills && hid === 'panda' && s.streak > 0 && hs.shieldLeft > 0) {
+        hs.shieldLeft -= 1;
+        heroTags.push({ key: 'qs_panda_shield', val: 0 });
+      } else {
+        s.streak = 0;
+        if (heroSkills && hid === 'lion' && hadHighStreak && !hs.comebackGranted) {
+          hs.comebackGranted = true;
+          s.doubleCardsLeft += 1;
+          heroTags.push({ key: 'qs_lion_roar', val: 1 });
+        }
+      }
+
+      if (heroSkills && hid === 'dino' && hs.meteorActive) {
+        const loss = Math.min(s.score, 100);
+        s.score -= loss;
+        pts = -loss;
+        heroTags.push({ key: 'qs_dino_miss', val: -loss });
+      }
+
+      s.history.push('miss');
+      if (s.format === 'survival') {
+        s.hearts = Math.max(0, s.hearts - 1);
       }
       window.SoundFX.error();
       window.FX.edgeFlash('danger');
       window.FX.shakeSheet();
     }
 
-    soloState.lastResult = {
+    s.lastResult = {
       correct,
-      timedOut: optIdx === null,
+      timedOut: timedOut && picks.length === 0,
       pts,
       speedBonus,
-      streak: soloState.streak,
-      usedDouble: soloState.doubleActive,
-      boostRecharged
+      streak: s.streak,
+      usedDouble: s.doubleActive,
+      boostRecharged,
+      heroTags
     };
-    soloState.stage = 'REVEAL';
-    soloState.phaseEndsAt = 0;
+    s.stage = 'REVEAL';
+    s.phaseEndsAt = 0;
     render();
     window.FX.animateCounters($app);
   }
@@ -3154,8 +3697,10 @@
     const qCounterText = s.format === 'sprint'
       ? t('roundOf')(s.index + 1, s.questions.length)
       : `#${s.index + 1}`;
+    const hs = s.heroState;
 
     if (s.stage === 'PREVIEW') {
+      const canDino = s.heroSkills && s.heroId === 'dino' && hs.charges > 0 && !hs.meteorActive;
       $app.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
           <div style="display:flex;gap:6px;align-items:center;">
@@ -3181,10 +3726,16 @@
         ` : s.doubleCardsLeft > 0 ? `
           <button id="solo-use-double" class="double-card-btn">${esc(t('soloDoubleLeft')(s.doubleCardsLeft))}</button>
         ` : `
-          <div style="text-align:center;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:12px;">
+          <div style="text-align:center;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px;">
             ${esc(s.format === 'survival' ? t('soloDoubleNone') : t('soloDoubleNoneSprint'))}
           </div>
         `}
+
+        ${hs.meteorActive ? `
+          <div class="hero-skill-btn armed">${esc(t('qsDinoArmed'))}</div>
+        ` : canDino ? `
+          <button id="solo-use-skill" type="button" class="hero-skill-btn dino-btn">${esc(t('qsUseDinoBtn'))}</button>
+        ` : ''}
 
         <button id="solo-skip-preview" class="btn btn-sm btn-yellow btn-full">${esc(t('qsSkipPreview'))}</button>
       `;
@@ -3196,6 +3747,7 @@
         window.SoundFX.fanfare();
         render();
       });
+      document.getElementById('solo-use-skill')?.addEventListener('click', useSoloHeroSkill);
       document.getElementById('solo-skip-preview')?.addEventListener('click', () => {
         window.SoundFX.click();
         beginSoloQuestion();
@@ -3206,6 +3758,11 @@
     if (s.stage === 'QUESTION') {
       const qText = q[`q_${lang}`] || q.q_en;
       const opts = q[`opts_${lang}`] || q.opts_en;
+      const elimIdx = hs.eliminatedOpt;
+
+      const canFox = s.heroSkills && s.heroId === 'fox' && hs.cd === 0 && elimIdx === null;
+      const canOcto = s.heroSkills && s.heroId === 'octopus' && !hs.twinActive && hs.charges > 0 && s.myPicks.length === 0;
+      const canDino = s.heroSkills && s.heroId === 'dino' && !hs.meteorActive && hs.charges > 0 && s.myPicks.length === 0;
 
       $app.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
@@ -3215,6 +3772,7 @@
             ${s.format === 'survival' ? renderSoloHearts(s.hearts, s.maxHearts) : ''}
             ${s.isFinalDouble ? `<span class="pill pill-static pill-red">×2 FINAL</span>` : ''}
             ${s.doubleActive ? `<span class="pill pill-static pill-pink">⚡ ×2 ON</span>` : ''}
+            ${hs.meteorActive ? `<span class="pill pill-static pill-red">🦖 ×3 ON</span>` : ''}
             ${s.streak >= 2 ? `<span class="streak-badge">🔥 ${s.streak}</span>` : ''}
           </div>
           <span class="pill pill-static pill-sky" style="font-family:var(--font-display);">${formatNum(s.score)} pts</span>
@@ -3229,19 +3787,29 @@
           <div class="question-text" style="margin:2px 0;">${esc(qText)}</div>
         </div>
 
+        ${canFox ? `<button id="solo-use-skill" type="button" class="hero-skill-btn">${esc(t('qsUseFoxBtn'))}</button>` : ''}
+        ${canOcto ? `<button id="solo-use-skill" type="button" class="hero-skill-btn">${esc(t('qsUseOctoBtn')(hs.charges))}</button>` : ''}
+        ${hs.twinActive ? `<div class="peek-intel-box">${esc(t('qsOctoPickSecond'))} (${s.myPicks.length}/2)</div>` : ''}
+        ${canDino ? `<button id="solo-use-skill" type="button" class="hero-skill-btn dino-btn">${esc(t('qsUseDinoBtn'))}</button>` : ''}
+        ${hs.meteorActive ? `<div class="hero-skill-btn armed">${esc(t('qsDinoArmed'))}</div>` : ''}
+
         <div class="qs-options-grid">
-          ${opts.map((optText, i) => `
-            <button type="button" class="qs-opt-btn opt-${i}" data-solo-opt="${i}">
-              <span class="qs-letter">${LETTERS[i]}</span>
-              <span>${esc(optText)}</span>
-            </button>
-          `).join('')}
+          ${opts.map((optText, i) => {
+            const isElim = i === elimIdx;
+            const isPicked = s.myPicks.includes(i);
+            return `
+              <button type="button" class="qs-opt-btn opt-${i} ${isPicked ? 'picked' : ''} ${isElim ? 'eliminated-opt' : ''}" data-solo-opt="${i}" ${(isElim || isPicked) ? 'disabled' : ''}>
+                <span class="qs-letter">${isElim ? '✕' : LETTERS[i]}</span>
+                <span>${esc(optText)}</span>
+              </button>`;
+          }).join('')}
         </div>
       `;
 
+      document.getElementById('solo-use-skill')?.addEventListener('click', useSoloHeroSkill);
       $app.querySelectorAll('[data-solo-opt]').forEach(btn => {
         btn.addEventListener('click', () => {
-          submitSoloAnswer(Number(btn.dataset.soloOpt));
+          pickSoloOption(Number(btn.dataset.soloOpt));
         });
       });
       return;
@@ -3266,7 +3834,7 @@
           <div style="text-align:right;">
             <span style="font-family:var(--font-display);font-size:20px;font-weight:700;" data-count-from="${s.prevScore}" data-count-to="${s.score}">${s.score}</span>
             <span style="font-size:12px;font-weight:800;color:var(--muted);"> pts</span>
-            ${r.pts > 0 ? `<span style="font-size:13px;font-weight:900;color:#16A34A;margin-left:4px;">+${r.pts}</span>` : ''}
+            ${r.pts > 0 ? `<span style="font-size:13px;font-weight:900;color:#16A34A;margin-left:4px;">+${r.pts}</span>` : r.pts < 0 ? `<span style="font-size:13px;font-weight:900;color:#EF4444;margin-left:4px;">${r.pts}</span>` : ''}
           </div>
         </div>
 
@@ -3274,6 +3842,7 @@
           ${r.correct && r.speedBonus >= 15 ? `<span class="mini-badge sky">${esc(t('qsSpeedBonus')(r.speedBonus))}</span>` : ''}
           ${r.streak >= 2 ? `<span class="mini-badge gold">${esc(t('qsStreakBonus')(r.streak))}</span>` : ''}
           ${r.usedDouble ? `<span class="mini-badge pink">⚡ ×2</span>` : ''}
+          ${(r.heroTags || []).map(ht => `<span class="mini-badge ${ht.val < 0 ? 'hero-neg' : 'hero-tag'}">${esc(formatHeroTag(ht))}</span>`).join('')}
           ${!r.correct && s.format === 'survival' ? `<span class="mini-badge pink">${esc(t('soloHeartLost'))}</span>` : ''}
         </div>
 
@@ -3288,7 +3857,7 @@
         <div class="qs-options-grid">
           ${opts.map((optText, i) => {
             const isCorrect = i === q.correctIdx;
-            const isMyWrong = s.myAnswer === i && !isCorrect;
+            const isMyWrong = s.myPicks.includes(i) && !isCorrect;
             return `
               <div class="qs-opt-btn opt-${i} ${isCorrect ? 'correct' : isMyWrong ? 'wrong-pick' : 'dimmed'}" style="cursor:default;">
                 <span class="qs-letter">${isCorrect ? '✓' : LETTERS[i]}</span>
@@ -3324,6 +3893,7 @@
     const rank = getSoloRank(s.score, accuracy, s.format);
     const emojiBlocks = s.history.map(h => h === 'streak' ? '🔥' : h === 'hit' ? '🟩' : '🟥').join('');
     const bestScore = getSoloBest(s.format);
+    const heroNameStr = Hero.getName(s.heroId, lang);
 
     $app.innerHTML = `
       <div class="solo-rank-hero">
@@ -3331,6 +3901,7 @@
         <h2 style="margin:4px 0 4px;font-family:var(--font-display);font-size:24px;">
           ${esc(s.clearedAll ? t('soloClearedTitle') : t('soloGameOverTitle'))}
         </h2>
+        <div style="font-size:13.5px;font-weight:800;opacity:0.8;margin-bottom:4px;">${Hero.get(s.heroId).emoji} ${esc(heroNameStr)}</div>
         <div style="font-family:var(--font-display);font-size:40px;font-weight:700;line-height:1.1;">${formatNum(s.score)} <span style="font-size:16px;">pts</span></div>
         ${s.isNewRecord ? `<div style="margin-top:8px;"><span class="pill pill-static pill-red">${esc(t('soloNewRecord'))}</span></div>` : `<div style="margin-top:6px;font-size:12.5px;font-weight:800;opacity:0.75;">🏆 ${esc(t('soloBestScore'))}: ${formatNum(bestScore)}</div>`}
       </div>
@@ -3365,7 +3936,7 @@
     document.getElementById('solo-share')?.addEventListener('click', () => {
       window.SoundFX.pop();
       const modeName = s.format === 'sprint' ? t('soloSprint') : t('soloSurvival');
-      const shareText = `🎲 Party Box · ${t('games').quiz_show.name} (${modeName})\n🏆 ${s.score} pts [${rank.letter}] | ${s.correctCount}/${answeredTotal} (${accuracy}%) | 🔥${s.maxStreak}\n${emojiBlocks}\n${location.origin}`;
+      const shareText = `🎲 Party Box · ${t('games').quiz_show.name} (${modeName})\n${Hero.get(s.heroId).emoji} ${heroNameStr}\n🏆 ${s.score} pts [${rank.letter}] | ${s.correctCount}/${answeredTotal} (${accuracy}%) | 🔥${s.maxStreak}\n${emojiBlocks}\n${location.origin}`;
       navigator.clipboard?.writeText(shareText).then(() => toast(t('soloShareCopied'))).catch(() => toast(shareText));
     });
     document.getElementById('solo-again')?.addEventListener('click', () => {
@@ -3386,7 +3957,7 @@
   // BOOTSTRAP (With Bugfix for QR Scan Room Override!)
   // ==========================================
   async function boot() {
-    await window.GameCovers.init();
+    await Promise.all([window.GameCovers.init(), window.Heroes.init()]);
     try {
       const [netRes, stRes] = await Promise.all([fetch('/api/network'), fetch('/api/stats')]);
       if (netRes.ok) networkInfo = await netRes.json();
@@ -3407,6 +3978,7 @@
           quickJoinCode = urlRoom;
           view = 'QUICK_JOIN';
           render();
+          loadQuickJoinRoomMeta(urlRoom);
         }
       });
     } else {
