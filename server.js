@@ -17,7 +17,14 @@ const io = new Server(server, {
   pingTimeout: 25000
 });
 
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.json({ limit: '256kb' }));
+app.use(express.static(path.join(__dirname, 'public'), {
+  setHeaders(res, filePath) {
+    if (/\.(html|js|css|json)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+  }
+}));
 
 // Load all 5 trilingual datasets + 12 heroes
 const DATA = {
@@ -91,7 +98,7 @@ function getLanIps() {
 app.get('/health', (req, res) => {
   res.json({
     ok: true,
-    version: '6.1.0',
+    version: '6.2.0',
     uptime: Math.floor(process.uptime()),
     activeRooms: rooms.size
   });
@@ -164,22 +171,49 @@ app.get('/api/room/:code/heroes', (req, res) => {
   });
 });
 
-app.get('/api/quiz/solo', (req, res) => {
-  const rawCats = String(req.query.categories || 'all')
-    .split(',')
-    .map(s => s.trim())
+function handleSoloQuizRequest(req, res) {
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const rawCatsInput = body.categories !== undefined ? body.categories : (req.query.categories || 'all');
+  const rawCats = (Array.isArray(rawCatsInput) ? rawCatsInput : String(rawCatsInput).split(','))
+    .map(s => String(s).trim())
     .filter(Boolean);
 
-  let pool = DATA.quiz_show;
+  const excludeRaw = Array.isArray(body.exclude)
+    ? body.exclude
+    : String(req.query.exclude || '').split(',').filter(Boolean);
+  const excludeSet = new Set(excludeRaw.map(Number).filter(Number.isInteger));
+
+  // Keep stable global index (id) for every question so deduplication works across runs & category filters!
+  let indexedPool = DATA.quiz_show.map((raw, id) => ({ id, raw }));
   if (!rawCats.includes('all') && rawCats.length > 0) {
-    const filtered = pool.filter(q => rawCats.includes(q.cat));
-    if (filtered.length) pool = filtered;
+    const filtered = indexedPool.filter(x => rawCats.includes(x.raw.cat));
+    if (filtered.length) indexedPool = filtered;
   }
 
-  const limit = Math.min(pool.length, Math.max(1, Number(req.query.limit) || pool.length));
-  const picked = shuffle(pool).slice(0, limit).map(raw => {
+  const reqLimit = body.limit !== undefined ? body.limit : req.query.limit;
+  const limit = Math.min(indexedPool.length, Math.max(1, Number(reqLimit) || indexedPool.length));
+
+  const unseen = indexedPool.filter(x => !excludeSet.has(x.id));
+  const seen = indexedPool.filter(x => excludeSet.has(x.id));
+
+  let ordered;
+  let poolReset = false;
+  if (unseen.length >= limit) {
+    ordered = shuffle(unseen).slice(0, limit);
+  } else if (unseen.length > 0) {
+    // Prioritize ALL remaining unseen questions first, then top up with shuffled seen ones!
+    ordered = [...shuffle(unseen), ...shuffle(seen)].slice(0, limit);
+    poolReset = true;
+  } else {
+    // Every question in this selection has been seen -> fresh full shuffle!
+    ordered = shuffle(indexedPool).slice(0, limit);
+    poolReset = true;
+  }
+
+  const picked = ordered.map(({ id, raw }) => {
     const perm = shuffle([0, 1, 2, 3]);
     return {
+      id,
       cat: raw.cat,
       q_zh: raw.q_zh, q_en: raw.q_en, q_ja: raw.q_ja,
       opts_zh: perm.map(i => raw.opts_zh[i]),
@@ -190,8 +224,17 @@ app.get('/api/quiz/solo', (req, res) => {
     };
   });
 
-  res.json({ totalPool: pool.length, questions: picked });
-});
+  res.json({
+    totalPool: indexedPool.length,
+    unseenRemaining: unseen.length,
+    poolReset,
+    poolIds: poolReset ? indexedPool.map(x => x.id) : null,
+    questions: picked
+  });
+}
+
+app.get('/api/quiz/solo', handleSoloQuizRequest);
+app.post('/api/quiz/solo', handleSoloQuizRequest);
 
 app.get('/api/stats', (req, res) => {
   const wb = DATA.word_bomb;
@@ -1223,13 +1266,21 @@ function nextQuizShowRound(room) {
   }
 
   const selectedCats = Array.isArray(room.settings.categories) ? room.settings.categories : ['all'];
-  let pool = DATA.quiz_show;
+  let indexedPool = DATA.quiz_show.map((item, id) => ({ item, id }));
   if (!selectedCats.includes('all') && selectedCats.length > 0) {
-    const filtered = pool.filter(q => selectedCats.includes(q.cat));
-    if (filtered.length) pool = filtered;
+    const filtered = indexedPool.filter(x => selectedCats.includes(x.item.cat));
+    if (filtered.length) indexedPool = filtered;
   }
 
-  const raw = pickUnused(pool, room.usedIds.quiz_show);
+  let avail = indexedPool.filter(x => !room.usedIds.quiz_show.has(x.id));
+  if (avail.length === 0) {
+    // Only reset IDs belonging to the currently selected pool so other categories stay deduplicated!
+    indexedPool.forEach(x => room.usedIds.quiz_show.delete(x.id));
+    avail = indexedPool;
+  }
+  const chosen = avail[Math.floor(Math.random() * avail.length)];
+  room.usedIds.quiz_show.add(chosen.id);
+  const raw = chosen.item;
   const perm = shuffle([0, 1, 2, 3]);
   const correctIdx = perm.indexOf(raw.ans);
 
@@ -2231,7 +2282,7 @@ server.listen(PORT, '0.0.0.0', () => {
   const ips = getLanIps();
   const wb = DATA.word_bomb;
   console.log('\n=============================================================');
-  console.log('  🎲 Party Box v6.1 破冰桌游 (12英雄技能 + 764题库) 已启动!');
+  console.log('  🎲 Party Box v6.2 破冰桌游 (12英雄技能 + 764题库) 已启动!');
   console.log('=============================================================');
   console.log(`  Port: ${PORT}  |  Health: /health`);
   console.log(`  本机访问 / Local:   http://localhost:${PORT}`);

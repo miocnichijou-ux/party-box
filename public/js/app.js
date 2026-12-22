@@ -88,7 +88,7 @@
   let chosenIp = '';
   let qrCache = {};
   let qrCollapsed = false;
-  let statsInfo = { undercover: 144, number_master: 112, word_bomb: 220, wavelength: 120, quiz_show: 168 };
+  let statsInfo = { undercover: 144, number_master: 112, word_bomb: 220, wavelength: 120, quiz_show: 360 };
   let wasDisconnected = false;
   let isDraggingDial = false;
   let prevScores = {};
@@ -3337,16 +3337,49 @@
     }
   }
 
+  function getSoloSeenIds() {
+    try {
+      const raw = JSON.parse(storeGet('pb_solo_seen_qs') || '[]');
+      return Array.isArray(raw) ? raw.map(Number).filter(Number.isInteger) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+  function saveSoloSeenIds(arr) {
+    try {
+      const uniq = Array.from(new Set(arr.map(Number).filter(Number.isInteger))).slice(-600);
+      storeSet('pb_solo_seen_qs', JSON.stringify(uniq));
+    } catch (_) {}
+  }
+  function markSoloQuestionSeen(qid) {
+    if (!Number.isInteger(qid)) return;
+    const cur = getSoloSeenIds();
+    if (!cur.includes(qid)) {
+      cur.push(qid);
+      saveSoloSeenIds(cur);
+    }
+  }
+
   async function startSoloQuiz() {
     clearSoloTimer();
     const cats = Array.isArray(setupSettings.categories) && setupSettings.categories.length ? setupSettings.categories : ['all'];
     const limit = soloFormat === 'sprint' ? 10 : 999;
-    const url = `/api/quiz/solo?categories=${encodeURIComponent(cats.join(','))}&limit=${limit}`;
+    const seenIds = getSoloSeenIds();
     try {
-      const res = await fetch(url);
+      const res = await fetch('/api/quiz/solo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ categories: cats, limit, exclude: seenIds })
+      });
       if (!res.ok) throw new Error('Failed to load questions');
       const data = await res.json();
       if (!data.questions || !data.questions.length) throw new Error('Empty pool');
+
+      // If the selected pool was completely exhausted and cycled, clear those IDs so next cycle tracks cleanly
+      if (data.poolReset && Array.isArray(data.poolIds)) {
+        const dropSet = new Set(data.poolIds);
+        saveSoloSeenIds(seenIds.filter(id => !dropSet.has(id)));
+      }
 
       const hid = profile.heroId;
       const heroSkills = setupSettings.heroSkills !== false;
@@ -3434,6 +3467,8 @@
   function beginSoloQuestion() {
     clearSoloTimer();
     if (!soloState) return;
+    const curQ = soloState.questions[soloState.index];
+    if (curQ && Number.isInteger(curQ.id)) markSoloQuestionSeen(curQ.id);
     soloState.stage = 'QUESTION';
     soloState.phaseDuration = soloState.answerTime;
     soloState.questionStartedAt = Date.now();

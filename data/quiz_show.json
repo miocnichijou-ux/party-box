@@ -4702,5 +4702,5381 @@
     "note_zh": "荷兰首都阿姆斯特丹！每年甚至要专门派船从运河里捞出上万辆不小心掉下去的自行车……",
     "note_en": "Amsterdam, Netherlands — crews literally fish thousands of fallen bikes out of its canals every year!",
     "note_ja": "オランダの首都アムステルダム！運河から毎年何千台もの自転車が引き揚げられるそうです。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "吉卜力经典动画《魔女宅急便》中，小魔女琪琪骑着扫帚到海滨城市实习时，靠什么生意谋生？",
+    "q_en": "In Studio Ghibli's 'Kiki's Delivery Service', what business does young witch Kiki start in the seaside town?",
+    "q_ja": "ジブリ映画『魔女の宅急便』で、修行に出たキキがホウキを使って始めたお仕事は？",
+    "opts_zh": [
+      "空中快递员",
+      "魔法药水铺",
+      "占卜摊",
+      "飞天出租车"
+    ],
+    "opts_en": [
+      "Flying delivery service",
+      "Potion shop",
+      "Fortune telling",
+      "Broomstick taxi"
+    ],
+    "opts_ja": [
+      "お届け屋さん（宅配便）",
+      "魔法薬屋",
+      "占い師",
+      "空飛ぶタクシー"
+    ],
+    "ans": 0,
+    "note_zh": "她借住在面包店老板娘索娜家的阁楼，靠骑扫帚帮镇上居民送包裹开启独立生活！",
+    "note_en": "She lives above Osono's bakery and starts a flying parcel delivery service on her broom!",
+    "note_ja": "おソノさんのパン屋の屋根裏に住み込み、ホウキでお届け屋を始めます！"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《哈尔的移动城堡》里，让整座巨型城堡运转起来的傲娇火焰恶魔叫什么名字？",
+    "q_en": "What is the name of the sassy fire demon who powers the moving castle in 'Howl's Moving Castle'?",
+    "q_ja": "『ハウルの動く城』で、城全体を動かしているお調子者の火の悪魔の名前は？",
+    "opts_zh": [
+      "卡西法 (Calcifer)",
+      "无脸男",
+      "煤球精灵",
+      "木灵"
+    ],
+    "opts_en": [
+      "Calcifer",
+      "No-Face",
+      "Soot Sprite",
+      "Kodama"
+    ],
+    "opts_ja": [
+      "カルシファー",
+      "カオナシ",
+      "ススワタリ",
+      "コダマ"
+    ],
+    "ans": 0,
+    "note_zh": "爱吃培根鸡蛋壳、嘴硬心软的卡西法！日语版由《孤独的美食家》配音/演员我修院达也献声。",
+    "note_en": "Calcifer — famously fueled by bacon and eggshells, and voiced by Billy Crystal in the English dub!",
+    "note_ja": "ベーコンと卵の殻が大好物なカルシファー！城の動力源でありハウルの秘密を握ります。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《海贼王》中，草帽海贼团的船医托尼托尼·乔巴吃下了哪一颗恶魔果实才拥有人类智慧？",
+    "q_en": "In 'One Piece', which Devil Fruit did Tony Tony Chopper eat to gain human intelligence and speech?",
+    "q_ja": "『ONE PIECE』の船医トニートニー・チョッパーが食べた悪魔の実は？",
+    "opts_zh": [
+      "人人果实",
+      "橡胶果实",
+      "手术果实",
+      "花花果实"
+    ],
+    "opts_en": [
+      "Human-Human Fruit (Hito Hito no Mi)",
+      "Gum-Gum Fruit",
+      "Op-Op Fruit",
+      "Flower-Flower Fruit"
+    ],
+    "opts_ja": [
+      "ヒトヒトの実",
+      "ゴムゴムの実",
+      "オペオペの実",
+      "ハナハナの実"
+    ],
+    "ans": 0,
+    "note_zh": "原本是只蓝鼻子驯鹿，吃下「人人果实」后既能说人话又能七段变形，还超爱吃棉花糖！",
+    "note_en": "Originally a blue-nosed reindeer, eating the Human-Human Fruit turned him into the crew's cotton-candy-loving doctor!",
+    "note_ja": "青い鼻のトナカイが「ヒトヒトの実」を食べて人間の知性を得ました！大好物はわたあめ。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《火影忍者》中，宇智波一族标志性的瞳术血继限界叫什么名字？",
+    "q_en": "What is the signature eye technique (Kekkei Genkai) of the Uchiha Clan in 'Naruto'?",
+    "q_ja": "『NARUTO -ナルト-』で、うちは一族に伝わる象徴的な瞳術は？",
+    "opts_zh": [
+      "写轮眼 (Sharingan)",
+      "白眼 (Byakugan)",
+      "轮回眼 (Rinnegan)",
+      "转生眼"
+    ],
+    "opts_en": [
+      "Sharingan",
+      "Byakugan",
+      "Rinnegan",
+      "Tenseigan"
+    ],
+    "opts_ja": [
+      "写輪眼（しゃりんがん）",
+      "白眼（びゃくがん）",
+      "輪廻眼（りんねがん）",
+      "転生眼"
+    ],
+    "ans": 0,
+    "note_zh": "宇智波一族是写轮眼，日向一族才是白眼！写轮眼还能进一步进化成万花筒写轮眼。",
+    "note_en": "The Sharingan belongs to the Uchiha clan (while the Byakugan belongs to the Hyuga clan)!",
+    "note_ja": "うちは一族は写輪眼、日向一族が白眼です！開眼すると勾玉が浮かびます。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《死神（BLEACH）》主角黑崎一护手中那把标志性的斩魄刀叫什么名字？",
+    "q_en": "What is the name of Ichigo Kurosaki's iconic Zanpakuto sword in 'Bleach'?",
+    "q_ja": "『BLEACH』の主人公・黒崎一護が振るう斬魄刀の名前は？",
+    "opts_zh": [
+      "斩月 (Zangetsu)",
+      "千本樱",
+      "冰轮丸",
+      "镜花水月"
+    ],
+    "opts_en": [
+      "Zangetsu",
+      "Senbonzakura",
+      "Hyorinmaru",
+      "Kyoka Suigetsu"
+    ],
+    "opts_ja": [
+      "斬月（ざんげつ）",
+      "千本桜",
+      "氷輪丸",
+      "鏡花水月"
+    ],
+    "ans": 0,
+    "note_zh": "斩月！卍解之后变成漆黑细长的「天锁斩月」，黑衣红衬帅爆整个青春。",
+    "note_en": "Zangetsu — whose Bankai form is the sleek black blade Tensa Zangetsu!",
+    "note_ja": "斬月！卍解すると漆黒の細身の刀「天鎖斬月」になります。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "经典推理番《名侦探柯南》中，毛利小五郎在破案前常被柯南用哪件阿笠博士的发明射晕？",
+    "q_en": "In 'Detective Conan', which gadget invented by Professor Agasa does Conan use to put Kogoro Mouri to sleep?",
+    "q_ja": "『名探偵コナン』で、コナンが毛利小五郎を眠らせるために使う阿笠博士の発明品は？",
+    "opts_zh": [
+      "手表型麻醉枪",
+      "蝴蝶结变声器",
+      "足球腰带",
+      "追踪眼镜"
+    ],
+    "opts_en": [
+      "Stun-Gun Wristwatch",
+      "Voice-Changing Bowtie",
+      "Ball-Dispensing Belt",
+      "Tracking Glasses"
+    ],
+    "opts_ja": [
+      "腕時計型麻酔銃",
+      "蝶ネクタイ型変声機",
+      "ボール射出ベルト",
+      "犯人追跡メガネ"
+    ],
+    "ans": 0,
+    "note_zh": "先用「手表型麻醉枪」放倒小五郎，再躲在沙发后面用「蝴蝶结变声器」配音推理，造就了“沉睡的小五郎”！",
+    "note_en": "He shoots Kogoro with the Stun-Gun Wristwatch, then mimics his voice using the Voice-Changing Bowtie!",
+    "note_ja": "腕時計型麻酔銃で眠らせ、蝶ネクタイ型変声機で推理を披露する黄金コンボ！"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《百变小樱（魔卡少女樱）》中，木之本樱身边那只贪吃大阪烧的金色守护兽叫什么？",
+    "q_en": "What is the nickname of Sakura's tiny golden winged guardian beast in 'Cardcaptor Sakura'?",
+    "q_ja": "『カードキャプターさくら』で、さくらの相棒である食いしん坊の封印の獣の愛称は？",
+    "opts_zh": [
+      "小可 (可鲁贝洛斯)",
+      "斯比",
+      "月 (Yue)",
+      "丘比"
+    ],
+    "opts_en": [
+      "Kero (Cerberus)",
+      "Spinel Sun",
+      "Yue",
+      "Kyubey"
+    ],
+    "opts_ja": [
+      "ケロちゃん（ケルベロス）",
+      "スッピー",
+      "ユエ",
+      "キュゥべえ"
+    ],
+    "ans": 0,
+    "note_zh": "一口关西腔、爱打电玩和吃甜品的小可（可鲁贝洛斯），解除封印后会变回威风凛凛的带翼金狮！",
+    "note_en": "Kero-chan (Cerberus) — who speaks with an Osaka accent and loves video games and sweets!",
+    "note_ja": "関西弁でゲームと甘いものが大好きなケロちゃん！真の姿は翼のある巨大なライオンです。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "90 年代经典热血动漫《灌篮高手》中，湘北队王牌冷面男神流川枫的球衣号码是多少？",
+    "q_en": "In 'Slam Dunk', what jersey number does Shohoku's stoic ace Kaede Rukawa wear?",
+    "q_ja": "名作バスケ漫画『スラムダンク』で、湘北のエース・流川楓の背番号は？",
+    "opts_zh": [
+      "11 号",
+      "10 号",
+      "4 号",
+      "14 号"
+    ],
+    "opts_en": [
+      "#11",
+      "#10",
+      "#4",
+      "#14"
+    ],
+    "opts_ja": [
+      "11番",
+      "10番",
+      "4番",
+      "14番"
+    ],
+    "ans": 0,
+    "note_zh": "赤木 4 号、宫城 7 号、樱木 10 号、流川 11 号、三井 14 号——湘北先发五虎背号倒背如流！",
+    "note_en": "Akagi #4, Miyagi #7, Sakuragi #10, Rukawa #11, and Mitsui #14 — the legendary Shohoku starting five!",
+    "note_ja": "赤木4、宮城7、桜木10、流川11、三井14！湘北スタメン5人の背番号は永遠の定番。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "经典冒险番《数码宝贝（第一部）》中，八神太一的搭档数码兽亚古兽究极进化后会变成谁？",
+    "q_en": "In 'Digimon Adventure', what is the Mega evolution of Tai's partner Agumon?",
+    "q_ja": "『デジモンアドベンチャー』で、八神太一の相棒アグモンが究極進化した姿は？",
+    "opts_zh": [
+      "战斗暴龙兽",
+      "钢铁加鲁鲁兽",
+      "天使兽",
+      "暴龙兽"
+    ],
+    "opts_en": [
+      "WarGreymon",
+      "MetalGarurumon",
+      "Angemon",
+      "Greymon"
+    ],
+    "opts_ja": [
+      "ウォーグレイモン",
+      "メタルガルルモン",
+      "エンジェモン",
+      "グレイモン"
+    ],
+    "ans": 0,
+    "note_zh": "亚古兽 → 暴龙兽 → 机械暴龙兽 → 战斗暴龙兽！跟钢铁加鲁鲁合体还能诞生奥米加兽！",
+    "note_en": "Agumon → Greymon → MetalGreymon → WarGreymon (who fuses with MetalGarurumon into Omnimon)!",
+    "note_ja": "アグモン→グレイモン→メタルグレイモン→ウォーグレイモン！必殺技はガイアフォース！"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《链锯人（电锯人）》主角电次身边那只橘色、头顶长着拉绳和锯片的可爱恶魔犬叫什么名字？",
+    "q_en": "What is the name of Denji's adorable orange chainsaw-dog devil companion in 'Chainsaw Man'?",
+    "q_ja": "『チェンソーマン』でデンジの相棒だった、頭にチェンソーが生えたオレンジ色の悪魔は？",
+    "opts_zh": [
+      "波奇塔 (Pochita)",
+      "帕瓦",
+      "邦德",
+      "定春"
+    ],
+    "opts_en": [
+      "Pochita",
+      "Power",
+      "Bond",
+      "Sadaharu"
+    ],
+    "opts_ja": [
+      "ポチタ",
+      "パワー",
+      "ボンド",
+      "定春"
+    ],
+    "ans": 0,
+    "note_zh": "波奇塔！最后为了救电次，与他立下契约化作了电次的心脏。",
+    "note_en": "Pochita — who fuses with Denji's heart so Denji can live out his dreams!",
+    "note_ja": "ポチタ！デンジの心臓となって「夢を見せてくれ」と契約を結びます。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《咒术回战》中，主角虎杖悠仁在第一集为了救伙伴一口吞下了特级咒物「两面宿傩」的什么部位？",
+    "q_en": "In episode 1 of 'Jujutsu Kaisen', what cursed relic of Ryomen Sukuna does Yuji Itadori swallow?",
+    "q_ja": "『呪術廻戦』第1話で、虎杖悠仁が仲間を助けるために飲み込んだ両面宿儺の特級呪物は？",
+    "opts_zh": [
+      "一根手指",
+      "一颗眼球",
+      "一颗牙齿",
+      "一枚戒指"
+    ],
+    "opts_en": [
+      "A severed finger",
+      "An eyeball",
+      "A tooth",
+      "A ring"
+    ],
+    "opts_ja": [
+      "指（1本）",
+      "眼球",
+      "歯",
+      "指輪"
+    ],
+    "ans": 0,
+    "note_zh": "两面宿傩被封印成 20 根特级咒物手指，虎杖竟然能把手指吞下后还稳稳压制住宿傩的意识！",
+    "note_en": "One of Sukuna's 20 indestructible cursed fingers — making Yuji a one-in-a-million vessel!",
+    "note_ja": "特級呪物「両面宿儺の指」20本のうちの1本！しかも見事に受肉を抑え込みます。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "经典科幻动画《星际牛仔（Cowboy Bebop）》中，赏金猎人史派克一行人驾驶的飞船叫什么名字？",
+    "q_en": "In the cult classic anime 'Cowboy Bebop', what is the name of the bounty hunters' spaceship?",
+    "q_ja": "名作SFアニメ『カウボーイビバップ』で、スパイクたちが拠点にしている宇宙船の名前は？",
+    "opts_zh": [
+      "比波普号 (Bebop)",
+      "千年隼号",
+      "企业号",
+      "大天使号"
+    ],
+    "opts_en": [
+      "The Bebop",
+      "Millennium Falcon",
+      "USS Enterprise",
+      "Archangel"
+    ],
+    "opts_ja": [
+      "ビバップ号",
+      "ミレニアム・ファルコン",
+      "エンタープライズ号",
+      "アークエンジェル"
+    ],
+    "ans": 0,
+    "note_zh": "片名本身就来自这艘旧渔船改造的「比波普号（Bebop）」！菅野洋子创作的爵士原声带同样封神。",
+    "note_en": "The Bebop — a converted interplanetary fishing trawler, backed by Yoko Kanno's iconic jazz score!",
+    "note_ja": "タイトルそのまま「ビバップ号」！菅野よう子さんのジャズサウンドと相まって永遠の名作です。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《一拳超人》主角埼玉老师声称自己秃顶变强全靠坚持三年的魔鬼训练，这套训练每天包含几公里长跑？",
+    "q_en": "In 'One-Punch Man', Saitama's daily workout includes 100 push-ups, 100 sit-ups, 100 squats, and how many kilometers of running?",
+    "q_ja": "『ワンパンマン』のサイタマが毎日欠かさず続けた筋トレメニュー、ランニングは何キロメートル？",
+    "opts_zh": [
+      "10 公里",
+      "5 公里",
+      "20 公里",
+      "42 公里"
+    ],
+    "opts_en": [
+      "10 km",
+      "5 km",
+      "20 km",
+      "42 km"
+    ],
+    "opts_ja": [
+      "10km",
+      "5km",
+      "20km",
+      "42km"
+    ],
+    "ans": 0,
+    "note_zh": "每天 100 个俯卧撑、100 个仰卧起坐、100 个深蹲、10 公里长跑，且夏天冬天都不开空调！",
+    "note_en": "100 push-ups, 100 sit-ups, 100 squats, and a 10 km run EVERY SINGLE DAY (plus no AC)!",
+    "note_ja": "腕立て100回・上体起こし100回・スクワット100回・ランニング10kmを毎日！（エアコン禁止）"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《我的英雄学院》中，主角绿谷出久从欧尔麦特那里继承的传奇个性（超能力）叫什么？",
+    "q_en": "What is the name of the legendary Quirk passed from All Might to Izuku Midoriya in 'My Hero Academia'?",
+    "q_ja": "『僕のヒーローアカデミア』で、オールマイトから緑谷出久へ受け継がれた伝説の「個性」は？",
+    "opts_zh": [
+      "One For All",
+      "All For One",
+      "爆破",
+      "半冷半燃"
+    ],
+    "opts_en": [
+      "One For All",
+      "All For One",
+      "Explosion",
+      "Half-Cold Half-Hot"
+    ],
+    "opts_ja": [
+      "ワン・フォー・オール",
+      "オール・フォー・ワン",
+      "爆破",
+      "半冷半燃"
+    ],
+    "ans": 0,
+    "note_zh": "历代继承者薪火相传的「One For All」，而最终反派夺取他人个性的能力叫「All For One」！",
+    "note_en": "One For All — passed down across nine generations to oppose the villain's All For One!",
+    "note_ja": "代々受け継がれる「ワン・フォー・オール」！宿敵の能力が「オール・フォー・ワン」です。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《间谍过家家（SPY×FAMILY）》中，表面是温婉公务员、暗地里是顶级杀手「荆棘公主」的母亲叫什么？",
+    "q_en": "In 'SPY×FAMILY', what is the name of the gentle clerk who secretly moonlights as the assassin 'Thorn Princess'?",
+    "q_ja": "『SPY×FAMILY』で、表は市役所職員、裏は凄腕の殺し屋「いばら姫」である母親の名前は？",
+    "opts_zh": [
+      "约尔 (Yor)",
+      "菲奥娜",
+      "西尔维娅",
+      "贝姬"
+    ],
+    "opts_en": [
+      "Yor Forger",
+      "Fiona Frost",
+      "Sylvia Sherwood",
+      "Becky Blackbell"
+    ],
+    "opts_ja": [
+      "ヨル・フォージャー",
+      "フィオナ・フロスト",
+      "シルヴィア",
+      "ベッキー"
+    ],
+    "ans": 0,
+    "note_zh": "约尔·福杰！战斗力爆表但厨艺堪比生化武器，除了弟弟做的那道炖菜以外啥都能做成暗黑料理。",
+    "note_en": "Yor Forger — unbeatable in combat, yet terrifyingly lethal in the kitchen!",
+    "note_ja": "ヨルさん！戦闘力は最強クラスなのに料理だけは壊滅的というギャップが魅力です。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《进击的巨人》中，人类为了抵御巨人入侵，在马莱之外建造了三道同心圆巨墙，最外层那道最先被超大型巨人踢破的墙叫什么？",
+    "q_en": "In 'Attack on Titan', what is the name of the outermost wall breached by the Colossal Titan in Episode 1?",
+    "q_ja": "『進撃の巨人』第1話で、超大型巨人に最初に破壊された一番外側の壁の名前は？",
+    "opts_zh": [
+      "玛利亚之墙 (Wall Maria)",
+      "罗塞之墙 (Wall Rose)",
+      "希娜之墙 (Wall Sina)",
+      "天堂之墙"
+    ],
+    "opts_en": [
+      "Wall Maria",
+      "Wall Rose",
+      "Wall Sina",
+      "Wall Paradis"
+    ],
+    "opts_ja": [
+      "ウォール・マリア",
+      "ウォール・ローゼ",
+      "ウォール・シーナ",
+      "ウォール・パラディ"
+    ],
+    "ans": 0,
+    "note_zh": "从外到内依次是：玛利亚之墙 → 罗塞之墙 → 希娜之墙！",
+    "note_en": "From outermost to innermost: Wall Maria, Wall Rose, and Wall Sina!",
+    "note_ja": "外側から順にウォール・マリア → ローゼ → シーナとなっています。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《犬夜叉》中，主角犬夜叉挥舞的那把原本看起来生锈、变身后极其巨大的妖刀叫什么？",
+    "q_en": "What is the name of Inuyasha's iconic fang-forged demon sword in 'Inuyasha'?",
+    "q_ja": "高橋留美子作品『犬夜叉』で、犬夜叉が振るう巨大な妖刀の名前は？",
+    "opts_zh": [
+      "铁碎牙",
+      "天生牙",
+      "斗鬼神",
+      "丛云牙"
+    ],
+    "opts_en": [
+      "Tessaiga",
+      "Tenseiga",
+      "Tokijin",
+      "So'unga"
+    ],
+    "opts_ja": [
+      "鉄砕牙（てっさいが）",
+      "天生牙（てんせいが）",
+      "闘鬼神",
+      "叢雲牙"
+    ],
+    "ans": 0,
+    "note_zh": "犬夜叉拿的是能一挥斩百妖的「铁碎牙」，哥哥杀生丸拿的则是救人的「天生牙」！",
+    "note_en": "Inuyasha wields the Tessaiga (able to slay 100 demons in one swing), while Sesshomaru has the healing Tenseiga!",
+    "note_ja": "犬夜叉が鉄砕牙、兄の殺生丸が癒やしの刀「天生牙」を受け継ぎました。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "高分神作《命运石之门（Steins;Gate）》中，冈部伦太郎用来把短信发回过去的神奇改装家电是什么？",
+    "q_en": "In the sci-fi thriller anime 'Steins;Gate', what household appliance does Okabe accidentally turn into a time machine for text messages?",
+    "q_ja": "名作SFアニメ『シュタインズ・ゲート』で、過去へメール（Dメール）を送るタイムマシンになった家電は？",
+    "opts_zh": [
+      "微波炉（电话微波炉）",
+      "旧式洗衣机",
+      "显像管电视",
+      "电饭煲"
+    ],
+    "opts_en": [
+      "A microwave oven (PhoneWave)",
+      "A washing machine",
+      "A CRT television",
+      "A rice cooker"
+    ],
+    "opts_ja": [
+      "電子レンジ（電話レンジ(仮)）",
+      "洗濯機",
+      "ブラウン管テレビ",
+      "炊飯器"
+    ],
+    "ans": 0,
+    "note_zh": "连着手机的「电话微波炉（暂定）」，放进去加热的香蕉还会变成绿色的果冻状！",
+    "note_en": "The 'PhoneWave (name subject to change)' — which also famously turns bananas into green gel!",
+    "note_ja": "「電話レンジ（仮）」！中に入れたバナナが緑のゲル状（ゲルバナ）になる演出も強烈でした。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《鬼灭之刃》中，主角炭治郎的妹妹祢豆子变成鬼后，嘴里总是咬着一根什么东西以防误伤人类？",
+    "q_en": "In 'Demon Slayer', what does Nezuko keep in her mouth as a muzzle after becoming a demon?",
+    "q_ja": "『鬼滅の刃』で、鬼になった竈門禰豆子が常に口にくわえているものは？",
+    "opts_zh": [
+      "竹筒",
+      "红布巾",
+      "木笛",
+      "饭团"
+    ],
+    "opts_en": [
+      "A bamboo muzzle",
+      "A red cloth",
+      "A wooden flute",
+      "A rice ball"
+    ],
+    "opts_ja": [
+      "竹筒（竹の口枷）",
+      "赤い布",
+      "木笛",
+      "おにぎり"
+    ],
+    "ans": 0,
+    "note_zh": "富冈义勇帮她戴上的绿色竹筒，早已成了祢豆子最具辨识度的经典造型！",
+    "note_en": "A green bamboo muzzle placed by Giyu Tomioka — instantly recognizable to anime fans everywhere!",
+    "note_ja": "冨岡義勇が付けた緑色の竹筒は、禰豆子のトレードマークになっています！"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《悬崖上的金鱼姬（波妞）》中，小金鱼波妞最爱吃、只要宗介端出来就会开心大喊的食物是什么？",
+    "q_en": "In Studio Ghibli's 'Ponyo', what food makes Ponyo shout with pure joy?",
+    "q_ja": "ジブリ映画『崖の上のポニョ』で、ポニョが大興奮して大好きな食べ物は？",
+    "opts_zh": [
+      "火腿（尤其是配拉面！）",
+      "草莓蛋糕",
+      "章鱼小丸子",
+      "咖喱饭"
+    ],
+    "opts_en": [
+      "Ham (especially in ramen!)",
+      "Strawberry cake",
+      "Takoyaki",
+      "Curry rice"
+    ],
+    "opts_ja": [
+      "ハム（特にラーメンのせ！）",
+      "イチゴケーキ",
+      "たこ焼き",
+      "カレーライス"
+    ],
+    "ans": 0,
+    "note_zh": "“波妞喜欢宗介！波妞喜欢火腿！”在台风夜吃一碗热腾腾的火腿鸡蛋拉面简直太治愈了。",
+    "note_en": "'HAM!!' — that steaming bowl of instant ramen topped with thick ham slices is peak Ghibli food porn!",
+    "note_ja": "「ハム！！」嵐の夜にリサが作ってくれたハム入りチキンラーメンのシーンは飯テロ名場面！"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "2023 年爆火偶像悬疑番《我推的孩子（Oshi no Ko）》中，传奇偶像星野爱最标志性的视觉特征是眼睛里闪烁着什么图案？",
+    "q_en": "In 'Oshi no Ko', what unmistakable symbol shines inside legendary idol Ai Hoshino's eyes?",
+    "q_ja": "大ヒットアニメ『【推しの子】』で、伝説のアイドル星野アイの瞳の中に輝いているマークは？",
+    "opts_zh": [
+      "星星",
+      "爱心",
+      "蝴蝶",
+      "皇冠"
+    ],
+    "opts_en": [
+      "Stars",
+      "Hearts",
+      "Butterflies",
+      "Crowns"
+    ],
+    "opts_ja": [
+      "星（スター）",
+      "ハート",
+      "蝶",
+      "王冠"
+    ],
+    "ans": 0,
+    "note_zh": "闪耀的六芒星眼瞳！由 YOASOBI 演唱的主题曲《Idol（アイドル）》也一举成为现象级神曲。",
+    "note_en": "Glowing stars in both eyes — accompanied by YOASOBI's record-shattering opening 'Idol!'",
+    "note_ja": "両目に輝く星！YOASOBIの主題歌『アイドル』とともに社会現象を巻き起こしました。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《辉夜大小姐想让我告白》中，秀知院学园学生会长白银御行与副会长四宫辉夜展开的是一场什么主题的爆笑心理战？",
+    "q_en": "In 'Kaguya-sama: Love Is War', what is the hilarious goal of the mind games between Miyuki Shirogane and Kaguya Shinomiya?",
+    "q_ja": "『かぐや様は告らせたい』で、白銀御行と四宮かぐやが頭脳戦を繰り広げる最大の目的は？",
+    "opts_zh": [
+      "逼迫对方先向自己告白",
+      "争夺期末考试倒数第一",
+      "隐瞒外星人身份",
+      "把学生会经费花光"
+    ],
+    "opts_en": [
+      "Forcing the other person to confess love first",
+      "Getting the lowest exam score",
+      "Hiding alien identities",
+      "Spending the school budget"
+    ],
+    "opts_ja": [
+      "「相手から先に告白させる」こと",
+      "テストで最下位を取ること",
+      "宇宙人だと隠すこと",
+      "生徒会費を使い切ること"
+    ],
+    "ans": 0,
+    "note_zh": "“恋爱就是战争，先告白的人就输了！”两个高智商学霸为了面子把日常互动玩成了《死亡笔记》级心理战。",
+    "note_en": "'Whoever confesses first loses!' Two geniuses turning high-school crushes into Death Note-level strategy.",
+    "note_ja": "「先に告白した方が負け！」天才2人がプライドを懸けて繰り広げる爆笑恋愛頭脳戦！"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《网球王子》主角越前龙马在赢下关键一球或挑衅对手时，最经典的口头禅是哪一句？",
+    "q_en": "What is Ryoma Echizen's signature catchphrase in 'The Prince of Tennis'?",
+    "q_ja": "『テニスの王子様』の主人公・越前リョーマの代名詞ともいえる決め台詞は？",
+    "opts_zh": [
+      "你还差得远呢 (Mada mada dane)",
+      "真相只有一个",
+      "我要成为网球王",
+      "教练我想打网球"
+    ],
+    "opts_en": [
+      "You still have lots more to work on (Mada mada dane)",
+      "There is only one truth",
+      "I'll be King of Tennis",
+      "Coach, I want to play tennis"
+    ],
+    "opts_ja": [
+      "まだまだだね",
+      "真実はいつもひとつ",
+      "テニス王に俺はなる",
+      "テニスがしたいです"
+    ],
+    "ans": 0,
+    "note_zh": "压低鸭舌帽来一句「まだまだだね（你还差得远呢）」，当年多少人打球都模仿过！",
+    "note_en": "'Mada mada dane!' — delivered while tipping his signature Fila cap!",
+    "note_ja": "帽子を深くかぶりながら放つ「まだまだだね」は平成アニメ屈指の決め台詞！"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《夏目友人帐》中，表面上是一只贪吃圆滚滚的三花招财猫、实则是大妖怪「斑」的保镖角色叫什么？",
+    "q_en": "In 'Natsume's Book of Friends', what is the affectionate nickname of the chubby calico-cat spirit who guards Takashi Natsume?",
+    "q_ja": "『夏目友人帳』で、普段は丸々とした招き猫の姿をしている夏目の用心棒（大妖怪・斑）の呼び名は？",
+    "opts_zh": [
+      "猫咪老师 (Nyanko-sensei)",
+      "黑猫警长",
+      "龙猫老师",
+      "狐狸大人"
+    ],
+    "opts_en": [
+      "Nyanko-sensei",
+      "Chopper-sensei",
+      "Totoro-sensei",
+      "Kitsune-sama"
+    ],
+    "opts_ja": [
+      "ニャンコ先生",
+      "タマ先生",
+      "トトロ先生",
+      "コン先生"
+    ],
+    "ans": 0,
+    "note_zh": "爱喝酒、爱吃七辻屋馒头的猫咪老师（ニャンコ先生）！治愈系动漫界当之无愧的吉祥物。",
+    "note_en": "Nyanko-sensei — actually the fearsome wolf spirit Madara, though mostly motivated by sake and sweet buns!",
+    "note_ja": "お酒と七辻屋のまんじゅうに目がないニャンコ先生！癒やし系アニメの永遠のアイドル。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "经典动画电影《幽灵公主（魔法公主）》中，陪伴在少女珊（San）身边、将她抚养长大的森林神兽是什么动物？",
+    "q_en": "In Studio Ghibli's 'Princess Mononoke', what giant forest animals raised the warrior girl San?",
+    "q_ja": "ジブリ映画『もののけ姫』で、少女サンを育てた巨大な森の神の動物は？",
+    "opts_zh": [
+      "白狼（犬神莫娜一族）",
+      "巨熊",
+      "白虎",
+      "巨鹿"
+    ],
+    "opts_en": [
+      "Giant white wolves (Moro's clan)",
+      "Giant bears",
+      "White tigers",
+      "Giant deer"
+    ],
+    "opts_ja": [
+      "山犬（モロの君の一族）",
+      "巨大なクマ",
+      "白虎",
+      "巨大な鹿"
+    ],
+    "ans": 0,
+    "note_zh": "由三百岁白狼神莫娜（モロの君）抚养长大，骑着白狼穿梭森林的画面震撼了几代影迷！",
+    "note_en": "Raised by the 300-year-old wolf goddess Moro and her two fierce wolf sons!",
+    "note_ja": "300歳の犬神・モロの君に育てられ、白い山犬にまたがって森を駆けます。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《名侦探柯南》里，经常身穿白色礼服、预告函华丽登场，专偷顶级宝石的怪盗叫什么名字？",
+    "q_en": "In 'Detective Conan', who is the flamboyant white-suited phantom thief who sends advance heist notices?",
+    "q_ja": "『名探偵コナン』で、白いシルクハットとマントで予告状を出して宝石を狙う怪盗は？",
+    "opts_zh": [
+      "怪盗基德 (Kaito Kid)",
+      "鲁邦三世",
+      "怪盗 Joker",
+      "黑羽盗一"
+    ],
+    "opts_en": [
+      "Kaito Kid (1412)",
+      "Lupin III",
+      "Phantom Joker",
+      "Arsène"
+    ],
+    "opts_ja": [
+      "怪盗キッド",
+      "ルパン三世",
+      "怪盗ジョーカー",
+      "アルセーヌ"
+    ],
+    "ans": 0,
+    "note_zh": "怪盗基德（国际编号 1412）！真实身份是高中生魔术师黑羽快斗，而且长得和工藤新一几乎一模一样。",
+    "note_en": "Kaito Kid (Phantom Thief 1412) — high-school magician Kaito Kuroba, who looks almost identical to Shinichi!",
+    "note_ja": "怪盗キッド（国際犯罪者番号1412）！正体は高校生マジシャンの黒羽快斗。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "2024 年热度爆棚的治愈美食番《迷宫饭（Delicious in Dungeon）》中，莱欧斯小队为了省钱救妹妹，在地下城里靠吃什么填饱肚子？",
+    "q_en": "In 'Delicious in Dungeon', how does Laios's party survive and save money while delving to rescue Falin?",
+    "q_ja": "話題のアニメ『ダンジョン飯』で、ライオス一行が資金ゼロの迷宮探索中に食料にしているものは？",
+    "opts_zh": [
+      "把打倒的地下城魔物做成硬菜吃掉",
+      "只吃压缩干粮",
+      "回地面打零工买便当",
+      "全靠精灵魔法变出面包"
+    ],
+    "opts_en": [
+      "Cooking and eating the dungeon monsters",
+      "Only dry rations",
+      "Working part-time outside",
+      "Conjuring magic bread"
+    ],
+    "opts_ja": [
+      "倒したダンジョンの魔物を本格料理して食べる",
+      "乾パンだけ食べる",
+      "地上でバイトする",
+      "魔法でパンを出す"
+    ],
+    "ans": 0,
+    "note_zh": "走地鸡蛇火锅、史莱姆刺身、宝箱怪清蒸蟹肉……跟着矮人森西学魔物料理越看越饿！",
+    "note_en": "Roast basilisk, giant scorpion hotpot, and mimic crab — chef Senshi makes dungeon monsters look delicious!",
+    "note_ja": "歩き茸と大サソリの水炊き、ミミックの茹でガニなど、センシの魔物料理が美味しそうすぎます！"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "日本国民级动画《哆啦A梦》中，胖虎（刚田武）除了爱欺负大雄之外，最让全镇小伙伴闻风丧胆的个人爱好是什么？",
+    "q_en": "In 'Doraemon', besides bullying Nobita, what hobby of Gian (Takeshi Goda) strikes pure terror into the whole neighborhood?",
+    "q_ja": "『ドラえもん』で、ジャイアン（剛田武）が空き地で開催して町のみんなを震え上がらせる趣味は？",
+    "opts_zh": [
+      "开个人演唱会唱歌",
+      "举办拳击擂台赛",
+      "请大家吃超辣拉面",
+      "讲冷笑话"
+    ],
+    "opts_en": [
+      "Holding solo singing concerts",
+      "Hosting boxing matches",
+      "Cooking super-spicy ramen",
+      "Telling dad jokes"
+    ],
+    "opts_ja": [
+      "空き地でのリサイタル（歌）",
+      "ボクシング大会",
+      "激辛ラーメン作り",
+      "ダジャレ大会"
+    ],
+    "ans": 0,
+    "note_zh": "“ボエ〜〜〜！”胖虎的歌声破坏力堪比声波武器，但其实他的厨艺（胖虎炖菜）也同样致命！",
+    "note_en": "'Booooeee~!' Gian's ear-shattering solo recitals in the vacant lot can literally shatter glass!",
+    "note_ja": "「ボエ〜〜！」ガラスも割れるジャイアンリサイタル！ちなみに「ジャイアンシチュー」も同格の破壊力。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《灵能百分百（Mob Psycho 100）》中，主角影山茂夫（龙套）的情绪计量表涨到多少时会爆发惊人的超能力？",
+    "q_en": "In 'Mob Psycho 100', at what percentage on his emotional counter does Mob unleash his full psychic power?",
+    "q_ja": "『モブサイコ100』で、主人公モブ（影山茂夫）の感情メーターがいくつに達すると超能力が爆発する？",
+    "opts_zh": [
+      "100%",
+      "50%",
+      "999%",
+      "1000%"
+    ],
+    "opts_en": [
+      "100%",
+      "50%",
+      "999%",
+      "1000%"
+    ],
+    "opts_ja": [
+      "100%",
+      "50%",
+      "999%",
+      "1000%"
+    ],
+    "ans": 0,
+    "note_zh": "片名就藏着答案——100%！由《一拳超人》原作者 ONE 创作，打斗作画更是骨头社炫技巅峰。",
+    "note_en": "100% — right in the title! Created by ONE (creator of One-Punch Man) with jaw-dropping animation by Studio Bones.",
+    "note_ja": "タイトル通り100％！『ワンパンマン』のONE先生原作、ボンズによる神作画も必見です。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "经典热血机战动画《天元突破 红莲螺岩》中，大哥卡米纳常用来给西蒙打气、燃爆全宇宙的招牌道具是什么？",
+    "q_en": "In 'Gurren Lagann', what spinning tool symbolizes piercing the heavens and pushing past every limit?",
+    "q_ja": "熱血ロボットアニメ『天元突破グレンラガン』で、「天を衝く」象徴となっている道具・武器は？",
+    "opts_zh": [
+      "钻头 (Drill)",
+      "光剑",
+      "巨斧",
+      "回旋镖"
+    ],
+    "opts_en": [
+      "A drill",
+      "A lightsaber",
+      "A giant axe",
+      "A boomerang"
+    ],
+    "opts_ja": [
+      "ドリル",
+      "ビームサーベル",
+      "巨大な斧",
+      "ブーメラン"
+    ],
+    "ans": 0,
+    "note_zh": "“你的钻头可是能突破天际的钻头啊！”一路从地下挖洞打到拿银河系当飞镖扔，燃到离谱！",
+    "note_en": "'Your drill is the drill that will pierce the heavens!' — escalating from tiny tunnels to throwing galaxies!",
+    "note_ja": "「お前のドリルで天を衝け！」地下の穴掘りから銀河を投げ合うスケールまで突き抜ける名作！"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "经典少女漫画《NANA》中，两位同坐新干线前往东京追梦、又恰好同住 707 室的女主角都叫什么名字？",
+    "q_en": "In Ai Yazawa's classic manga & anime 'NANA', both protagonists who move to Tokyo and share Apartment 707 share what first name?",
+    "q_ja": "矢沢あい先生の名作『NANA』で、上京して707号室でルームシェアする2人の主人公に共通する名前は？",
+    "opts_zh": [
+      "奈奈 / 娜娜 (Nana)",
+      "美咲 (Misaki)",
+      "小樱 (Sakura)",
+      "由纪 (Yuki)"
+    ],
+    "opts_en": [
+      "Nana (Nana Osaki & Nana Komatsu)",
+      "Misaki",
+      "Sakura",
+      "Yuki"
+    ],
+    "opts_ja": [
+      "ナナ（大崎ナナ＆小松奈々）",
+      "ミサキ",
+      "サクラ",
+      "ユキ"
+    ],
+    "ans": 0,
+    "note_zh": "摇滚女主唱「大崎娜娜」与甜美小女生「小松奈奈（阿八）」——连门牌号 707 都呼应日语的 7（Nana）！",
+    "note_en": "Punk vocalist Nana Osaki and sweet Nana Komatsu ('Hachi') — even Room 707 plays on 'nana' meaning 7!",
+    "note_ja": "パンクロックの「大崎ナナ」と恋に生きる「小松奈々（ハチ）」！部屋番号707も7（ナナ）に由来。"
+  },
+  {
+    "cat": "anime",
+    "q_zh": "《名侦探柯南》之外，另一部 90 年代侦探推理神作《金田一少年事件簿》主角金田一一在锁定凶手时的招牌台词是「以我____的名义发誓」？",
+    "q_en": "Complete Hajime Kindaichi's iconic oath before revealing the culprit in 'The Kindaichi Case Files': 'I swear on my ____'s name!'",
+    "q_ja": "名作ミステリー『金田一少年の事件簿』で、金田一一が犯人を追い詰める時の決め台詞「____の名にかけて！」の空欄は？",
+    "opts_zh": [
+      "爷爷 (名侦探金田一耕助)",
+      "爸爸",
+      "老师",
+      "警官"
+    ],
+    "opts_en": [
+      "Grandfather's (Kosuke Kindaichi)",
+      "Father's",
+      "Teacher's",
+      "Detective's"
+    ],
+    "opts_ja": [
+      "じっちゃん（金田一耕助）",
+      "父ちゃん",
+      "先生",
+      "警部"
+    ],
+    "ans": 0,
+    "note_zh": "“以我爷爷的名义发誓！（じっちゃんの名にかけて！）”他的爷爷正是日本推理小说大师横沟正史笔下的名侦探金田一耕助。",
+    "note_en": "'Jiichan no na ni kakete!' — referring to his legendary fictional detective grandfather, Kosuke Kindaichi!",
+    "note_ja": "「じっちゃんの名にかけて！」名探偵・金田一耕助の孫という設定がロマンあふれる一作です。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "《宝可梦》系列图鉴编号 #001（全国图鉴第一只）的宝可梦是哪一只？",
+    "q_en": "Which Pokémon holds National Pokédex number #001?",
+    "q_ja": "『ポケットモンスター』全国図鑑のナンバー001（最初の1匹）はどのポケモン？",
+    "opts_zh": [
+      "妙蛙种子 (Bulbasaur)",
+      "皮卡丘 (Pikachu)",
+      "小火龙 (Charmander)",
+      "梦幻 (Mew)"
+    ],
+    "opts_en": [
+      "Bulbasaur",
+      "Pikachu",
+      "Charmander",
+      "Mew"
+    ],
+    "opts_ja": [
+      "フシギダネ",
+      "ピカチュウ",
+      "ヒトカゲ",
+      "ミュウ"
+    ],
+    "ans": 0,
+    "note_zh": "妙蛙种子是 #001，小火龙 #004，杰尼龟 #007，而超人气皮卡丘其实是 #025！",
+    "note_en": "Bulbasaur is #001! (Charmander is #004, Squirtle is #007, and Pikachu is #025!)",
+    "note_ja": "フシギダネが001番！ちなみに大人気のピカチュウは025番です。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "暴雪旗下团队竞技卡牌游戏《炉石传说（Hearthstone）》的世界观与角色全部源自哪一个经典游戏宇宙？",
+    "q_en": "Blizzard's hit digital card game 'Hearthstone' is set in the universe of which classic franchise?",
+    "q_ja": "Blizzardの大ヒットデジタルカードゲーム『ハースストーン』の舞台となっているゲームシリーズは？",
+    "opts_zh": [
+      "《魔兽 (Warcraft)》",
+      "《星际争霸 (StarCraft)》",
+      "《暗黑破坏神 (Diablo)》",
+      "《守望先锋 (Overwatch)》"
+    ],
+    "opts_en": [
+      "Warcraft",
+      "StarCraft",
+      "Diablo",
+      "Overwatch"
+    ],
+    "opts_ja": [
+      "ウォークラフト (Warcraft)",
+      "スタークラフト",
+      "ディアブロ",
+      "オーバーウォッチ"
+    ],
+    "ans": 0,
+    "note_zh": "最初全名就叫《炉石传说：魔兽英雄传》，酒馆老板那句“欢迎来到炉石旅店”深入人心！",
+    "note_en": "Originally subtitled 'Heroes of Warcraft' — set inside a cozy Azeroth tavern!",
+    "note_ja": "当初の副題も『Heroes of Warcraft』！アゼロスの酒場で遊ぶカードゲームです。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "在《女神异闻录5（Persona 5）》中，怪盗团平时在现实世界里用来开作战会议的秘密基地是哪家店？",
+    "q_en": "In 'Persona 5', where do the Phantom Thieves hold their real-world meetings?",
+    "q_ja": "『ペルソナ5』で、心の怪盗団が現実世界での作戦会議によく使っている主人公の居候先の店は？",
+    "opts_zh": [
+      "卢布朗咖啡馆 (Café Leblanc)",
+      "拉面馆",
+      "电子游戏厅",
+      "二手书店"
+    ],
+    "opts_en": [
+      "Café Leblanc",
+      "A ramen shop",
+      "An arcade",
+      "A bookstore"
+    ],
+    "opts_ja": [
+      "純喫茶ルブラン",
+      "ラーメン屋",
+      "ゲームセンター",
+      "古本屋"
+    ],
+    "ans": 0,
+    "note_zh": "佐仓惣治郎经营的「纯喫茶卢布朗（Café Leblanc）」！手冲咖啡和特制咖喱香气隔着屏幕都闻得到。",
+    "note_en": "Sojiro Sakura's cozy Café Leblanc in Yongen-Jaya — famous for its coffee and house curry!",
+    "note_ja": "佐倉惣治郎マスターが営む「純喫茶ルブラン」！カレーとコーヒーの香りが漂ってきそう。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "卡普空生存恐怖名作《生化危机（Resident Evil）》系列的日文原名是什么？",
+    "q_en": "What is the original Japanese title of Capcom's survival horror franchise 'Resident Evil'?",
+    "q_ja": "カプコンのサバイバルホラー『Resident Evil』の日本での正式タイトルは？",
+    "opts_zh": [
+      "Biohazard (生化危机)",
+      "Silent Hill",
+      "Dead Space",
+      "Parasite Eve"
+    ],
+    "opts_en": [
+      "Biohazard",
+      "Silent Hill",
+      "Dead Space",
+      "Parasite Eve"
+    ],
+    "opts_ja": [
+      "バイオハザード (Biohazard)",
+      "サイレントヒル",
+      "デッドスペース",
+      "パラサイト・イヴ"
+    ],
+    "ans": 0,
+    "note_zh": "日本原名叫 Biohazard，当年进军欧美时因为已有乐队注册同名商标，才临时改名叫 Resident Evil！",
+    "note_en": "Biohazard! Capcom renamed it 'Resident Evil' in the West due to a trademark conflict with a band and another game.",
+    "note_ja": "欧米での商標問題から海外版だけ『Resident Evil』に変更されたという有名な秘話があります！"
+  },
+  {
+    "cat": "games",
+    "q_zh": "在《超级马里奥》系列中，经常绑架碧琪公主的大反派龟王叫什么名字？",
+    "q_en": "What is the name of the fire-breathing Koopa king who constantly kidnaps Princess Peach in 'Super Mario'?",
+    "q_ja": "『スーパーマリオ』シリーズで、いつもピーチ姫をさらう巨大なカメの大魔王の名前は？",
+    "opts_zh": [
+      "库巴 (Bowser)",
+      "瓦里奥 (Wario)",
+      "耀西 (Yoshi)",
+      "大金刚 (Donkey Kong)"
+    ],
+    "opts_en": [
+      "Bowser (King Koopa)",
+      "Wario",
+      "Yoshi",
+      "Donkey Kong"
+    ],
+    "opts_ja": [
+      "クッパ (Bowser)",
+      "ワリオ",
+      "ヨッシー",
+      "ドンキーコング"
+    ],
+    "ans": 0,
+    "note_zh": "日文名クッパ（Koopa，居然源自韩国汤饭 Gukbap！），英文名 Bowser，中文习惯音译库巴！",
+    "note_en": "Bowser in English and Koopa in Japanese (named by Miyamoto after the Korean dish gukbap)!",
+    "note_ja": "英語ではBowser（バウザー）！ちなみにクッパという名前は韓国料理のクッパに由来します。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "世嘉（SEGA）标志性的蓝色音速刺猬「索尼克（Sonic）」在关卡中用来保命和计分的金色道具是什么？",
+    "q_en": "What shiny golden items does Sonic the Hedgehog collect to protect himself from damage?",
+    "q_ja": "セガの看板キャラ「ソニック」がダメージを防ぐためにステージ中で集める金色のアイテムは？",
+    "opts_zh": [
+      "金环 (Rings)",
+      "金币 (Coins)",
+      "星星 (Stars)",
+      "翡翠 (Emeralds)"
+    ],
+    "opts_en": [
+      "Gold Rings",
+      "Gold Coins",
+      "Power Stars",
+      "Chaos Emeralds"
+    ],
+    "opts_ja": [
+      "リング",
+      "コイン",
+      "スター",
+      "カオスエメラルド"
+    ],
+    "ans": 0,
+    "note_zh": "只要身上至少有 1 枚金环，被撞到就不会立刻阵亡，而是满屏叮叮当当爆出一地金环！",
+    "note_en": "Gold Rings! As long as Sonic holds at least 1 Ring, getting hit scatters them everywhere instead of knocking him out.",
+    "note_ja": "リングを1枚でも持っていれば即ミスにならず、派手に散らばる演出がおなじみですね！"
+  },
+  {
+    "cat": "games",
+    "q_zh": "《GTA 5（侠盗猎车手5）》中，玩家可以在主线剧情里自由实时切换操控几位主角？",
+    "q_en": "In 'Grand Theft Auto V' (GTA V), how many playable protagonists can you switch between in the story?",
+    "q_ja": "超大作『GTA V（グランド・セフト・オートV）』のストーリーで切り替えて操作できる主人公は何人？",
+    "opts_zh": [
+      "3 位 (迈克、富兰克林、崔佛)",
+      "1 位",
+      "2 位",
+      "4 位"
+    ],
+    "opts_en": [
+      "3 (Michael, Franklin & Trevor)",
+      "1",
+      "2",
+      "4"
+    ],
+    "opts_ja": [
+      "3人（マイケル・フランクリン・トレバー）",
+      "1人",
+      "2人",
+      "4人"
+    ],
+    "ans": 0,
+    "note_zh": "退休劫匪迈克、街头青年富兰克林、疯癫老哥崔佛 3 人无缝切换，至今仍稳居全球最畅销游戏前二！",
+    "note_en": "Michael, Franklin, and Trevor — making GTA V the second best-selling video game of all time!",
+    "note_ja": "マイケル、フランクリン、トレバーの3人を衛星視点で切り替えるシステムは革命的でした！"
+  },
+  {
+    "cat": "games",
+    "q_zh": "2024 年席卷全球的国产 3A 动作大作《黑神话：悟空》是以哪一部中国古典名著为故事背景改编的？",
+    "q_en": "The 2024 global hit action RPG 'Black Myth: Wukong' is inspired by which classic Chinese novel?",
+    "q_ja": "2024年に世界中で大ヒットしたアクションRPG『黒神話：悟空』の原作となった中国古典文学は？",
+    "opts_zh": [
+      "《西游记》",
+      "《三国演义》",
+      "《水浒传》",
+      "《封神演义》"
+    ],
+    "opts_en": [
+      "Journey to the West",
+      "Romance of the Three Kingdoms",
+      "Water Margin",
+      "Investiture of the Gods"
+    ],
+    "opts_ja": [
+      "西遊記",
+      "三国志演義",
+      "水滸伝",
+      "封神演義"
+    ],
+    "ans": 0,
+    "note_zh": "以《西游记》取经之后的世界为舞台，玩家扮演「天命人」踏上重走西游的寻根之旅！",
+    "note_en": "Inspired by 'Journey to the West,' following the Destined One on a mythic quest after the original pilgrimage!",
+    "note_ja": "『西遊記』のその後を舞台に、「天命人」が六根を求めて旅をする壮大なアクションRPGです。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "《黑暗之魂》《艾尔登法环》等魂系游戏里，玩家阵亡时屏幕正中央弹出最让人血压飙升的红色经典字幕是？",
+    "q_en": "What iconic two-word red message flashes across the screen every time you fail in 'Dark Souls' and 'Elden Ring'?",
+    "q_ja": "『ダークソウル』や『エルデンリング』でプレイヤーが倒れた時に画面中央に表示される有名な赤い文字は？",
+    "opts_zh": [
+      "YOU DIED (你死了 / 菜)",
+      "GAME OVER",
+      "WASTED",
+      "MISSION FAILED"
+    ],
+    "opts_en": [
+      "YOU DIED",
+      "GAME OVER",
+      "WASTED",
+      "MISSION FAILED"
+    ],
+    "opts_ja": [
+      "YOU DIED",
+      "GAME OVER",
+      "WASTED",
+      "MISSION FAILED"
+    ],
+    "ans": 0,
+    "note_zh": "伴随低沉音效缓缓浮现的「YOU DIED」——WASTED 属于 GTA，MISSION FAILED 则是任务失败！",
+    "note_en": "YOU DIED — burned into the memory of every FromSoftware fan! ('WASTED' belongs to GTA.)",
+    "note_ja": "重い効果音とともに浮かび上がる「YOU DIED」！ちなみにWASTEDはGTAシリーズです。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "经典模拟经营游戏《模拟人生（The Sims）》中，选中角色头顶上悬浮旋转的标志性绿色菱形晶体叫什么？",
+    "q_en": "What is the name of the floating green diamond hovering above the active character in 'The Sims'?",
+    "q_ja": "『シムズ（The Sims）』で操作中のキャラの頭上に浮かぶ緑色のひし形クリスタルの名前は？",
+    "opts_zh": [
+      "晶锥 (Plumbob)",
+      "卢比 (Rupee)",
+      "绿宝石",
+      "三角力量"
+    ],
+    "opts_en": [
+      "Plumbob",
+      "Rupee",
+      "Chaos Emerald",
+      "Triforce"
+    ],
+    "opts_ja": [
+      "プラムボブ (Plumbob)",
+      "ルピー",
+      "エメラルド",
+      "トライフォース"
+    ],
+    "ans": 0,
+    "note_zh": "Plumbob（原本意为建筑测量用的铅锤）！心情好是翠绿色，快饿晕或憋尿时就会变黄变红！",
+    "note_en": "The Plumbob — glowing bright green when your Sim is happy and turning angry red when their needs crash!",
+    "note_ja": "プラムボブ！機嫌が良いと緑、トイレや空腹が限界になると赤く光ります。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "任天堂多人派对乱斗神作《任天堂明星大乱斗（Super Smash Bros.）》里，常规对战想要击倒对手得分的方式是？",
+    "q_en": "How do you score a KO against an opponent in a standard match of 'Super Smash Bros.'?",
+    "q_ja": "『大乱闘スマッシュブラザーズ』の基本ルールで、相手を撃墜（KO）する方法は？",
+    "opts_zh": [
+      "把对手打飞出舞台边界",
+      "把对手血条打到 0",
+      "集齐 7 颗星星",
+      "踩碎对手头顶方块"
+    ],
+    "opts_en": [
+      "Knock them off the stage blast zones",
+      "Drain their HP bar to zero",
+      "Collect 7 Stars",
+      "Stomp on their head 3 times"
+    ],
+    "opts_ja": [
+      "相手をステージの画面外へふっとばす",
+      "相手のHPゲージを0にする",
+      "スターを7個集める",
+      "頭を3回踏む"
+    ],
+    "ans": 0,
+    "note_zh": "累积百分比越高越容易被一记猛击轰飞出场外，哪怕 150% 残血也能靠走位极限反杀！",
+    "note_en": "Higher damage percentage makes fighters fly farther — knock them past the blast zone for a KO!",
+    "note_ja": "ダメージ％が溜まるほど吹っ飛びやすくなり、画面外へ撃墜すればポイント！"
+  },
+  {
+    "cat": "games",
+    "q_zh": "著名俯视角肉鸽动作游戏《黑帝斯（Hades）》中，主角扎格列欧斯（Zagreus）为了逃出冥界，一路砍杀的最终 Boss 是谁？",
+    "q_en": "In the award-winning roguelike 'Hades', who is the final boss Prince Zagreus must defeat to escape the Underworld?",
+    "q_ja": "大ヒットローグライク『Hades（ハデス）』で、主人公ザグレウスが冥界脱出の最後に立ちはだかるラスボスは？",
+    "opts_zh": [
+      "自己的亲爹——冥王哈迪斯",
+      "众神之王宙斯",
+      "海神波塞冬",
+      "战神阿瑞斯"
+    ],
+    "opts_en": [
+      "His own father, Hades",
+      "Zeus",
+      "Poseidon",
+      "Ares"
+    ],
+    "opts_ja": [
+      "実の父親である冥界の王ハデス",
+      "ゼウス",
+      "ポセイドン",
+      "アレス"
+    ],
+    "ans": 0,
+    "note_zh": "堪称游戏史上最硬核的「父子局」——每次被打死回家还得跟老爹面无表情打招呼！",
+    "note_en": "His own dad, Hades — making every run the ultimate mythological father-son argument!",
+    "note_ja": "まさかの実の父親とのガチ親子喧嘩！負けて帰宅するたび気まずい会話が始まります。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "任天堂 2015 年起大获成功的第三人称团队竞技游戏《斯普拉遁（喷射战士 / Splatoon）》中，占地模式决定胜负的标准是什么？",
+    "q_en": "In Nintendo's 'Splatoon' Turf War mode, how does a team win the match?",
+    "q_ja": "任天堂の人気対戦ゲーム『スプラトゥーン』の「ナワバリバトル」の勝利条件は？",
+    "opts_zh": [
+      "把更多地面涂上己方队伍颜色的墨水",
+      "累计淘汰 50 次对手",
+      "率先推车到达终点",
+      "把对手全部推下水"
+    ],
+    "opts_en": [
+      "Covering more of the floor in your team's ink",
+      "Getting 50 eliminations",
+      "Pushing a payload to the end",
+      "Knocking foes into water"
+    ],
+    "opts_ja": [
+      "時間内に自分たちのチームのインクでより広い面積を塗る",
+      "相手を50回倒す",
+      "ゴールまで荷物を運ぶ",
+      "全員を水に落とす"
+    ],
+    "ans": 0,
+    "note_zh": "枪法不好没关系，专心涂地板也能赢！乌贼形态还能潜进自家墨水里极速回弹和爬墙。",
+    "note_en": "Whoever paints the highest percentage of the arena floor in their ink color wins!",
+    "note_ja": "キル数ではなく「塗った面積」で勝負！インクに潜って高速移動できるイカ状態が爽快です。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "暴雪经典 FPS 团队射击游戏《守望先锋（Overwatch）》中，封面招牌角色「猎空（Tracer）」最核心的时间技能叫什么？",
+    "q_en": "In 'Overwatch', what is cover hero Tracer's signature ability that jumps her back in time and restores her health?",
+    "q_ja": "『オーバーウォッチ』の看板ヒーロー「トレーサー」が自分の時間を数秒前に巻き戻すスキルは？",
+    "opts_zh": [
+      "闪回 (Recall)",
+      "时间暂停",
+      "隐身潜行",
+      "召唤机甲"
+    ],
+    "opts_en": [
+      "Recall (rewinding time)",
+      "Time Freeze",
+      "Invisibility",
+      "Call Mech"
+    ],
+    "opts_ja": [
+      "リコール（時間巻き戻し）",
+      "タイムストップ",
+      "ステルス透明化",
+      "メック召喚"
+    ],
+    "ans": 0,
+    "note_zh": "“别担心，救兵来啦！”闪现突进 + 闪回满血脱身，灵动得像一只抓不住的苍蝇。",
+    "note_en": "'Cheers, love! The cavalry's here!' Blinking around and hitting Recall to rewind time!",
+    "note_ja": "「リコール」で数秒前の位置と体力に巻き戻し！ブリンクとのコンボが象徴的です。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "经典节奏音游《太鼓达人》中，敲击红色音符「咚（Don）」和蓝色音符「咔（Ka）」分别对应敲击鼓的哪里？",
+    "q_en": "In the arcade rhythm game 'Taiko no Tatsujin', where do you hit the drum for Red (Don) vs. Blue (Ka) notes?",
+    "q_ja": "定番リズムゲーム『太鼓の達人』で、赤い音符「ドン」と青い音符「カッ」はそれぞれどこを叩く？",
+    "opts_zh": [
+      "红敲鼓面，蓝敲鼓边",
+      "红敲鼓边，蓝敲鼓面",
+      "红用左手，蓝用右手",
+      "红轻敲，蓝重敲"
+    ],
+    "opts_en": [
+      "Red = drum face, Blue = drum rim",
+      "Red = rim, Blue = face",
+      "Red = left hand, Blue = right hand",
+      "Red = soft, Blue = hard"
+    ],
+    "opts_ja": [
+      "赤（ドン）は面、青（カッ）はフチ",
+      "赤はフチ、青は面",
+      "赤は左手、青は右手",
+      "赤は弱く、青は強く"
+    ],
+    "ans": 0,
+    "note_zh": "红咚敲鼓面、蓝咔敲鼓边！简单到 3 岁小孩都能上手，高难度鬼级却能敲到手臂抽筋。",
+    "note_en": "Red (Don) hits the center face; Blue (Ka) hits the outer rim — simple to learn, wild on Oni difficulty!",
+    "note_ja": "ドンは面、カッはフチ！直感的で誰でも楽しめる日本発の国民的音ゲーです。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "经典派对游戏《分手厨房（胡闹厨房 / Overcooked）》系列中，玩家团队需要克服各种离谱障碍共同完成什么任务？",
+    "q_en": "In the chaotic co-op party game 'Overcooked', what are players frantically trying to do together?",
+    "q_ja": "友情崩壊系パーティゲーム『オーバークック（Overcooked）』で、プレイヤー達が協力して行うミッションは？",
+    "opts_zh": [
+      "切菜、煮菜、洗盘子并在限时内出餐",
+      "搬运家具躲避房东",
+      "合作建造摩天大楼",
+      "修补漏水的海盗船"
+    ],
+    "opts_en": [
+      "Chop, cook, plate, and serve orders before time runs out",
+      "Move furniture out of a house",
+      "Build a skyscraper",
+      "Repair a sinking ship"
+    ],
+    "opts_ja": [
+      "制限時間内に食材を切って調理・盛り付け・皿洗いまでこなす",
+      "家具を引っ越しさせる",
+      "高層ビルを建てる",
+      "海賊船を修理する"
+    ],
+    "ans": 0,
+    "note_zh": "在行驶的两辆卡车之间传生菜、在着火的厨房里抢灭火器——一玩就吵架但笑着根本停不下来！",
+    "note_en": "Cooking soup across moving trucks and melting icebergs — guaranteed shouting and nonstop laughter!",
+    "note_ja": "走るトラックの上や氷山で料理＆皿洗い！「皿洗って！」「火事だ！」と大騒ぎ必至の名作！"
+  },
+  {
+    "cat": "games",
+    "q_zh": "风靡全球的像素动作冒险游戏《泰拉瑞亚（Terraria）》经常被玩家亲切地称作「2D 版的 ____」？",
+    "q_en": "Re-Logic's massive 2D sandbox adventure 'Terraria' is famously nicknamed '2D ____' (though packed with way more bosses)?",
+    "q_ja": "世界的大ヒットの横スクロールサンドボックスゲーム『テラリア（Terraria）』はよく「2D版____」と呼ばれる？",
+    "opts_zh": [
+      "《我的世界 (Minecraft)》",
+      "《超级马里奥》",
+      "《塞尔达传说》",
+      "《星露谷物语》"
+    ],
+    "opts_en": [
+      "Minecraft",
+      "Super Mario",
+      "Zelda",
+      "Stardew Valley"
+    ],
+    "opts_ja": [
+      "マインクラフト",
+      "スーパーマリオ",
+      "ゼルダの伝説",
+      "スターデューバレー"
+    ],
+    "ans": 0,
+    "note_zh": "同样是挖矿、建房、造装备，但《泰拉瑞亚》以海量 Boss 战和炫酷武器流派走出完全不同的神级体验！",
+    "note_en": "Often called '2D Minecraft' at first glance, though Terraria stands out for its huge roster of epic boss fights!",
+    "note_ja": "「2Dマイクラ」と呼ばれがちですが、豊富なボス戦とアクション性で唯一無二の傑作です。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "经典即时战略游戏《星际争霸（StarCraft）》系列中，宇宙中互相厮杀的三大经典种族是人类、星灵（神族）和什么？",
+    "q_en": "What are the three iconic playable factions in Blizzard's 'StarCraft'?",
+    "q_ja": "伝説的RTS『スタークラフト』で覇権を争う3大種族は、テラン（人類）・プロトスとあと1つは？",
+    "opts_zh": [
+      "异虫 (Zerg / 虫族)",
+      "兽人 (Orcs)",
+      "机械族 (Mechs)",
+      "亡灵 (Undead)"
+    ],
+    "opts_en": [
+      "Zerg",
+      "Orcs",
+      "Mechs",
+      "Undead"
+    ],
+    "opts_ja": [
+      "ザーグ（虫族 / Zerg）",
+      "オーク",
+      "メカ",
+      "アンデッド"
+    ],
+    "ans": 0,
+    "note_zh": "人族（Terran）、神族（Protoss）、虫族（Zerg）！虫族开局海淹对手的「Zerg Rush」直接成了英文游戏通用词。",
+    "note_en": "Terran, Protoss, and Zerg — where 'Zerg Rush' became a permanent part of gaming vocabulary!",
+    "note_ja": "テラン・プロトス・ザーグの3種族！「ザーグラッシュ」はゲーム界の定番用語になりました。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "《原神（Genshin Impact）》中，从游戏一开始就飘在旅行者身边、常被调侃成「应急食品」的可爱向导叫什么？",
+    "q_en": "In 'Genshin Impact', who is the floating travel guide constantly teased as 'Emergency Food'?",
+    "q_ja": "『原神』で旅人のそばを飛び回り、「非常食」といじられるおなじみのガイド役は？",
+    "opts_zh": [
+      "派蒙 (Paimon)",
+      "可莉 (Klee)",
+      "温迪 (Venti)",
+      "三月七"
+    ],
+    "opts_en": [
+      "Paimon",
+      "Klee",
+      "Venti",
+      "March 7th"
+    ],
+    "opts_ja": [
+      "パイモン",
+      "クレー",
+      "ウェンティ",
+      "なのか"
+    ],
+    "ans": 0,
+    "note_zh": "“派蒙才不是应急食品！”从蒙德河里钓上来之后，一路陪旅行者走遍提瓦特大陆！",
+    "note_en": "'Paimon is NOT emergency food!' Fished right out of the water in the opening scene!",
+    "note_ja": "「パイモンは非常食じゃないぞ！」旅の始まりに川から釣り上げられた最高の相棒です。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "《反恐精英（CS / Counter-Strike）》系列中，反恐精英（CT）与恐怖分子（T）争夺最多的最经典沙漠地图叫什么？",
+    "q_en": "What is the most iconic desert map in 'Counter-Strike' history, known for 'Rush B'?",
+    "q_ja": "FPSの金字塔『カウンターストライク（CS）』で最も有名な砂漠の定番マップは？",
+    "opts_zh": [
+      "Dust 2 (沙漠灰)",
+      "Summoner's Rift",
+      "Nuketown",
+      "Erangel"
+    ],
+    "opts_en": [
+      "Dust II (de_dust2)",
+      "Summoner's Rift",
+      "Nuketown",
+      "Erangel"
+    ],
+    "opts_ja": [
+      "Dust II（ダスト2）",
+      "サモナーズリフト",
+      "ニュークタウン",
+      "エランゲル"
+    ],
+    "ans": 0,
+    "note_zh": "de_dust2（沙漠灰）！从 2001 年诞生起风靡二十多年，堪称电子竞技史上最具代表性的地图之一。",
+    "note_en": "Dust II — launched in 2001 and arguably the most recognizable competitive multiplayer map in FPS history!",
+    "note_ja": "2001年誕生の『de_dust2』！eスポーツ史に残る完璧なバランスの神マップです。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "《生化危机》之外，小岛秀夫打造的潜行动作名作《合金装备（Metal Gear Solid）》里，主角斯内克躲避守卫最滑稽却超好用的招牌道具是？",
+    "q_en": "In Hideo Kojima's 'Metal Gear Solid', what hilariously mundane item does Solid Snake famously hide under to sneak past guards?",
+    "q_ja": "小島秀夫監督の名作ステルスゲーム『メタルギアソリッド』で、スネークが敵の目を欺く象徴的な潜入アイテムは？",
+    "opts_zh": [
+      "一只普通纸箱",
+      "一把雨伞",
+      "一只垃圾桶盖",
+      "一床棉被"
+    ],
+    "opts_en": [
+      "A cardboard box",
+      "An umbrella",
+      "A trash can lid",
+      "A bedsheet"
+    ],
+    "opts_ja": [
+      "ダンボール箱",
+      "傘",
+      "ゴミ箱のフタ",
+      "毛布"
+    ],
+    "ans": 0,
+    "note_zh": "战术纸箱（Cardboard Box）！哪怕在戒备森严的核武基地里，往地上一套竟然真能骗过巡逻兵！",
+    "note_en": "The Tactical Cardboard Box — somehow fooling elite soldiers inside top-secret military bases!",
+    "note_ja": "戦場でも大活躍のダンボール箱！「ただの箱か…」とスルーされる演出は伝説です。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "经典生存恐怖独立游戏《玩具熊的五夜后宫（FNAF）》中，玩家在凌晨 12 点到 6 点扮演的职位是什么？",
+    "q_en": "In 'Five Nights at Freddy's', what job is the player working from midnight to 6 AM?",
+    "q_ja": "人気ホラーゲーム『Five Nights at Freddy's (FNAF)』で、プレイヤーが深夜に担当する仕事は？",
+    "opts_zh": [
+      "披萨店夜班保安",
+      "游乐园清洁工",
+      "玩具厂质检员",
+      "医院急诊护工"
+    ],
+    "opts_en": [
+      "Night security guard at a pizza restaurant",
+      "Theme park janitor",
+      "Toy factory inspector",
+      "Hospital night nurse"
+    ],
+    "opts_ja": [
+      "ピザ屋の夜間警備員",
+      "遊園地の清掃員",
+      "おもちゃ工場の検査員",
+      "病院の夜勤スタッフ"
+    ],
+    "ans": 0,
+    "note_zh": "在费斯熊弗莱迪披萨店当夜班保安，盯着监控死守有限电力，防止机械玩偶钻进保安室跳脸杀！",
+    "note_en": "Surviving the night shift at Freddy Fazbear's Pizza while juggling power, doors, and security cameras!",
+    "note_ja": "ピザ屋の夜間警備員！残り電力と監視カメラを睨みながら朝6時まで生き延びるスリル満点の名作。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "微软 Xbox 主机的当家科幻射击系列《光环（Halo）》中，头戴绿色头盔、几乎从未露过脸的超级战士主角代号是什么？",
+    "q_en": "Who is the green-armored Spartan supersoldier protagonist of Xbox's flagship 'Halo' series?",
+    "q_ja": "Xboxの看板SFシューター『Halo（ヘイロー）』シリーズで、緑のアーマーを纏う伝説の主人公は？",
+    "opts_zh": [
+      "士官长 (Master Chief)",
+      "毁灭战士 (Doom Slayer)",
+      "戈登·弗里曼",
+      "薛帕德指挥官"
+    ],
+    "opts_en": [
+      "Master Chief",
+      "Doom Slayer",
+      "Gordon Freeman",
+      "Commander Shepard"
+    ],
+    "opts_ja": [
+      "マスターチーフ",
+      "ドゥームスレイヤー",
+      "ゴードン・フリーマン",
+      "シェパード少佐"
+    ],
+    "ans": 0,
+    "note_zh": "士官长（约翰-117 / Master Chief）！与 AI 搭档科塔娜（Cortana）并肩作战，后来连微软语音助手都叫 Cortana。",
+    "note_en": "Master Chief (John-117) — paired with AI Cortana, who later inspired Microsoft's real-world voice assistant!",
+    "note_ja": "マスターチーフ（ジョン117）！相棒のAIコルタナはMicrosoftの音声アシスタント名の由来にもなりました。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "任天堂《星之卡比（Kirby）》系列里，粉红色圆滚滚的小卡比最招牌的特殊能力是什么？",
+    "q_en": "What is pink puffball Kirby's signature gameplay ability in Nintendo's 'Kirby' games?",
+    "q_ja": "任天堂の人気キャラ「星のカービィ」の一番象徴的なアクション能力は？",
+    "opts_zh": [
+      "张大嘴吸入敌人并复制对方能力",
+      "变身成赛车漂移",
+      "挖掘地下隧道",
+      "用尾巴发射闪电"
+    ],
+    "opts_en": [
+      "Inhaling enemies and copying their abilities",
+      "Turning into a race car",
+      "Digging underground tunnels",
+      "Shooting lightning from a tail"
+    ],
+    "opts_ja": [
+      "敵を吸い込んでその能力をコピーする",
+      "レースカーに変身する",
+      "地下トンネルを掘る",
+      "しっぽから雷を放つ"
+    ],
+    "ans": 0,
+    "note_zh": "吸一口就能变身剑士、喷火、冰冻甚至把整辆生锈汽车塞进嘴里变成「塞满嘴变形」汽车！",
+    "note_en": "Inhaling foes to copy their powers — and in 'Forgotten Land,' even inhaling whole cars in Mouthful Mode!",
+    "note_ja": "敵を丸呑みして能力コピー！『ディスカバリー』では車ごと頬張る「ほおばりヘンケイ」も話題に。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "经典国产与海外大热的「吃鸡」战术竞技模式（如 PUBG《绝地求生》）中，拿到第一名时屏幕上那句最经典的英文祝贺语是什么？",
+    "q_en": "What iconic victory phrase appears on screen when you finish #1 in 'PUBG: Battlegrounds'?",
+    "q_ja": "バトルロイヤルゲーム『PUBG』で最後の1人（ドン勝）になった時に表示される有名な英語フレーズは？",
+    "opts_zh": [
+      "Winner Winner Chicken Dinner!",
+      "Victory Royale!",
+      "Flawless Victory!",
+      "Mission Accomplished!"
+    ],
+    "opts_en": [
+      "Winner Winner Chicken Dinner!",
+      "Victory Royale!",
+      "Flawless Victory!",
+      "Mission Accomplished!"
+    ],
+    "opts_ja": [
+      "Winner Winner Chicken Dinner!",
+      "Victory Royale!",
+      "Flawless Victory!",
+      "Mission Accomplished!"
+    ],
+    "ans": 0,
+    "note_zh": "“大吉大利，今晚吃鸡！”（日文翻译则谐音成了“ドン勝 / 猪排饭胜利”！而 Victory Royale 属于《堡垒之夜》）",
+    "note_en": "'Winner Winner Chicken Dinner!' (While 'Victory Royale!' is Fortnite, and Japan calls PUBG wins 'Donkatsu!')",
+    "note_ja": "日本語では「勝った！勝った！夕飯はドン勝だ！！」でおなじみの名フレーズ！（Victory Royaleはフォートナイト）"
+  },
+  {
+    "cat": "games",
+    "q_zh": "2018 年爆火的双人合作越狱与情感名作《双人成行（It Takes Two）》获得了哪一年的 TGA 年度最佳游戏？",
+    "q_en": "Hazelight's co-op masterpiece 'It Takes Two' won Game of the Year at The Game Awards in which year?",
+    "q_ja": "2人協力プレイ専用の名作『It Takes Two』がTGA（The Game Awards）の年間最優秀ゲームを受賞したのは何年？",
+    "opts_zh": [
+      "2021 年",
+      "2018 年",
+      "2023 年",
+      "2019 年"
+    ],
+    "opts_en": [
+      "2021",
+      "2018",
+      "2023",
+      "2019"
+    ],
+    "opts_ja": [
+      "2021年",
+      "2018年",
+      "2023年",
+      "2019年"
+    ],
+    "ans": 0,
+    "note_zh": "2021 年拿下 TGA 年度游戏！只需要一个人买正版，另一位朋友用免费好友通行证就能全程联机通关。",
+    "note_en": "2021! Even better, only one player needs to own it thanks to the free Friend's Pass!",
+    "note_ja": "2021年GOTY受賞！1本買えば友達はフレンドパスで無料招待できる神仕様でした。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "经典游戏《俄罗斯方块（Tetris）》最早是在 1984 年由哪一个国家的程序员阿列克谢·帕基特诺夫发明的？",
+    "q_en": "In 1984, programmer Alexey Pajitnov originally created 'Tetris' in which country?",
+    "q_ja": "世界的人気パズル『テトリス』が1984年にプログラマーのアレクセイ・パジトノフによって生まれた国は？",
+    "opts_zh": [
+      "苏联（俄罗斯）",
+      "日本",
+      "美国",
+      "瑞典"
+    ],
+    "opts_en": [
+      "Soviet Union (Russia)",
+      "Japan",
+      "United States",
+      "Sweden"
+    ],
+    "opts_ja": [
+      "ソビエト連邦（ロシア）",
+      "日本",
+      "アメリカ",
+      "スウェーデン"
+    ],
+    "ans": 0,
+    "note_zh": "诞生于莫斯科苏联科学院！名字由希腊语数字 4（Tetra）和作者最爱的网球（Tennis）拼接而成！",
+    "note_en": "Created in Moscow! The name blends Greek 'tetra' (four) with Pajitnov's favorite sport, 'tennis.'",
+    "note_ja": "モスクワで誕生！ギリシャ語の4（テトラ）と作者の大好きなテニスを掛け合わせた造語です。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "经典模拟建造/解谜名作《纪念碑谷（Monument Valley）》最惊艳的核心玩法是利用什么视觉原理让角色走通不可能的道路？",
+    "q_en": "The gorgeous mobile puzzle game 'Monument Valley' centers on guiding Princess Ida across paths built on what visual principle?",
+    "q_ja": "美しい名作パズルゲーム『モニュメントバレー』の核心となっている視覚トリックは？",
+    "opts_zh": [
+      "视觉错觉与不可能几何（艾舍尔风格）",
+      "重力反转开关",
+      "音符节奏跳跃",
+      "颜色光影折射"
+    ],
+    "opts_en": [
+      "Optical illusions & Escher-style impossible geometry",
+      "Gravity-flipping switches",
+      "Rhythm jumping",
+      "Color prism refraction"
+    ],
+    "opts_ja": [
+      "だまし絵・エッシャー風の錯視（不可能図形）",
+      "重力反転スイッチ",
+      "リズムジャンプ",
+      "光の屈折"
+    ],
+    "ans": 0,
+    "note_zh": "旋转视角把原本断开的楼梯在 2D 画面里神奇拼在一起就能直接走过去，每一帧都能当艺术壁纸！",
+    "note_en": "Rotating M.C. Escher-inspired architecture so disconnected paths align via optical perspective!",
+    "note_ja": "視点を回すことで、離れていた道が錯視でつながり歩けるようになる芸術的なパズルです。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "任天堂《塞尔达传说》系列里，贯穿整个海拉鲁传说的金色圣物由三个小三角形组成，它叫什么名字？",
+    "q_en": "What is the name of the iconic golden relic made of three triangles in 'The Legend of Zelda'?",
+    "q_ja": "『ゼルダの伝説』シリーズを象徴する、3つの黄金の三角形からなる聖遺物の名前は？",
+    "opts_zh": [
+      "三角力量 (Triforce)",
+      "大师徽章",
+      "希卡之石",
+      "黄金圣杯"
+    ],
+    "opts_en": [
+      "The Triforce",
+      "Master Crest",
+      "Sheikah Slate",
+      "Golden Chalice"
+    ],
+    "opts_ja": [
+      "トライフォース",
+      "マスタークレスト",
+      "シーカーストーン",
+      "黄金の聖杯"
+    ],
+    "ans": 0,
+    "note_zh": "由「力量（加农多夫）」「智慧（塞尔达）」「勇气（林克）」三块黄金三角组成！",
+    "note_en": "The Triforce — representing Power (Ganon), Wisdom (Zelda), and Courage (Link)!",
+    "note_ja": "「力」「知恵」「勇気」の3つの紋章からなるトライフォース！"
+  },
+  {
+    "cat": "games",
+    "q_zh": "在《动物森友会（Animal Crossing）》中，每周六晚上都会背着吉他来广场免费开演唱会的人气流浪歌手小狗叫什么？",
+    "q_en": "Who is the chill acoustic guitar-playing dog musician who performs Saturday concerts in 'Animal Crossing'?",
+    "q_ja": "『どうぶつの森』シリーズで、毎週土曜日の夜にギターを弾き語りに来てくれる白い犬のミュージシャンは？",
+    "opts_zh": [
+      "K.K. (とたけけ)",
+      "西施惠 (Isabelle)",
+      "傅达 (Blathers)",
+      "狸克 (Tom Nook)"
+    ],
+    "opts_en": [
+      "K.K. Slider",
+      "Isabelle",
+      "Blathers",
+      "Tom Nook"
+    ],
+    "opts_ja": [
+      "とたけけ (K.K.)",
+      "しずえ",
+      "フータ",
+      "たぬきち"
+    ],
+    "ans": 0,
+    "note_zh": "K.K.（日文名とたけけ）！名字正是致敬任天堂传奇作曲家户高一生（Kazumi Totaka）！",
+    "note_en": "K.K. Slider (Totakeke in Japanese) — named after beloved Nintendo composer Kazumi Totaka!",
+    "note_ja": "とたけけ！任天堂のサウンドクリエイター戸高一生さんがモデルになっています。"
+  },
+  {
+    "cat": "games",
+    "q_zh": "拳头公司（Riot Games）2020 年推出的战术竞技射击游戏、融合了技能英雄与爆破拆包玩法的《Valorant》中文官方名是什么？",
+    "q_en": "Riot Games' hit 5v5 tactical hero shooter (combining CS-style gunplay with agent abilities) is titled what?",
+    "q_ja": "Riot Gamesが2020年にリリースし、世界中で大人気の5v5タクティカルFPSのタイトルは？",
+    "opts_zh": [
+      "《无畏契约 (Valorant)》",
+      "《Apex 英雄》",
+      "《彩虹六号》",
+      "《绝地潜兵》"
+    ],
+    "opts_en": [
+      "Valorant",
+      "Apex Legends",
+      "Rainbow Six Siege",
+      "Helldivers 2"
+    ],
+    "opts_ja": [
+      "VALORANT（ヴァロラント）",
+      "Apex Legends",
+      "レインボーシックス",
+      "ヘルダイバー2"
+    ],
+    "ans": 0,
+    "note_zh": "《无畏契约（Valorant）》！国服上线后迅速冲上全球热门电竞 FPS 榜单前列。",
+    "note_en": "Valorant — pairing razor-sharp tactical gunplay with unique Agent abilities!",
+    "note_ja": "精密なエイムとエージェントのスキル戦術が融合した『VALORANT』です！"
+  },
+  {
+    "cat": "games",
+    "q_zh": "经典恐怖解密与动作大作《最后生还者（The Last of Us）》中，导致人类文明崩塌的恐怖感染源并不是传统病毒，而是现实中也存在的哪一类生物？",
+    "q_en": "In 'The Last of Us', what real-world organism mutates to cause the global zombie-like pandemic?",
+    "q_ja": "名作サバイバル『The Last of Us』で人類文明を崩壊させたパンデミックの原因となった実在する生物群は？",
+    "opts_zh": [
+      "寄生真菌（冬虫夏草属 Cordyceps）",
+      "深海寄生虫",
+      "变异狂犬病毒",
+      "外星纳米细菌"
+    ],
+    "opts_en": [
+      "Cordyceps fungus",
+      "Deep-sea parasites",
+      "Mutated rabies virus",
+      "Alien nanobacteria"
+    ],
+    "opts_ja": [
+      "冬虫夏草などの寄生菌（真菌 / コルディセプス）",
+      "深海の寄生虫",
+      "変異ウイルス",
+      "宇宙細菌"
+    ],
+    "ans": 0,
+    "note_zh": "现实中确实存在会操控蚂蚁大脑的冬虫夏草真菌（Cordyceps），游戏设定它因气候变暖适应了人类体温！",
+    "note_en": "Cordyceps fungus — real-life fungi that hijack insects' brains, reimagined to survive human body heat!",
+    "note_ja": "アリを操ることで有名な寄生菌（冬虫夏草）が人間にも感染するようになったというリアルな恐怖設定！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "电影《哈利·波特》中，麻瓜想要穿过国王十字车站进入霍格沃茨特快列车站台，必须撞向哪两个站台之间的砖墙？",
+    "q_en": "In 'Harry Potter', between which two platforms at King's Cross Station is the hidden entrance to Platform 9¾?",
+    "q_ja": "『ハリー・ポッター』でホグワーツ特急の9と3/4番線へ行くため、壁を通り抜けるのは何番線と何番線の間？",
+    "opts_zh": [
+      "9 号和 10 号站台之间",
+      "7 号和 8 号站台之间",
+      "1 号和 2 号站台之间",
+      "11 号和 12 号站台之间"
+    ],
+    "opts_en": [
+      "Platforms 9 and 10",
+      "Platforms 7 and 8",
+      "Platforms 1 and 2",
+      "Platforms 11 and 12"
+    ],
+    "opts_ja": [
+      "9番線と10番線の間",
+      "7番線と8番線の間",
+      "1番線と2番線の間",
+      "11番線と12番線の間"
+    ],
+    "ans": 0,
+    "note_zh": "9¾ 站台！伦敦国王十字车站现在真的装了半截嵌进墙里的行李推车供全球哈迷打卡拍照。",
+    "note_en": "Platform 9¾! Real-life King's Cross Station in London even has a half-embedded luggage trolley photo spot!",
+    "note_ja": "9と3/4番線！実際のロンドン・キングス・クロス駅にも壁にめり込んだカートが設置されています。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "奥斯卡最佳影片《瞬息全宇宙（妈的多重宇宙 / Everything Everywhere All at Once）》中，杨紫琼饰演的女主角秀莲在主宇宙里经营什么店？",
+    "q_en": "In Oscar-winner 'Everything Everywhere All at Once', what business does Evelyn Wang (Michelle Yeoh) run in the main universe?",
+    "q_ja": "アカデミー作品賞『エブリシング・エブリウェア・オール・アット・ワンス』で、主人公エヴリンが営んでいるお店は？",
+    "opts_zh": [
+      "自助洗衣店",
+      "中餐外卖店",
+      "干洗裁缝铺",
+      "便利杂货店"
+    ],
+    "opts_en": [
+      "A laundromat",
+      "A Chinese takeout restaurant",
+      "A tailor shop",
+      "A convenience store"
+    ],
+    "opts_ja": [
+      "コインランドリー",
+      "中華テイクアウト店",
+      "仕立て屋",
+      "雑貨店"
+    ],
+    "ans": 0,
+    "note_zh": "一边被国税局查账、一边在自助洗衣店和多重宇宙里疯狂跳线——杨紫琼凭此片成为首位亚裔奥斯卡影后！",
+    "note_en": "A struggling family laundromat audited by the IRS — earning Michelle Yeoh a historic Best Actress Oscar!",
+    "note_ja": "税務調査に追われるコインランドリー経営者！ミシェル・ヨーがアジア系初の主演女優賞に輝きました。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "诺兰经典科幻大片《蝙蝠侠：黑暗骑士（The Dark Knight）》中，凭借神级演技饰演「小丑（Joker）」并追授奥斯卡最佳男配角的演员是谁？",
+    "q_en": "Which late actor delivered an unforgettable Oscar-winning performance as the Joker in 'The Dark Knight' (2008)?",
+    "q_ja": "名作『ダークナイト』で伝説的なジョーカーを演じ、没後にアカデミー助演男優賞を受賞した俳優は？",
+    "opts_zh": [
+      "希斯·莱杰 (Heath Ledger)",
+      "华金·菲尼克斯",
+      "杰瑞德·莱托",
+      "杰克·尼科尔森"
+    ],
+    "opts_en": [
+      "Heath Ledger",
+      "Joaquin Phoenix",
+      "Jared Leto",
+      "Jack Nicholson"
+    ],
+    "opts_ja": [
+      "ヒース・レジャー",
+      "ホアキン・フェニックス",
+      "ジャレッド・レト",
+      "ジャック・ニコルソン"
+    ],
+    "ans": 0,
+    "note_zh": "希斯·莱杰的「铅笔消失魔术」和护士装炸医院堪称影史永恒经典！华金·菲尼克斯则是 2019 年独立版《小丑》影帝。",
+    "note_en": "Heath Ledger! (Joaquin Phoenix later won Best Actor for the 2019 standalone 'Joker' film.)",
+    "note_ja": "ヒース・レジャー！病院爆破シーンのアドリブ演技などは映画史に残る伝説です。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "经典电影《教父（The Godfather）》里，马龙·白兰度饰演的唐·维托·柯里昂最著名的一句黑帮谈话台词是什么？",
+    "q_en": "What is Don Vito Corleone's most quoted line from 'The Godfather' (1972)?",
+    "q_ja": "名作映画『ゴッドファーザー』で、ドン・コルレオーネが放つ映画史屈指の名台詞は？",
+    "opts_zh": [
+      "“我会给他一个他无法拒绝的条件。”",
+      "“出来混迟早要还的。”",
+      "“向我的小朋友问好吧！”",
+      "“我还会回来的。”"
+    ],
+    "opts_en": [
+      "'I'm gonna make him an offer he can't refuse.'",
+      "'Say hello to my little friend!'",
+      "'I'll be back.'",
+      "'Here's looking at you, kid.'"
+    ],
+    "opts_ja": [
+      "「奴に断れない条件を出してやる」",
+      "「俺の小さな友達に挨拶しな！」",
+      "「アイル・ビー・バック」",
+      "「君の瞳に乾杯」"
+    ],
+    "ans": 0,
+    "note_zh": "“I'm gonna make him an offer he can't refuse.” 稳居美国电影学会（AFI）影史最经典台词第 2 位！",
+    "note_en": "Ranked #2 on AFI's list of greatest movie quotes of all time!",
+    "note_ja": "アメリカ映画協会の名台詞ランキング堂々の第2位！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "皮克斯暖心动画《飞屋环游记（Up）》中，老爷爷卡尔为了让整栋老房子飞到南美天堂瀑布，在屋顶绑了成千上万个什么？",
+    "q_en": "In Pixar's 'Up', how does Carl Fredricksen lift his entire house into the sky to fly to Paradise Falls?",
+    "q_ja": "ピクサー映画『カールじいさんの空飛ぶ家』で、カールじいさんが家ごと空へ飛ばすために使ったものは？",
+    "opts_zh": [
+      "彩色氦气球",
+      "巨型风筝",
+      "热气球喷火器",
+      "魔法翅膀"
+    ],
+    "opts_en": [
+      "Thousands of helium balloons",
+      "Giant kites",
+      "Hot-air burners",
+      "Magic wings"
+    ],
+    "opts_ja": [
+      "無数のカラフルな風船",
+      "巨大な凧",
+      "熱気球バーナー",
+      "魔法の翼"
+    ],
+    "ans": 0,
+    "note_zh": "皮克斯动画师还真的数过：起飞那幕画面里一共渲染了超过 20,000 个五彩气球！",
+    "note_en": "Pixar animators rendered over 20,000 individual balloons for the iconic liftoff scene!",
+    "note_ja": "離陸シーンでは実に2万個以上もの風船が描かれています！冒頭10分で号泣必至の名作。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "科幻巨制《沙丘（Dune）》系列里，宇宙各方势力在沙漠星球厄拉科斯（Arrakis）上拼死争夺的稀缺资源是什么？",
+    "q_en": "In 'Dune', what priceless substance found only on the desert planet Arrakis enables interstellar travel?",
+    "q_ja": "SF超大作『デューン 砂の惑星』で、宇宙航行に不可欠なため全宇宙の勢力が奪い合う資源は？",
+    "opts_zh": [
+      "香料 (Spice / 美琅脂)",
+      "振金 (Vibranium)",
+      "凯伯水晶",
+      "暗物质燃料"
+    ],
+    "opts_en": [
+      "Spice (Melange)",
+      "Vibranium",
+      "Kyber Crystals",
+      "Dark Matter"
+    ],
+    "opts_ja": [
+      "スパイス（メランジ）",
+      "ヴィブラニウム",
+      "カイバークリスタル",
+      "ダークマター"
+    ],
+    "ans": 0,
+    "note_zh": "“控制了香料，就控制了宇宙！”而沙丘地底下还有体长数百米的巨型沙虫（Sandworm）守护！",
+    "note_en": "'He who controls the Spice controls the universe!' — guarded by colossal sandworms beneath the dunes.",
+    "note_ja": "「スパイスを制する者が宇宙を制す」——巨大なサンドワームが潜む砂漠の星アラキスが舞台！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "经典电影《肖申克的救赎（The Shawshank Redemption）》中，主角安迪在狱中花近 20 年挖通地道时，用来遮挡墙上洞口的是什么？",
+    "q_en": "In 'The Shawshank Redemption', what does Andy Dufresne hang on his cell wall to hide the escape tunnel?",
+    "q_ja": "不朽の名作『ショーシャンクの空に』で、アンディが脱獄用の穴を隠すために独房の壁に貼っていたものは？",
+    "opts_zh": [
+      "女明星海报",
+      "一幅油画",
+      "一面大镜子",
+      "一张世界地图"
+    ],
+    "opts_en": [
+      "Pin-up movie star posters",
+      "An oil painting",
+      "A large mirror",
+      "A world map"
+    ],
+    "opts_ja": [
+      "女優のポスター",
+      "油絵の額縁",
+      "大きな鏡",
+      "世界地図"
+    ],
+    "ans": 0,
+    "note_zh": "从丽塔·海华丝一路换到玛丽莲·梦露再到拉蔻儿·薇芝，用一把小地质锤默默凿穿了 19 年！",
+    "note_en": "Starting with Rita Hayworth and ending with Raquel Welch — hiding 19 years of digging with a tiny rock hammer!",
+    "note_ja": "リタ・ヘイワースからラクエル・ウェルチまで女優ポスターの裏で19年かけて掘り続けました！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "迪士尼经典动画《冰雪奇缘（Frozen）》里，艾莎（Elsa）高唱《Let It Go》建起冰宫后，用魔法造出来的爱拥抱的呆萌雪人叫什么？",
+    "q_en": "What is the name of the cheerful, summer-loving snowman Elsa magically creates in Disney's 'Frozen'?",
+    "q_ja": "ディズニー映画『アナと雪の女王』で、エルサが魔法で作り出した夏に憧れる雪だるまの名前は？",
+    "opts_zh": [
+      "雪宝 (Olaf)",
+      "斯文 (Sven)",
+      "克里斯托夫",
+      "大白 (Baymax)"
+    ],
+    "opts_en": [
+      "Olaf",
+      "Sven",
+      "Kristoff",
+      "Baymax"
+    ],
+    "opts_ja": [
+      "オラフ (Olaf)",
+      "スヴェン",
+      "クリストフ",
+      "ベイマックス"
+    ],
+    "ans": 0,
+    "note_zh": "“你好，我是雪宝，我喜欢热情的拥抱！”斯文（Sven）则是旁边那只爱吃胡萝卜的驯鹿！",
+    "note_en": "'Hi, I'm Olaf and I like warm hugs!' (Sven is Kristoff's carrot-loving reindeer.)",
+    "note_ja": "「ぎゅーって抱きしめて！」が口癖のオラフ！（スヴェンはトナカイの名前です）"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "周星驰经典喜剧《功夫（Kung Fu Hustle）》中，猪笼城寨外表凶悍、嘴里叼烟卷发棒的房东太太（包租婆）的绝世武功是什么？",
+    "q_en": "In Stephen Chow's 'Kung Fu Hustle', what devastating martial arts technique does the curler-wearing Landlady unleash?",
+    "q_ja": "チャウ・シンチーの爆笑アクション『カンフーハッスル』で、大家のおばちゃんが放つ最強の必殺技は？",
+    "opts_zh": [
+      "狮吼功",
+      "如来神掌",
+      "蛤蟆功",
+      "降龙十八掌"
+    ],
+    "opts_en": [
+      "The Lion's Roar",
+      "Buddhist Palm",
+      "Toad Style",
+      "Dragon Palm"
+    ],
+    "opts_ja": [
+      "獅子吼（ししく）",
+      "如来神掌",
+      "ガマガエル拳",
+      "降龍十八掌"
+    ],
+    "ans": 0,
+    "note_zh": "一口超大铁钟当扩音器、一嗓子震飞火云邪神的「狮吼功」！如来神掌则是周星驰主角最后的终极绝学。",
+    "note_en": "The Lion's Roar — amplified through a giant temple bell! (Buddhist Palm is Sing's final move.)",
+    "note_ja": "巨大な鐘をメガホン代わりにして放つ「獅子吼」！アクションとギャグの完璧な融合です。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "经典美剧《老友记（Friends）》中，六位主角几乎每天都要去霸占橙色大沙发喝咖啡的咖啡馆叫什么名字？",
+    "q_en": "What is the name of the iconic coffeehouse with the big orange couch in 'Friends'?",
+    "q_ja": "名作海外ドラマ『フレンズ』で、6人が毎日のように集まってオレンジ色のソファに座るカフェの名前は？",
+    "opts_zh": [
+      "Central Perk (中央公园咖啡馆)",
+      "Café Leblanc",
+      "Luke's Diner",
+      "Monk's Café"
+    ],
+    "opts_en": [
+      "Central Perk",
+      "Café Leblanc",
+      "Luke's Diner",
+      "Monk's Café"
+    ],
+    "opts_ja": [
+      "セントラル・パーク (Central Perk)",
+      "純喫茶ルブラン",
+      "ルークス・ダイナー",
+      "モンクス・カフェ"
+    ],
+    "ans": 0,
+    "note_zh": "Central Perk！巧用了纽约中央公园（Central Park）和咖啡煮沸（Percolate）的双关梗。",
+    "note_en": "Central Perk — a clever pun on New York's Central Park and percolating coffee!",
+    "note_ja": "NYのセントラルパーク（Park）とコーヒー抽出（Perk）をかけたおしゃれな店名です！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "爆火美剧《怪奇物语（Stranger Things）》中，故事核心发生的印第安纳州虚构小镇以及隐藏在镜面下的恐怖平行世界分别叫什么？",
+    "q_en": "In Netflix's 'Stranger Things', what is the eerie parallel dimension lurking beneath the town of Hawkins called?",
+    "q_ja": "Netflixの大ヒットドラマ『ストレンジャー・シングス』で、ホーキンスの町の裏に広がる不気味な異世界の呼び名は？",
+    "opts_zh": [
+      "颠倒世界 (The Upside Down)",
+      "暗影界",
+      "镜像空间",
+      "虚空维度"
+    ],
+    "opts_en": [
+      "The Upside Down",
+      "The Shadow Realm",
+      "The Mirror Dimension",
+      "The Void"
+    ],
+    "opts_ja": [
+      "裏側の世界（アップサイド・ダウン）",
+      "闇の領域",
+      "ミラー次元",
+      "ヴォイド"
+    ],
+    "ans": 0,
+    "note_zh": "满天飘着灰烬孢子、盘踞着魔神（Demogorgon）和维克那的「颠倒世界（The Upside Down）」！",
+    "note_en": "The Upside Down — home to the Demogorgon, Mind Flayer, and Vecna!",
+    "note_ja": "胞子が舞いデモゴルゴンが潜む「裏側の世界（The Upside Down）」！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "漫威宇宙《复仇者联盟》系列里，钢铁侠托尼·斯塔克在《复联1》片尾彩蛋里带着疲惫的队友们去吃的街角美食是什么？",
+    "q_en": "In the famous post-credits scene of 'The Avengers' (2012), what street food do the exhausted heroes sit in silence eating?",
+    "q_ja": "映画『アベンジャーズ』（2012年）のエンドロール後、疲れ果てたヒーロー達が黙々と食べていた料理は？",
+    "opts_zh": [
+      "中东烤肉卷 (Shawarma)",
+      "纽约披萨",
+      "热狗",
+      "中餐炒面"
+    ],
+    "opts_en": [
+      "Shawarma",
+      "New York pizza",
+      "Hot dogs",
+      "Chinese takeout"
+    ],
+    "opts_ja": [
+      "シャワルマ（ケバブ料理）",
+      "ニューヨークピザ",
+      "ホットドッグ",
+      "中華焼きそば"
+    ],
+    "ans": 0,
+    "note_zh": "纽约街头的 Shawarma（中东烤肉卷）！这场戏是电影首映后临时补拍的，美队全程捂脸其实是因为演员留了胡子不能穿帮！",
+    "note_en": "Shawarma! Shot after the premiere — Chris Evans hid his jaw the whole scene because he'd grown a beard for another movie!",
+    "note_ja": "シャワルマ！実はプレミア後に急遽撮影され、キャップ役は別作品用のヒゲを隠すためずっと頬杖をついています！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "韩国经典丧尸灾难大片《釜山行（Train to Busan）》中，男主角带着女儿坐上 KTX 高铁是从哪座城市出发逃往釜山的？",
+    "q_en": "In the hit Korean thriller 'Train to Busan', from which city does the KTX bullet train depart before the outbreak hits?",
+    "q_ja": "韓国の大ヒットゾンビ映画『新感染 ファイナル・エクスプレス』で、主人公たちが釜山行きのKTXに乗車した出発駅は？",
+    "opts_zh": [
+      "首尔 (Seoul)",
+      "仁川",
+      "大邱",
+      "光州"
+    ],
+    "opts_en": [
+      "Seoul",
+      "Incheon",
+      "Daegu",
+      "Gwangju"
+    ],
+    "opts_ja": [
+      "ソウル駅",
+      "仁川駅",
+      "大邱駅",
+      "光州駅"
+    ],
+    "ans": 0,
+    "note_zh": "从首尔站发车开往釜山！孔刘饰演的父亲和马东锡徒手暴打丧尸的戏份让人又燃又催泪。",
+    "note_en": "Departing from Seoul Station! Ma Dong-seok bare-knuckle boxing zombies on a bullet train became instant legend.",
+    "note_ja": "ソウル駅発・釜山行きのKTX！マ・ドンソクの素手無双シーンは何度見ても最高です。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "日本影史票房奇迹之外，是枝裕和执导并在 2018 年斩获戛纳电影节最高荣誉「金棕榈奖」的温情现实日影是哪一部？",
+    "q_en": "Which Hirokazu Kore-eda film won the prestigious Palme d'Or at the 2018 Cannes Film Festival?",
+    "q_ja": "是枝裕和監督が2018年のカンヌ国際映画祭で最高賞「パルム・ドール」を受賞した名作は？",
+    "opts_zh": [
+      "《小偷家族》",
+      "《海街日记》",
+      "《步履不停》",
+      "《怪物》"
+    ],
+    "opts_en": [
+      "Shoplifters",
+      "Our Little Sister",
+      "Still Walking",
+      "Monster"
+    ],
+    "opts_ja": [
+      "万引き家族",
+      "海街diary",
+      "歩いても 歩いても",
+      "怪物"
+    ],
+    "ans": 0,
+    "note_zh": "《小偷家族（万引き家族）》！没有血缘关系的边缘人们挤在老屋里分享可乐饼与烟花的温柔极其戳心。",
+    "note_en": "'Shoplifters' (Manbiki Kazoku) — a deeply moving portrait of a found family living on Tokyo's margins.",
+    "note_ja": "『万引き家族』！血の繋がらない家族の切なさと温かさが世界中から絶賛されました。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "热门奇幻美剧《权力的游戏（Game of Thrones）》中，北境史塔克家族流传最广的家族箴言是什么？",
+    "q_en": "What are the iconic House words of House Stark in 'Game of Thrones'?",
+    "q_ja": "大ヒットファンタジードラマ『ゲーム・オブ・スローンズ』で、北部の名門スターク家のモットー（標語）は？",
+    "opts_zh": [
+      "凛冬将至 (Winter Is Coming)",
+      "听我怒吼",
+      "血火同源",
+      "生生不息"
+    ],
+    "opts_en": [
+      "Winter Is Coming",
+      "Hear Me Roar",
+      "Fire and Blood",
+      "Growing Strong"
+    ],
+    "opts_ja": [
+      "冬来たる (Winter Is Coming)",
+      "我が咆哮を聞け",
+      "炎と血",
+      "強大に育て"
+    ],
+    "ans": 0,
+    "note_zh": "史塔克家是「凛冬将至（Winter Is Coming）」，坦格利安龙家是「血火同源」，兰尼斯特狮家才是「听我怒吼」！",
+    "note_en": "'Winter Is Coming!' ('Fire and Blood' = Targaryen; 'Hear Me Roar' = Lannister.)",
+    "note_ja": "「冬来たる」！ちなみに「炎と血」はターガリエン家、「我が咆哮を聞け」はラニスター家です。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "电影《加勒比海盗（Pirates of the Caribbean）》中，约翰尼·德普饰演的疯癫海盗船长杰克·斯派罗最心爱的海盗船叫什么？",
+    "q_en": "What is the name of Captain Jack Sparrow's beloved, famously fast pirate ship in 'Pirates of the Caribbean'?",
+    "q_ja": "『パイレーツ・オブ・カリビアン』で、ジャック・スパロウ船長が愛してやまない伝説の海賊船の名前は？",
+    "opts_zh": [
+      "黑珍珠号 (Black Pearl)",
+      "飞翔的荷兰人号",
+      "黄金梅丽号",
+      "安妮女王复仇号"
+    ],
+    "opts_en": [
+      "The Black Pearl",
+      "The Flying Dutchman",
+      "Going Merry",
+      "Queen Anne's Revenge"
+    ],
+    "opts_ja": [
+      "ブラックパール号",
+      "フライング・ダッチマン号",
+      "ゴーイングメリー号",
+      "アン女王の復讐号"
+    ],
+    "ans": 0,
+    "note_zh": "全身乌黑船帆、号称加勒比海速度最快的「黑珍珠号（The Black Pearl）」！",
+    "note_en": "The Black Pearl — the fastest ship on the Caribbean seas!",
+    "note_ja": "黒い帆を持つカリブ海最速の海賊船「ブラックパール号」！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "电影《玩具总动员（Toy Story）》中，安迪最喜欢的牛仔玩偶叫胡迪（Woody），那位一开始坚信自己真是星际战士的太空骑警叫什么？",
+    "q_en": "In Pixar's 'Toy Story', what is the name of the Space Ranger action figure who initially believes he is real?",
+    "q_ja": "『トイ・ストーリー』で、最初自分が本物のスペース・レンジャーだと信じ込んでいたおもちゃの名前は？",
+    "opts_zh": [
+      "巴斯光年 (Buzz Lightyear)",
+      "弹簧狗",
+      "蛋头先生",
+      "抱抱龙"
+    ],
+    "opts_en": [
+      "Buzz Lightyear",
+      "Slinky Dog",
+      "Mr. Potato Head",
+      "Rex"
+    ],
+    "opts_ja": [
+      "バズ・ライトイヤー",
+      "スリンキー・ドッグ",
+      "ミスター・ポテトヘッド",
+      "レックス"
+    ],
+    "ans": 0,
+    "note_zh": "“飞向宇宙，浩瀚无垠！（To infinity... and beyond!）”名字致敬了阿波罗 11 号第二位登月宇航员巴兹·奥尔德林！",
+    "note_en": "'To infinity and beyond!' — named after real-life Apollo 11 astronaut Buzz Aldrin!",
+    "note_ja": "「無限の彼方へ、さあ行くぞ！」名前は月面着陸した宇宙飛行士バズ・オルドリンに由来します。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "汤姆·克鲁斯主演的谍战动作系列《碟中谍（Mission: Impossible）》中，主角伊森·亨特听完秘密任务磁带后，录音设备通常会在几秒内自动销毁？",
+    "q_en": "In 'Mission: Impossible', how many seconds after playback does Ethan Hunt's briefing message famously self-destruct?",
+    "q_ja": "トム・クルーズ主演『ミッション：インポッシブル』で、指令メッセージが再生後に自動消滅するまでの秒数は？",
+    "opts_zh": [
+      "5 秒",
+      "10 秒",
+      "3 秒",
+      "30 秒"
+    ],
+    "opts_en": [
+      "5 seconds",
+      "10 seconds",
+      "3 seconds",
+      "30 seconds"
+    ],
+    "opts_ja": [
+      "5秒",
+      "10秒",
+      "3秒",
+      "30秒"
+    ],
+    "ans": 0,
+    "note_zh": "“这条信息将在 5 秒后自动销毁。”（This message will self-destruct in five seconds.）随后一阵青烟冒起！",
+    "note_en": "'This message will self-destruct in five seconds.' — followed by the classic puff of smoke!",
+    "note_ja": "「なお、このメッセージは5秒後に自動的に消滅する」——お約束の煙とテーマ曲が最高！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "科幻恐怖鼻祖《异形（Alien）》1979 年经典宣传语「在太空中，没有人能听到你的____」？",
+    "q_en": "Complete the legendary 1979 tagline for Ridley Scott's sci-fi horror classic 'Alien': 'In space, no one can hear you ____.'",
+    "q_ja": "SFホラーの金字塔『エイリアン』（1979年）の伝説的キャッチコピー「宇宙では、あなたの____は誰にも聞こえない」の空欄は？",
+    "opts_zh": [
+      "尖叫 (Scream)",
+      "祈祷 (Pray)",
+      "心跳 (Heartbeat)",
+      "呼救 (Call)"
+    ],
+    "opts_en": [
+      "Scream",
+      "Pray",
+      "Heartbeat",
+      "Cry"
+    ],
+    "opts_ja": [
+      "悲鳴 (Scream)",
+      "祈り",
+      "鼓動",
+      "助けを呼ぶ声"
+    ],
+    "ans": 0,
+    "note_zh": "“In space, no one can hear you scream.” 声音需要空气等介质传播，在真空太空里确实完全听不到尖叫！",
+    "note_en": "'In space, no one can hear you scream' — both terrifying AND scientifically accurate about vacuum!",
+    "note_ja": "「宇宙では、あなたの悲鳴は誰にも聞こえない」——真空では音が伝わらない科学的事実を突いた名コピー！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "经典高分国产科幻片《流浪地球》中，人类为了逃离即将氦闪吞噬地球的太阳，在全球地表建造了一万座什么巨型装置？",
+    "q_en": "In the Chinese sci-fi blockbuster 'The Wandering Earth', what massive structures does humanity build to push Earth out of the Solar System?",
+    "q_ja": "中国の大ヒットSF映画『流転の地球』で、地球ごと太陽系から脱出するために地表へ1万基建設された巨大装置は？",
+    "opts_zh": [
+      "行星发动机",
+      "反重力帆",
+      "戴森球",
+      "太空电梯"
+    ],
+    "opts_en": [
+      "Planetary Engines",
+      "Solar Sails",
+      "A Dyson Sphere",
+      "Space Elevators"
+    ],
+    "opts_ja": [
+      "地球エンジン（惑星推進エンジン）",
+      "ソーラーセイル",
+      "ダイソン球",
+      "軌道エレベーター"
+    ],
+    "ans": 0,
+    "note_zh": "一万座高达 11 公里的重聚变「行星发动机」硬生生把地球推离轨道去往 4.2 光年外的比邻星！",
+    "note_en": "10,000 towering Planetary Engines burning rock via heavy fusion to propel Earth toward Alpha Centauri!",
+    "note_ja": "1万基もの巨大「地球エンジン」で地球そのものを宇宙船にして旅立つ圧倒的スケール！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "2020 年代口碑炸裂的悬疑喜剧推理片《利刃出鞘（Knives Out）》系列里，丹尼尔·克雷格饰演的南方口音神探叫什么名字？",
+    "q_en": "In the 'Knives Out' whodunit film series, what is the name of Daniel Craig's flamboyant Southern detective?",
+    "q_ja": "大ヒットミステリー映画『ナイブズ・アウト』シリーズで、ダニエル・クレイグが演じる名探偵の名前は？",
+    "opts_zh": [
+      "贝努瓦·布兰克 (Benoit Blanc)",
+      "赫尔克里·波洛",
+      "夏洛克·福尔摩斯",
+      "菲利普·马洛"
+    ],
+    "opts_en": [
+      "Benoit Blanc",
+      "Hercule Poirot",
+      "Sherlock Holmes",
+      "Philip Marlowe"
+    ],
+    "opts_ja": [
+      "ブノワ・ブラン (Benoit Blanc)",
+      "エルキュール・ポアロ",
+      "シャーロック・ホームズ",
+      "フィリップ・マーロウ"
+    ],
+    "ans": 0,
+    "note_zh": "脱下 007 西装的丹尼尔·克雷格演活了爱用“甜甜圈套甜甜圈”做比喻的绅士侦探布兰克！",
+    "note_en": "Benoit Blanc — famous for his silky Southern drawl and 'donut hole inside a donut's hole' monologue!",
+    "note_ja": "007卒業後のダニエル・クレイグが怪演する「ブノワ・ブラン」！ドーナツの例え話も名物です。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "经典高分韩剧《请回答 1988（Reply 1988）》的故事围绕着首尔哪一条胡同里五户人家的青春与亲情展开？",
+    "q_en": "The beloved K-drama 'Reply 1988' follows five families living together in which Seoul neighborhood alley?",
+    "q_ja": "不朽の名作韓国ドラマ『恋のスケッチ〜応答せよ1988〜』の舞台となっているソウルの下町の名前は？",
+    "opts_zh": [
+      "双门洞 (Ssangmun-dong)",
+      "江南洞",
+      "明洞",
+      "梨泰院"
+    ],
+    "opts_en": [
+      "Ssangmun-dong",
+      "Gangnam-dong",
+      "Myeong-dong",
+      "Itaewon"
+    ],
+    "opts_ja": [
+      "双門洞（サンムンドン）",
+      "江南（カンナム）",
+      "明洞（ミョンドン）",
+      "梨泰院（イテウォン）"
+    ],
+    "ans": 0,
+    "note_zh": "双门洞凤凰堂胡同！德善、正焕、阿泽、善宇、东龙五人帮的友情和邻里互送饭菜的烟火气百看不厌。",
+    "note_en": "Ssangmun-dong! A nostalgic love letter to 1988 Seoul neighborhood warmth, friendship, and family.",
+    "note_ja": "双門洞（サンムンドン）！ご近所さん同士でおかずを分け合う昭和・80年代の温かさに涙腺崩壊。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "经典动作片《速度与激情（Fast & Furious）》系列中，范·迪塞尔饰演的唐老大（Dom）嘴边永远挂着的终极信仰词是什么？",
+    "q_en": "In the 'Fast & Furious' franchise, what single word is Dominic Toretto (Vin Diesel) endlessly memed for repeating?",
+    "q_ja": "アクション映画『ワイルド・スピード』で、ドミニク（ヴィン・ディーゼル）が口癖のように連呼するミーム化した言葉は？",
+    "opts_zh": [
+      "家人 (Family)",
+      "速度 (Speed)",
+      "自由 (Freedom)",
+      "金钱 (Money)"
+    ],
+    "opts_en": [
+      "Family",
+      "Speed",
+      "Freedom",
+      "Money"
+    ],
+    "opts_ja": [
+      "ファミリー（家族）",
+      "スピード",
+      "フリーダム",
+      "マネー"
+    ],
+    "ans": 0,
+    "note_zh": "“我不需要逻辑，我有 Family！”从街头飙车一路开着改装车上太空，全靠 Family 之力加持。",
+    "note_en": "'You don't turn your back on family' — powering them from street races all the way into outer space!",
+    "note_ja": "「俺たちにはファミリーがある！」どんな物理法則もファミリーの絆で突破する名シリーズ！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "经典音乐浪漫电影《爱乐之城（La La Land）》开场那个令人惊叹的一镜到底大歌舞是在洛杉矶的哪里拍的？",
+    "q_en": "The dazzling opening musical number ('Another Day of Sun') of 'La La Land' takes place in what iconic Los Angeles setting?",
+    "q_ja": "ミュージカル映画『ラ・ラ・ランド』冒頭の圧巻のワンカット大ダンスシーンはどこが舞台？",
+    "opts_zh": [
+      "大堵车的高速公路高架桥上",
+      "好莱坞星光大道",
+      "圣莫尼卡海滩码头",
+      "洛杉矶国际机场"
+    ],
+    "opts_en": [
+      "A gridlocked LA freeway overpass",
+      "Hollywood Walk of Fame",
+      "Santa Monica Pier",
+      "LAX Airport"
+    ],
+    "opts_ja": [
+      "大渋滞中の高速道路（フリーウェイ）の上",
+      "ハリウッド大通り",
+      "サンタモニカ桟橋",
+      "ロサンゼルス空港"
+    ],
+    "ans": 0,
+    "note_zh": "为了拍这场戏，剧组真的在周末封锁了洛杉矶 105 与 110 号高速互通高架，上百名舞者在烈日车顶上实拍！",
+    "note_en": "They shut down an actual LA freeway ramp (I-105/I-110) in summer heat with dozens of real dancers leaping across car roofs!",
+    "note_ja": "実際にロサンゼルスの高速道路ランプを封鎖し、車の上を飛び回りながら生撮影した圧巻の冒頭シーン！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "经典怪兽电影《哥斯拉（Godzilla）》最早于 1954 年诞生于日本哪家老牌电影公司？",
+    "q_en": "Which legendary Japanese film studio created the original 1954 'Godzilla' (Gojira)?",
+    "q_ja": "1954年に初代『ゴジラ』を生み出し、今もシリーズを手がけている日本の大手映画会社は？",
+    "opts_zh": [
+      "东宝 (Toho)",
+      "东映 (Toei)",
+      "松竹 (Shochiku)",
+      "角川 (Kadokawa)"
+    ],
+    "opts_en": [
+      "Toho",
+      "Toei",
+      "Shochiku",
+      "Kadokawa"
+    ],
+    "opts_ja": [
+      "東宝（とうほう）",
+      "東映",
+      "松竹",
+      "KADOKAWA"
+    ],
+    "ans": 0,
+    "note_zh": "东宝映画！日文名「ゴジラ（Gojira）」来自大猩猩（Gorilla）与鲸鱼（Kujira）的合体词；2023 年《哥斯拉-1.0》还勇夺奥斯卡最佳视效！",
+    "note_en": "Toho! 'Gojira' combines 'gorilla' and 'kujira' (whale) — and 'Godzilla Minus One' won the 2024 Visual Effects Oscar!",
+    "note_ja": "東宝！ゴリラ＋クジラ＝ゴジラという由来で、『ゴジラ-1.0』はアカデミー視覚効果賞に輝きました。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "皮克斯动画《料理鼠王（Ratatouille）》中，拥有天才味蕾的小老鼠雷米（Remy）是如何躲在厨师帽里遥控菜鸟学徒做菜的？",
+    "q_en": "In Pixar's 'Ratatouille', how does tiny chef Remy steer clumsy kitchen boy Linguini from inside his chef hat?",
+    "q_ja": "ピクサー映画『レミーのおいしいレストラン』で、コック帽の中に隠れたネズミのレミーはどうやってリングイニを操縦する？",
+    "opts_zh": [
+      "拉扯他的头发",
+      "往他耳朵里吹气",
+      "用小木棍戳头皮",
+      "打摩斯密码"
+    ],
+    "opts_en": [
+      "By pulling clumps of his hair",
+      "By whispering into his ear",
+      "By poking his head with a spoon",
+      "Using Morse code"
+    ],
+    "opts_ja": [
+      "髪の毛を引っ張って操縦する",
+      "耳元で囁く",
+      "スプーンで頭を叩く",
+      "モールス信号を送る"
+    ],
+    "ans": 0,
+    "note_zh": "扯左边头发举左手、扯右边头发举右手！这个离谱又可爱的设定衍生出无数表情包。",
+    "note_en": "Pulling his hair like puppet strings — spawning one of the internet's favorite movie memes!",
+    "note_ja": "右の髪を引くと右手が動く…まるでロボット操縦のような可愛すぎる名アイデアです。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "李安执导、斩获奥斯卡最佳外语片等 4 项大奖的经典武侠大片《卧虎藏龙》中，被盗走并贯穿全片的那把绝世名剑叫什么？",
+    "q_en": "In Ang Lee's Oscar-winning wuxia classic 'Crouching Tiger, Hidden Dragon', what is the name of Li Mu Bai's stolen legendary sword?",
+    "q_ja": "アン・リー監督のオスカー受賞武侠映画『グリーン・デスティニー（臥虎蔵龍）』で盗まれる伝説の名剣の名前は？",
+    "opts_zh": [
+      "青冥剑 (Green Destiny)",
+      "倚天剑",
+      "干将剑",
+      "赤霄剑"
+    ],
+    "opts_en": [
+      "Green Destiny",
+      "Heavenly Sword",
+      "Excalibur",
+      "Dragon Slayer"
+    ],
+    "opts_ja": [
+      "青冥剣（グリーン・デスティニー）",
+      "倚天剣",
+      "エクスカリバー",
+      "草薙剣"
+    ],
+    "ans": 0,
+    "note_zh": "青冥剑！甚至连影片的日文和英文译名都直接取自“青冥剑（Green Destiny）”！",
+    "note_en": "The Green Destiny — a 400-year-old blade so iconic that Japan even titled the movie after it!",
+    "note_ja": "名剣「青冥剣」！邦題の『グリーン・デスティニー』もこの剣の英名から付けられました。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "经典日剧《半泽直树》中，堺雅人饰演的银行职员半泽直树面对上司甩锅时，火遍整个亚洲的那句复仇名台词是？",
+    "q_en": "What is bank investigator Naoki Hanzawa's famous revenge catchphrase in the smash-hit Japanese drama 'Hanzawa Naoki'?",
+    "q_ja": "社会現象を巻き起こした名作ドラマ『半沢直樹』で、堺雅人演じる主人公の代名詞となった決め台詞は？",
+    "opts_zh": [
+      "以牙还牙，加倍奉还！(倍返しだ！)",
+      "真相只有一个！",
+      "我绝不会失败！",
+      "这就是我的流派！"
+    ],
+    "opts_en": [
+      "'If hit, pay it back double!' (Baigaeshi da!)",
+      "'There is only one truth!'",
+      "'I never fail!'",
+      "'I'll be back!'"
+    ],
+    "opts_ja": [
+      "やられたらやり返す、倍返しだ！",
+      "真実はいつもひとつ！",
+      "私、失敗しないので！",
+      "じっちゃんの名にかけて！"
+    ],
+    "ans": 0,
+    "note_zh": "“やられたらやり返す、倍返しだ！（以牙还牙，加倍奉还！）”2013 年直接拿下日本年度流行语大奖，结局收视飙破 42%！",
+    "note_en": "'Baigaeshi da!' — Japan's 2013 Word of the Year, driving the finale to a jaw-dropping 42.2% TV rating!",
+    "note_ja": "「倍返しだ！」2013年流行語大賞を獲得し、最終回は視聴率42.2％という伝説を打ち立てました！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "好莱坞经典爱情喜剧《罗马假日（Roman Holiday）》中，奥黛丽·赫本饰演的安妮公主在罗马街头悄悄溜出宫殿后，把手伸进哪座著名石雕嘴里吓坏了记者？",
+    "q_en": "In 'Roman Holiday', Audrey Hepburn playfully puts her hand inside which famous Roman stone sculpture?",
+    "q_ja": "名作映画『ローマの休日』で、オードリー・ヘプバーンとグレゴリー・ペックが手を差し込んで戯れる有名な石の彫刻は？",
+    "opts_zh": [
+      "真理之口 (Mouth of Truth)",
+      "大卫像",
+      "思想者",
+      "许愿池海神"
+    ],
+    "opts_en": [
+      "The Mouth of Truth (Bocca della Verità)",
+      "Statue of David",
+      "The Thinker",
+      "Trevi Fountain"
+    ],
+    "opts_ja": [
+      "真実の口",
+      "ダビデ像",
+      "考える人",
+      "トレビの泉"
+    ],
+    "ans": 0,
+    "note_zh": "传说撒谎者把手伸进「真理之口」会被咬断！男主假装手被咬掉的那一幕居然是即兴恶作剧，赫本的惊恐尖叫全是真实反应！",
+    "note_en": "The Mouth of Truth! Gregory Peck pulling his hand into his sleeve was an unscripted prank — Hepburn's scream was 100% real!",
+    "note_ja": "「嘘つきが手を入れると噛み切られる」真実の口！手が抜けないフリはアドリブで、ヘプバーンの驚きはガチ反応でした！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "经典高分喜剧电影《大话西游》中，至尊宝戴上紧箍咒变成孙悟空之前，说过那段“如果非要在这份爱上加上一个期限，我希望是____”？",
+    "q_en": "In Stephen Chow's cult classic 'A Chinese Odyssey', if there must be a time limit on his love, how long does the hero wish it to be?",
+    "q_ja": "チャウ・シンチーの名作『チャイニーズ・オデッセイ（大話西遊）』で、「この愛に期限を付けるなら____にしたい」の名台詞は？",
+    "opts_zh": [
+      "一万年",
+      "一百年",
+      "一千年",
+      "一辈子"
+    ],
+    "opts_en": [
+      "Ten thousand years",
+      "One hundred years",
+      "One thousand years",
+      "One lifetime"
+    ],
+    "opts_ja": [
+      "一万年",
+      "一百年",
+      "一千年",
+      "一生"
+    ],
+    "ans": 0,
+    "note_zh": "“我希望是一万年。”从紫霞仙子眨眼到城墙背影，堪称华语电影史上流传度最高的爱情台词！",
+    "note_en": "'Ten thousand years!' — arguably the most quoted romantic monologue in Chinese cinema history.",
+    "note_ja": "「一万年」！中華圏映画史上で最も有名な切ない愛のモノローグです。"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "史蒂文·斯皮尔伯格执导的 1982 年经典科幻电影《E.T. 外星人》中，小男孩艾略特骑着自行车载着外星人飞跃什么绝美背景，成了影史标志画面？",
+    "q_en": "In Spielberg's 1982 classic 'E.T.', Elliott's flying bicycle passes right in front of what iconic backdrop?",
+    "q_ja": "スピルバーグ監督の名作『E.T.』で、少年エリオットがE.T.を乗せた自転車で空を飛ぶ伝説のシルエットの背景は？",
+    "opts_zh": [
+      "一轮巨大的满月",
+      "夕阳下的自由女神",
+      "金门大桥",
+      "埃菲尔铁塔"
+    ],
+    "opts_en": [
+      "A huge glowing full moon",
+      "The Statue of Liberty",
+      "The Golden Gate Bridge",
+      "The Eiffel Tower"
+    ],
+    "opts_ja": [
+      "巨大な満月",
+      "自由の女神",
+      "ゴールデン・ゲート・ブリッジ",
+      "エッフェル塔"
+    ],
+    "ans": 0,
+    "note_zh": "骑着 BMX 自行车飞越满月的剪影，至今还是斯皮尔伯格安培林（Amblin）电影公司的官方 Logo！",
+    "note_en": "The silhouette soaring across the giant full moon became the official logo of Spielberg's Amblin Entertainment!",
+    "note_ja": "満月の前を自転車で横切るシルエットは、スピルバーグの製作会社アンブリンのロゴにもなっています！"
+  },
+  {
+    "cat": "movies",
+    "q_zh": "2019 年大热日剧《轮到你了》和 2021 年大热韩剧《鱿鱼游戏》之后，2022 年复仇爽剧天花板《黑暗荣耀（The Glory）》中，宋慧乔饰演的女主角文东恩用来一步步逼近仇人的高雅爱好/棋类游戏是？",
+    "q_en": "In the hit Korean revenge drama 'The Glory', which ancient strategy board game does Moon Dong-eun master to infiltrate her bully's husband's life?",
+    "q_ja": "大ヒット韓国復讐ドラマ『ザ・グローリー』で、ソン・ヘギョ演じる主人公ムン・ドンウンが復讐のために極めた伝統ボードゲームは？",
+    "opts_zh": [
+      "围棋 (Go / Baduk)",
+      "国际象棋",
+      "将棋",
+      "麻将"
+    ],
+    "opts_en": [
+      "Go (Baduk)",
+      "Chess",
+      "Shogi",
+      "Mahjong"
+    ],
+    "opts_ja": [
+      "囲碁（バドゥク）",
+      "チェス",
+      "将棋",
+      "麻雀"
+    ],
+    "ans": 0,
+    "note_zh": "“妍珍啊，围棋就是悄无声息地围住对手的地盘。”围棋的隐喻贯穿整部复仇大戏，爽感拉满！",
+    "note_en": "Go (Baduk) — mirroring her quiet, patient strategy of surrounding her enemies piece by piece!",
+    "note_ja": "囲碁！相手の陣地を静かに追い詰めていく復讐劇と見事に重なる象徴的なモチーフでした。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "被誉为「现代物理学之父」、传说被一颗落下的苹果启发从而发现万有引力定律的英国科学家是谁？",
+    "q_en": "Which English physicist famously formulated the laws of motion and universal gravitation — legendarily inspired by a falling apple?",
+    "q_ja": "木から落ちるリンゴを見て「万有引力の法則」を思いついた逸話で有名なイギリスの物理学者は？",
+    "opts_zh": [
+      "艾萨克·牛顿 (Isaac Newton)",
+      "伽利略",
+      "尼古拉·特斯拉",
+      "斯蒂芬·霍金"
+    ],
+    "opts_en": [
+      "Isaac Newton",
+      "Galileo Galilei",
+      "Nikola Tesla",
+      "Stephen Hawking"
+    ],
+    "opts_ja": [
+      "アイザック・ニュートン",
+      "ガリレオ・ガリレイ",
+      "ニコラ・テスラ",
+      "スティーヴン・ホーキング"
+    ],
+    "ans": 0,
+    "note_zh": "艾萨克·牛顿！据说苹果并不是砸在他头上，而是他在自家苹果树下喝茶时看到苹果垂直落地引发的思考。",
+    "note_en": "Isaac Newton — though historians note the apple fell near him rather than actually bonking his head!",
+    "note_ja": "ニュートン！実は頭に当たったのではなく、庭でリンゴが真っ直ぐ落ちるのを見て閃いたとされています。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "写出《罗密欧与朱丽叶》《哈姆雷特》《麦克白》的英国伟大戏剧家是谁？",
+    "q_en": "Which legendary English playwright wrote 'Romeo and Juliet', 'Hamlet', and 'Macbeth'?",
+    "q_ja": "『ロミオとジュリエット』『ハムレット』『マクベス』を生み出したイギリスの大劇作家は？",
+    "opts_zh": [
+      "威廉·莎士比亚",
+      "查尔斯·狄更斯",
+      "简·奥斯汀",
+      "奥斯卡·王尔德"
+    ],
+    "opts_en": [
+      "William Shakespeare",
+      "Charles Dickens",
+      "Jane Austen",
+      "Oscar Wilde"
+    ],
+    "opts_ja": [
+      "ウィリアム・シェイクスピア",
+      "チャールズ・ディケンズ",
+      "ジェイン・オースティン",
+      "オスカー・ワイルド"
+    ],
+    "ans": 0,
+    "note_zh": "莎士比亚！现代英语里竟然有上千个常用词（如 lonely、eyeball、fashionable）都是他首创或普及的！",
+    "note_en": "William Shakespeare — credited with introducing or popularizing over 1,700 English words!",
+    "note_ja": "シェイクスピア！現代英語の1,700語以上が彼の作品によって広まったと言われています。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "19 世纪挪威表现主义画家爱德华·蒙克（Edvard Munch）最举世闻名的油画作品叫什么？",
+    "q_en": "What is Norwegian painter Edvard Munch's world-famous anxious masterpiece (and inspiration for the 😱 emoji)?",
+    "q_ja": "ノルウェーの画家エドヴァルド・ムンクの代表作で、絵文字「😱」の元ネタとも言われる名画は？",
+    "opts_zh": [
+      "《呐喊 (The Scream)》",
+      "《吻 (The Kiss)》",
+      "《向日葵》",
+      "《夜巡》"
+    ],
+    "opts_en": [
+      "The Scream",
+      "The Kiss",
+      "Sunflowers",
+      "The Night Watch"
+    ],
+    "opts_ja": [
+      "叫び (The Scream)",
+      "接吻",
+      "ひまわり",
+      "夜警"
+    ],
+    "ans": 0,
+    "note_zh": "画中人其实不是在主动大喊，而是捂着耳朵惊恐地感受着“穿透大自然的无尽呐喊”！",
+    "note_en": "Fun fact: The figure isn't actually screaming — it's covering its ears from hearing nature's 'infinite scream!'",
+    "note_ja": "実は人物が叫んでいるのではなく、「自然を貫く叫び声」に怯えて耳を塞いでいる絵なのです！"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "与爱迪生展开著名「电流大战」、发明交流电（AC）系统并为电动汽车品牌特斯拉命名的天才发明家是谁？",
+    "q_en": "Which brilliant inventor pioneered alternating current (AC) electricity and inspired the name of Tesla, Inc.?",
+    "q_ja": "エジソンと「電流戦争」を繰り広げ、交流電気（AC）を実用化し、自動車メーカー「テスラ」の名前の由来となった天才発明家は？",
+    "opts_zh": [
+      "尼古拉·特斯拉 (Nikola Tesla)",
+      "亚历山大·贝尔",
+      "古列尔莫·马可尼",
+      "本杰明·富兰克林"
+    ],
+    "opts_en": [
+      "Nikola Tesla",
+      "Alexander Graham Bell",
+      "Guglielmo Marconi",
+      "Benjamin Franklin"
+    ],
+    "opts_ja": [
+      "ニコラ・テスラ",
+      "グラハム・ベル",
+      "マルコーニ",
+      "ベンジャミン・フランクリン"
+    ],
+    "ans": 0,
+    "note_zh": "尼古拉·特斯拉！今天全人类家家户户插座里流淌的交流电都离不开他的核心专利。",
+    "note_en": "Nikola Tesla — whose alternating current system still powers virtually every home outlet on Earth!",
+    "note_ja": "ニコラ・テスラ！世界中のコンセントに届く交流電源システムは彼の偉大な発明のおかげです。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "日本浮世绘巨匠葛饰北斋最享誉全球的木版画代表作、画面里掀起滔天巨浪背景是富士山的那幅画叫什么？",
+    "q_en": "What is the famous woodblock print by Japanese ukiyo-e master Hokusai depicting a towering wave framing Mount Fuji?",
+    "q_ja": "葛飾北斎の代表作『富嶽三十六景』のうち、荒れ狂う大波と富士山を描いた世界一有名な浮世絵は？",
+    "opts_zh": [
+      "《神奈川冲浪里》",
+      "《凯风快晴 (赤富士)》",
+      "《见返美人图》",
+      "《风神雷神图》"
+    ],
+    "opts_en": [
+      "The Great Wave off Kanagawa",
+      "Fine Wind, Clear Morning (Red Fuji)",
+      "Beauty Looking Back",
+      "Wind God and Thunder God"
+    ],
+    "opts_ja": [
+      "神奈川沖浪裏（かながわおきなみうら）",
+      "凱風快晴（赤富士）",
+      "見返り美人図",
+      "風神雷神図"
+    ],
+    "ans": 0,
+    "note_zh": "《神奈川冲浪里》连法国作曲家德彪西和画家梵高都为之痴迷，2024 年还印上了日本新版 1000 日元纸币背面！",
+    "note_en": "'The Great Wave off Kanagawa' — adored by Van Gogh and Claude Debussy, and featured on Japan's new 1,000-yen banknote!",
+    "note_ja": "ゴッホやドビュッシーにも影響を与え、2024年発行の新千円札の裏面にも採用されました！"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "西班牙超现实主义大师萨尔瓦多·达利（Salvador Dalí）最著名的超现实名画《记忆的永恒》里，荒漠上诡异融化着什么日常物品？",
+    "q_en": "In Salvador Dalí's surrealist masterpiece 'The Persistence of Memory', what everyday objects are mysteriously melting?",
+    "q_ja": "シュルレアリスムの巨匠サルバドール・ダリの代表作『記憶の固執』で、砂漠の中でぐにゃりと溶けているものは？",
+    "opts_zh": [
+      "怀表（时钟）",
+      "电话机",
+      "小提琴",
+      "高脚酒杯"
+    ],
+    "opts_en": [
+      "Pocket watches (clocks)",
+      "Telephones",
+      "Violins",
+      "Wine glasses"
+    ],
+    "opts_ja": [
+      "懐中時計（時計）",
+      "電話機",
+      "バイオリン",
+      "ワイングラス"
+    ],
+    "ans": 0,
+    "note_zh": "软绵绵挂在树枝上的融化时钟！据说达利灵感竟然来自太阳底下晒化了的法国卡门贝尔奶酪！",
+    "note_en": "Melting pocket watches! Dalí reportedly got the idea after watching Camembert cheese melt in the hot sun.",
+    "note_ja": "ぐにゃりと溶ける柔らかい時計！実は太陽の下で溶けたカマンベールチーズから着想を得たそうです。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "被誉为「功夫片之王」、创立「截拳道」并把「Kung Fu」一词写入英文字典的华裔武术传奇是谁？",
+    "q_en": "Which martial arts icon founded Jeet Kune Do, starred in 'Enter the Dragon', and popularized Kung Fu worldwide?",
+    "q_ja": "「ジークンドー（截拳道）」を創始し、『燃えよドラゴン』でカンフーを世界に広めた伝説の武道家・俳優は？",
+    "opts_zh": [
+      "李小龙 (Bruce Lee)",
+      "叶问",
+      "甄子丹",
+      "李连杰"
+    ],
+    "opts_en": [
+      "Bruce Lee",
+      "Ip Man",
+      "Donnie Yen",
+      "Jet Li"
+    ],
+    "opts_ja": [
+      "ブルース・リー（李小龍）",
+      "イップ・マン",
+      "ドニー・イェン",
+      "ジェット・リー"
+    ],
+    "ans": 0,
+    "note_zh": "“Be water, my friend.” 李小龙的一寸拳、双截棍与黄色连体服深刻影响了全球动作电影与格斗游戏！",
+    "note_en": "'Be water, my friend.' His yellow jumpsuit and nunchaku inspired countless movies and fighting games!",
+    "note_ja": "「考えるな、感じろ（Don't think! Feel!）」世界中のアクション映画や格ゲーに影響を与えました。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "以《名侦探福尔摩斯》系列侦探小说风靡全球的苏格兰作家是谁？",
+    "q_en": "Which Scottish author created the world's most famous fictional detective, Sherlock Holmes?",
+    "q_ja": "世界一有名な名探偵『シャーロック・ホームズ』シリーズを生み出したイギリスの作家は？",
+    "opts_zh": [
+      "阿瑟·柯南·道尔",
+      "阿加莎·克里斯蒂",
+      "东野圭吾",
+      "儒勒·凡尔纳"
+    ],
+    "opts_en": [
+      "Sir Arthur Conan Doyle",
+      "Agatha Christie",
+      "Keigo Higashino",
+      "Jules Verne"
+    ],
+    "opts_ja": [
+      "アーサー・コナン・ドイル",
+      "アガサ・クリスティ",
+      "東野圭吾",
+      "ジュール・ヴェルヌ"
+    ],
+    "ans": 0,
+    "note_zh": "顺带一提，工藤新一化名「江户川柯南」的“柯南”二字，正是直接致敬柯南·道尔！",
+    "note_en": "Sir Arthur Conan Doyle — whose middle name also directly inspired 'Detective Conan's' alias!",
+    "note_ja": "『名探偵コナン』の「コナン」という名前も、このコナン・ドイル先生に由来します！"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "被称为「推理小说女王」、创作出《东方快车谋杀案》和《无人生还》的英国畅销女作家是谁？",
+    "q_en": "Known as the 'Queen of Crime', which British novelist wrote 'Murder on the Orient Express' and 'And Then There Were None'?",
+    "q_ja": "『オリエント急行の殺人』や『そして誰もいなくなった』を生み出し「ミステリーの女王」と呼ばれる作家は？",
+    "opts_zh": [
+      "阿加莎·克里斯蒂 (Agatha Christie)",
+      "J.K. 罗琳",
+      "玛丽·雪莱",
+      "勃朗特姐妹"
+    ],
+    "opts_en": [
+      "Agatha Christie",
+      "J.K. Rowling",
+      "Mary Shelley",
+      "Charlotte Brontë"
+    ],
+    "opts_ja": [
+      "アガサ・クリスティ",
+      "J・K・ローリング",
+      "メアリー・シェリー",
+      "ブロンテ姉妹"
+    ],
+    "ans": 0,
+    "note_zh": "阿加莎·克里斯蒂是人类史上销量最高的小说家，全球累计印数超过 20 亿册！",
+    "note_en": "Agatha Christie — the best-selling fiction novelist in history, with over 2 billion books sold!",
+    "note_ja": "累計発行部数20億冊超え！史上最も本が売れた小説家アガサ・クリスティです。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "写下《进化论》巨著《物种起源》、乘坐「小猎犬号」在加拉帕戈斯群岛考察雀鸟的英国自然学家是谁？",
+    "q_en": "Which British naturalist studied finches on the Galápagos Islands and published 'On the Origin of Species'?",
+    "q_ja": "ビーグル号でガラパゴス諸島を調査し、進化論の書『種の起源』を著したイギリスの博物学者は？",
+    "opts_zh": [
+      "查尔斯·达尔文 (Charles Darwin)",
+      "路易·巴斯德",
+      "孟德尔",
+      "卡尔·萨根"
+    ],
+    "opts_en": [
+      "Charles Darwin",
+      "Louis Pasteur",
+      "Gregor Mendel",
+      "Carl Sagan"
+    ],
+    "opts_ja": [
+      "チャールズ・ダーウィン",
+      "ルイ・パスツール",
+      "メンデル",
+      "カール・セーガン"
+    ],
+    "ans": 0,
+    "note_zh": "查尔斯·达尔文！他提出的“自然选择，适者生存”彻底改写了人类对生命起源的认知。",
+    "note_en": "Charles Darwin — whose theory of evolution by natural selection transformed modern biology!",
+    "note_ja": "チャールズ・ダーウィン！自然選択による進化論で生物学の歴史を根底から変えました。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "被称为「黑曼巴」、整个 20 年 NBA 职业生涯全部效力于洛杉矶湖人队并夺得 5 次总冠军的传奇巨星是谁？",
+    "q_en": "Which 'Black Mamba' NBA legend spent his entire 20-year career with the Los Angeles Lakers and won 5 rings?",
+    "q_ja": "「ブラック・マンバ」の愛称で知られ、レイカーズ一筋20年でNBA優勝5回を果たした伝説の選手は？",
+    "opts_zh": [
+      "科比·布莱恩特 (Kobe Bryant)",
+      "沙奎尔·奥尼尔",
+      "斯蒂芬·库里",
+      "蒂姆·邓肯"
+    ],
+    "opts_en": [
+      "Kobe Bryant",
+      "Shaquille O'Neal",
+      "Stephen Curry",
+      "Tim Duncan"
+    ],
+    "opts_ja": [
+      "コービー・ブライアント",
+      "シャキール・オニール",
+      "ステフィン・カリー",
+      "ティム・ダンカン"
+    ],
+    "ans": 0,
+    "note_zh": "科比·布莱恩特！他在 2018 年甚至还凭借动画短片《亲爱的篮球（Dear Basketball）》拿过一座奥斯卡奖！",
+    "note_en": "Kobe Bryant — who even won an Academy Award in 2018 for his animated short 'Dear Basketball!'",
+    "note_ja": "コービー・ブライアント！2018年には短編アニメ『Dear Basketball』でオスカーも受賞しています。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "擅长用「猫、爵士乐、井和意大利面」营造奇幻氛围、著有《挪威的森林》《海边的卡夫卡》的当代日本著名作家是谁？",
+    "q_en": "Which internationally acclaimed Japanese novelist wrote 'Norwegian Wood', 'Kafka on the Shore', and '1Q84'?",
+    "q_ja": "『ノルウェイの森』『海辺のカフカ』『1Q84』などで世界的に愛される日本の現代作家は？",
+    "opts_zh": [
+      "村上春树",
+      "东野圭吾",
+      "太宰治",
+      "三岛由纪夫"
+    ],
+    "opts_en": [
+      "Haruki Murakami",
+      "Keigo Higashino",
+      "Osamu Dazai",
+      "Yukio Mishima"
+    ],
+    "opts_ja": [
+      "村上春樹",
+      "東野圭吾",
+      "太宰治",
+      "三島由紀夫"
+    ],
+    "ans": 0,
+    "note_zh": "村上春树！他还是超级马拉松狂热爱好者，写书之前在东京开过 7 年爵士酒吧！",
+    "note_en": "Haruki Murakami — an avid marathon runner who ran a Tokyo jazz bar before becoming a full-time novelist!",
+    "note_ja": "村上春樹！作家デビュー前は東京でジャズ喫茶を経営していたことでも有名です。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "美国硅谷传奇科技巨头「英伟达（NVIDIA）」的联合创始人兼 CEO、每次发布会都雷打不动穿着黑色皮衣登台的是谁？",
+    "q_en": "Who is the leather-jacket-wearing co-founder and CEO of AI chip giant NVIDIA?",
+    "q_ja": "AI半導体大手NVIDIAの共同創業者兼CEOで、いつも黒い革ジャン姿で登壇することで有名な人物は？",
+    "opts_zh": [
+      "黄仁勋 (Jensen Huang)",
+      "萨提亚·纳德拉",
+      "蒂姆·库克",
+      "苏姿丰 (Lisa Su)"
+    ],
+    "opts_en": [
+      "Jensen Huang",
+      "Satya Nadella",
+      "Tim Cook",
+      "Lisa Su"
+    ],
+    "opts_ja": [
+      "ジェンスン・フアン",
+      "サティア・ナデラ",
+      "ティム・クック",
+      "リサ・スー"
+    ],
+    "ans": 0,
+    "note_zh": "“皮衣教主”黄仁勋！他在 1993 年和两位搭档在加州一家 Denny's 家庭餐厅的卡座里聊出了 NVIDIA！",
+    "note_en": "Jensen Huang — who co-founded NVIDIA in 1993 inside a San Jose Denny's diner booth!",
+    "note_ja": "黒革ジャンのジェンスン・フアン氏！1993年にカリフォルニアのデニーズの席でNVIDIAを創業しました。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "著有全球爆火科普书《时间简史》、一生坐在轮椅上借助语音合成器研究黑洞与宇宙学的英国理论物理学家是谁？",
+    "q_en": "Which brilliant British cosmologist wrote 'A Brief History of Time' and studied black holes from his wheelchair?",
+    "q_ja": "世界的ベストセラー『ホーキング、宇宙を語る』を著し、車椅子からブラックホール研究に挑み続けた物理学者は？",
+    "opts_zh": [
+      "斯蒂芬·霍金 (Stephen Hawking)",
+      "理查德·费曼",
+      "尼尔斯·玻尔",
+      "卡尔·萨根"
+    ],
+    "opts_en": [
+      "Stephen Hawking",
+      "Richard Feynman",
+      "Niels Bohr",
+      "Carl Sagan"
+    ],
+    "opts_ja": [
+      "スティーヴン・ホーキング",
+      "リチャード・ファインマン",
+      "ニールス・ボーア",
+      "カール・セーガン"
+    ],
+    "ans": 0,
+    "note_zh": "斯蒂芬·霍金！他不仅提出“霍金辐射”，还在《生活大爆炸》《辛普森一家》里亲自客串幽了自己一默！",
+    "note_en": "Stephen Hawking — who discovered Hawking Radiation and loved making witty cameos on 'The Big Bang Theory' & 'The Simpsons!'",
+    "note_ja": "スティーヴン・ホーキング博士！ユーモア抜群で海外ドラマにも本人役で何度も出演しました。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "立体派艺术大师巴勃罗·毕加索（Pablo Picasso）虽然大半生在法国创作，但他其实是哪一个国家出生的画家？",
+    "q_en": "Though he spent most of his adult life in France, legendary painter Pablo Picasso was born in which country?",
+    "q_ja": "フランスを拠点に活躍したキュビスムの巨匠パブロ・ピカソの出身国（生まれた国）はどこ？",
+    "opts_zh": [
+      "西班牙",
+      "法国",
+      "意大利",
+      "墨西哥"
+    ],
+    "opts_en": [
+      "Spain",
+      "France",
+      "Italy",
+      "Mexico"
+    ],
+    "opts_ja": [
+      "スペイン",
+      "フランス",
+      "イタリア",
+      "メキシコ"
+    ],
+    "ans": 0,
+    "note_zh": "生于西班牙南部马拉加！他不仅创作了反战名画《格尔尼卡》，全名竟然长达 23 个单词！",
+    "note_en": "Born in Málaga, Spain — painter of 'Guernica,' with a baptismal full name that's 23 words long!",
+    "note_ja": "スペインのマラガ出身！ちなみに本名はなんと20語以上もある超ロングネームです。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "20 世纪最伟大的无声电影喜剧大师、以小圆礼帽、小胡子、肥裤子和拐杖「流浪汉」造型闻名世界的是谁？",
+    "q_en": "Which silent-film comedy icon became world-famous as 'The Tramp' with a bowler hat, cane, and toothbrush mustache?",
+    "q_ja": "山高帽・ちょびヒゲ・ステッキの「放浪紳士」スタイルで世界を笑わせた無声映画の喜劇王は？",
+    "opts_zh": [
+      "查理·卓别林 (Charlie Chaplin)",
+      "巴斯特·基顿",
+      "憨豆先生",
+      "金·凯瑞"
+    ],
+    "opts_en": [
+      "Charlie Chaplin",
+      "Buster Keaton",
+      "Rowan Atkinson",
+      "Jim Carrey"
+    ],
+    "opts_ja": [
+      "チャールズ・チャップリン",
+      "バスター・キートン",
+      "ローワン・アトキンソン",
+      "ジム・キャリー"
+    ],
+    "ans": 0,
+    "note_zh": "查理·卓别林！代表作《摩登时代》《城市之光》哪怕一个世纪后看依然笑中带泪。",
+    "note_en": "Charlie Chaplin — creator of 'Modern Times' and 'City Lights,' still timeless a century later!",
+    "note_ja": "喜劇王チャップリン！『モダン・タイムス』や『街の灯』は今見ても色褪せない傑作です。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "首位独自驾驶单引擎飞机飞越大西洋的女性飞行先驱是阿梅莉亚·埃尔哈特，那人类历史上最早制造出动力飞机并首飞成功的是哪一对美国兄弟？",
+    "q_en": "Which famous American brothers achieved the world's first powered, controlled airplane flight at Kitty Hawk in 1903?",
+    "q_ja": "1903年に世界で初めて動力飛行機の有人飛行に成功したアメリカの有名な兄弟は？",
+    "opts_zh": [
+      "莱特兄弟 (Wright Brothers)",
+      "卢米埃尔兄弟",
+      "格林兄弟",
+      "马里奥兄弟"
+    ],
+    "opts_en": [
+      "The Wright Brothers",
+      "The Lumière Brothers",
+      "The Brothers Grimm",
+      "The Mario Brothers"
+    ],
+    "opts_ja": [
+      "ライト兄弟",
+      "リュミエール兄弟",
+      "グリム兄弟",
+      "マリオブラザーズ"
+    ],
+    "ans": 0,
+    "note_zh": "奥维尔·莱特和威尔伯·莱特！他们原本在俄亥俄州开自行车修理店，1903 年首次飞行仅持续了 12 秒，但开启了人类航空时代！",
+    "note_en": "Orville & Wilbur Wright — bicycle shop owners whose 12-second flight in 1903 launched the aviation age!",
+    "note_ja": "自転車屋のライト兄弟！初飛行はわずか12秒・36mでしたが、人類の空の歴史を拓きました。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "曾以 39 岁高龄仍保持顶级状态、与梅西并称当代足坛「绝代双骄」、标志性庆祝动作是大喊「SIUUU!」的葡萄牙球星是谁？",
+    "q_en": "Which Portuguese football superstar is famous for winning 5 Ballon d'Or awards and his iconic 'SIUUU!' goal celebration?",
+    "q_ja": "バロンドール5回受賞、ゴール後の「SIUUU!」パフォーマンスで世界的に有名なポルトガルのスーパースターは？",
+    "opts_zh": [
+      "克里斯蒂亚诺·罗纳尔多 (C罗)",
+      "内马尔",
+      "姆巴佩",
+      "贝克汉姆"
+    ],
+    "opts_en": [
+      "Cristiano Ronaldo (CR7)",
+      "Neymar",
+      "Kylian Mbappé",
+      "David Beckham"
+    ],
+    "opts_ja": [
+      "クリスティアーノ・ロナウド",
+      "ネイマール",
+      "エムバペ",
+      "ベッカム"
+    ],
+    "ans": 0,
+    "note_zh": "CR7 克里斯蒂亚诺·罗纳尔多！职业生涯正式比赛进球突破 900 球，堪称足坛自律怪兽。",
+    "note_en": "Cristiano Ronaldo (CR7) — one of the most prolific goalscorers in football history!",
+    "note_ja": "CR7ことクリスティアーノ・ロナウド！公式戦通算900ゴール超えの生きる伝説です。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "华语影坛传奇巨星张国荣（哥哥）在 1993 年主演、斩获戛纳金棕榈奖的封神电影是哪一部？",
+    "q_en": "Which 1993 Palme d'Or-winning Chinese epic features Leslie Cheung's legendary performance as Peking opera star Cheng Dieyi?",
+    "q_ja": "香港の伝説的スター・レスリー・チャンが主演し、1993年カンヌでパルム・ドールに輝いた傑作映画は？",
+    "opts_zh": [
+      "《霸王别姬》",
+      "《英雄本色》",
+      "《春光乍泄》",
+      "《倩女幽魂》"
+    ],
+    "opts_en": [
+      "Farewell My Concubine",
+      "A Better Tomorrow",
+      "Happy Together",
+      "A Chinese Ghost Story"
+    ],
+    "opts_ja": [
+      "さらば、わが愛／覇王別姫",
+      "男たちの挽歌",
+      "ブエノスアイレス",
+      "チャイニーズ・ゴースト・ストーリー"
+    ],
+    "ans": 0,
+    "note_zh": "“说好的是一辈子，差一年、一个月、一天、一个时辰，都不算一辈子！”——陈凯歌执导，华语电影巅峰之一。",
+    "note_en": "'Farewell My Concubine' — directed by Chen Kaige, widely hailed as one of the greatest films ever made.",
+    "note_ja": "『さらば、わが愛／覇王別姫』！レスリー・チャンの美しさと魂の演技は永遠に語り継がれます。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "因在《阿甘正传》《拯救大兵瑞恩》《荒岛余生》中的精湛演技连续两年蝉联奥斯卡影帝的好莱坞“国民老好人”演员是谁？",
+    "q_en": "Which beloved Hollywood actor won back-to-back Best Actor Oscars for 'Philadelphia' and 'Forrest Gump'?",
+    "q_ja": "『フォレスト・ガンプ』『プライベート・ライアン』などで知られ、2年連続でアカデミー主演男優賞を受賞した名優は？",
+    "opts_zh": [
+      "汤姆·汉克斯 (Tom Hanks)",
+      "摩根·弗里曼",
+      "基努·里维斯",
+      "威尔·史密斯"
+    ],
+    "opts_en": [
+      "Tom Hanks",
+      "Morgan Freeman",
+      "Keanu Reeves",
+      "Will Smith"
+    ],
+    "opts_ja": [
+      "トム・ハンクス",
+      "モーガン・フリーマン",
+      "キアヌ・リーブス",
+      "ウィル・スミス"
+    ],
+    "ans": 0,
+    "note_zh": "汤姆·汉克斯！而且他还是《玩具总动员》里牛仔胡迪（Woody）的英文原版配音演员！",
+    "note_en": "Tom Hanks — who is ALSO the original English voice of Sheriff Woody in 'Toy Story!'",
+    "note_ja": "トム・ハンクス！『トイ・ストーリー』のウッディのオリジナル声優でもあります。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "以《三体》三部曲震撼全球科幻界、成为首位斩获科幻最高奖「雨果奖」最佳长篇小说的亚洲作家是谁？",
+    "q_en": "Which Chinese sci-fi author wrote 'The Three-Body Problem' and became the first Asian writer to win the Hugo Award for Best Novel?",
+    "q_ja": "世界的SF超大作『三体』三部作を著し、アジア人初のヒューゴー賞長編小説部門を受賞した作家は？",
+    "opts_zh": [
+      "刘慈欣",
+      "郭敬明",
+      "余华",
+      "莫言"
+    ],
+    "opts_en": [
+      "Liu Cixin",
+      "Guo Jingming",
+      "Yu Hua",
+      "Mo Yan"
+    ],
+    "opts_ja": [
+      "劉慈欣（りゅう じきん）",
+      "郭敬明",
+      "余華",
+      "莫言"
+    ],
+    "ans": 0,
+    "note_zh": "刘慈欣！《三体》里的“黑暗森林法则”“二向箔”“降维打击”如今已成为流行文化常用词。",
+    "note_en": "Liu Cixin — whose 'Dark Forest' theory and 'Three-Body Problem' captivated readers and Netflix audiences worldwide!",
+    "note_ja": "劉慈欣！『三体』は日本でも大ベストセラーとなり、Netflixでドラマ化もされました。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "NBA 金州勇士队当家球星、「三分球历史第一人」斯蒂芬·库里（Stephen Curry）身穿几号球衣？",
+    "q_en": "What iconic jersey number does NBA three-point record holder Stephen Curry wear for the Golden State Warriors?",
+    "q_ja": "NBA歴代3ポイント成功数1位、ステフィン・カリー（ウォリアーズ）の背番号は何番？",
+    "opts_zh": [
+      "30 号",
+      "23 号",
+      "24 号",
+      "7 号"
+    ],
+    "opts_en": [
+      "#30",
+      "#23",
+      "#24",
+      "#7"
+    ],
+    "opts_ja": [
+      "30番",
+      "23番",
+      "24番",
+      "7番"
+    ],
+    "ans": 0,
+    "note_zh": "30 号（继承了他父亲戴尔·库里的球衣号码）！库里凭一己之力把现代篮球带进了“小球三分时代”。",
+    "note_en": "#30 (honoring his NBA sharpshooter dad Dell Curry) — forever revolutionizing modern basketball!",
+    "note_ja": "背番号30番！驚異的な3ポイントシュートで現代バスケの常識を塗り替えたスーパースターです。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "被称为「万维网（World Wide Web）之父」、1989 年发明 HTTP 与 HTML 却免费送给全人类使用的英国科学家是谁？",
+    "q_en": "Who invented the World Wide Web (HTTP & HTML) in 1989 at CERN and gave it away to humanity royalty-free?",
+    "q_ja": "1989年に「World Wide Web（WWW）」を発明し、特許を取らず全人類に無償公開したイギリスの科学者は？",
+    "opts_zh": [
+      "蒂姆·伯纳斯-李 (Tim Berners-Lee)",
+      "比尔·盖茨",
+      "马克·扎克伯格",
+      "林纳斯·托瓦兹"
+    ],
+    "opts_en": [
+      "Tim Berners-Lee",
+      "Bill Gates",
+      "Mark Zuckerberg",
+      "Linus Torvalds"
+    ],
+    "opts_ja": [
+      "ティム・バーナーズ＝リー",
+      "ビル・ゲイツ",
+      "マーク・ザッカーバーグ",
+      "リーナス・トーバルズ"
+    ],
+    "ans": 0,
+    "note_zh": "如果没有他当年放弃专利免费开放 WWW，今天我们打开这个网页玩游戏可能都得按次交版权费！",
+    "note_en": "Sir Tim Berners-Lee — without his generous decision not to patent the Web, our modern internet wouldn't exist!",
+    "note_ja": "彼が特許を取らず無償公開したおかげで、今こうしてスマホで自由にWebゲームが遊べるのです！"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "日本花样滑冰传奇名将、连续斩获 2014 索契与 2018 平昌两届冬奥会男子单人滑金牌、每次赛后冰面下起「维尼熊雨」的是谁？",
+    "q_en": "Which two-time Olympic figure skating gold medalist from Japan famously triggers a shower of Winnie-the-Pooh plushies onto the ice?",
+    "q_ja": "ソチ・平昌五輪で男子フィギュア66年ぶりの2連覇を達成し、演技後に「プーさんの雨」が降ることで有名な選手は？",
+    "opts_zh": [
+      "羽生结弦",
+      "浅田真央",
+      "宇野昌磨",
+      "陈巍 (Nathan Chen)"
+    ],
+    "opts_en": [
+      "Yuzuru Hanyu",
+      "Mao Asada",
+      "Shoma Uno",
+      "Nathan Chen"
+    ],
+    "opts_ja": [
+      "羽生結弦",
+      "浅田真央",
+      "宇野昌磨",
+      "ネイサン・チェン"
+    ],
+    "ans": 0,
+    "note_zh": "羽生结弦！赛后粉丝抛满冰面的小熊维尼玩偶，通常都会由羽生团队全部捐赠给当地儿童福利机构！",
+    "note_en": "Yuzuru Hanyu — who famously donates the mountains of Winnie-the-Pooh plushies to local children's charities!",
+    "note_ja": "羽生結弦選手！リンクに投げ込まれたプーさんたちは地元の子どもたちへ寄付されていました。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "好莱坞「动作片狠人」基努·里维斯（Keanu Reeves）除了主演《黑客帝国》，近年来凭借哪一系列“杀了我狗我就拆了整个杀手组织”的爽片再度爆红？",
+    "q_en": "Besides 'The Matrix', Keanu Reeves stars in which sleek action franchise sparked by gangsters stealing his car and harming his puppy?",
+    "q_ja": "『マトリックス』のキアヌ・リーブスが、愛犬を奪われた伝説の殺し屋を演じて再ブレイクしたアクション映画シリーズは？",
+    "opts_zh": [
+      "《疾速追杀 (John Wick)》",
+      "《谍影重重》",
+      "《飓风营救》",
+      "《伸冤人》"
+    ],
+    "opts_en": [
+      "John Wick",
+      "Jason Bourne",
+      "Taken",
+      "The Equalizer"
+    ],
+    "opts_ja": [
+      "ジョン・ウィック (John Wick)",
+      "ボーン・アイデンティティー",
+      "96時間",
+      "イコライザー"
+    ],
+    "ans": 0,
+    "note_zh": "《疾速追杀（John Wick）》！江湖人称「铅笔侠（Baba Yaga）」，在酒吧用一支铅笔干掉三人的传说全网玩梗。",
+    "note_en": "John Wick — the Baba Yaga who once took out three men in a bar with a single pencil!",
+    "note_ja": "『ジョン・ウィック』！鉛筆1本で3人を倒した伝説の男「ババヤガ」として大人気シリーズに！"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "以超可爱大头波点南瓜装置闻名全世界的日本国宝级前卫女艺术家是谁？",
+    "q_en": "Which iconic Japanese avant-garde artist is world-famous for her polka-dot pumpkins and hypnotic Infinity Mirror Rooms?",
+    "q_ja": "水玉模様のカボチャや鏡の空間アートで世界中に熱狂的ファンを持つ日本の前衛芸術家は？",
+    "opts_zh": [
+      "草间弥生 (Yayoi Kusama)",
+      "村上隆",
+      "奈良美智",
+      "安藤忠雄"
+    ],
+    "opts_en": [
+      "Yayoi Kusama",
+      "Takashi Murakami",
+      "Yoshitomo Nara",
+      "Tadao Ando"
+    ],
+    "opts_ja": [
+      "草間彌生",
+      "村上隆",
+      "奈良美智",
+      "安藤忠雄"
+    ],
+    "ans": 0,
+    "note_zh": "波点女王草间弥生！她位于日本直岛海边码头的大黄南瓜雕塑是全球艺术迷的必去朝圣地。",
+    "note_en": "Yayoi Kusama — whose giant yellow polka-dot pumpkin on Naoshima Island is a global art pilgrimage spot!",
+    "note_ja": "水玉の女王・草間彌生！香川県・直島の海辺にある黄色いカボチャはあまりにも有名です。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "著名华裔建筑大师贝聿铭（I. M. Pei）一生设计了无数世界地标，其中最引发轰动也最广为人知的作品是巴黎卢浮宫广场上的什么建筑？",
+    "q_en": "What iconic modern landmark did legendary Chinese-American architect I. M. Pei design for the courtyard of the Louvre in Paris?",
+    "q_ja": "世界的建築家イオ・ミン・ペイ（貝聿銘）がパリ・ルーヴル美術館の中庭に設計し、象徴となった建造物は？",
+    "opts_zh": [
+      "玻璃金字塔",
+      "凯旋门",
+      "玻璃拱桥",
+      "白色穹顶"
+    ],
+    "opts_en": [
+      "The Louvre Glass Pyramid",
+      "The Arc de Triomphe",
+      "A glass footbridge",
+      "A white dome"
+    ],
+    "opts_ja": [
+      "ガラスのピラミッド",
+      "凱旋門",
+      "ガラスの橋",
+      "白いドーム"
+    ],
+    "ans": 0,
+    "note_zh": "1989 年落成时曾遭到巴黎市民激烈吐槽，如今却成了跟埃菲尔铁塔齐名的巴黎必拍地标！",
+    "note_en": "Initially controversial in 1989, the Louvre Glass Pyramid is now one of Paris's most beloved icons!",
+    "note_ja": "建設当初は猛反対されましたが、今ではパリの象徴として愛される「ガラスのピラミッド」です！"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "首位踏上月球表面并说出「这是我个人的一小步，却是全人类的一大步」的美国宇航员是谁？",
+    "q_en": "Who was the first human to walk on the Moon in 1969 and say 'One small step for [a] man, one giant leap for mankind'?",
+    "q_ja": "1969年に人類で初めて月面に降り立ち、「これは一人の人間には小さな一歩だが、人類にとっては偉大な飛躍だ」と語った宇宙飛行士は？",
+    "opts_zh": [
+      "尼尔·阿姆斯特朗",
+      "巴兹·奥尔德林",
+      "尤里·加加林",
+      "迈克尔·柯林斯"
+    ],
+    "opts_en": [
+      "Neil Armstrong",
+      "Buzz Aldrin",
+      "Yuri Gagarin",
+      "Michael Collins"
+    ],
+    "opts_ja": [
+      "ニール・アームストロング",
+      "バズ・オルドリン",
+      "ユーリイ・ガガーリン",
+      "マイケル・コリンズ"
+    ],
+    "ans": 0,
+    "note_zh": "尼尔·阿姆斯特朗！顺带一提，人类历史上第一位进入太空的人则是 1961 年的苏联宇航员尤里·加加林。",
+    "note_en": "Neil Armstrong! (Buzz Aldrin stepped down second, and Yuri Gagarin was the first human in space in 1961.)",
+    "note_ja": "ニール・アームストロング船長！（ちなみに世界初の宇宙飛行士は1961年のガガーリンです）"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "凭借极其细腻动人的推理小说《白夜行》《嫌疑人X的献身》《解忧杂货店》风靡中日韩的著名日本作家是谁？",
+    "q_en": "Which prolific Japanese mystery author wrote 'The Devotion of Suspect X', 'Journey Under the Midnight Sun', and 'Miracles of the Namiya General Store'?",
+    "q_ja": "『容疑者Xの献身』『白夜行』『ナミヤ雑貨店の奇蹟』などの大ヒット作でアジア全域で人気の日本の作家は？",
+    "opts_zh": [
+      "东野圭吾",
+      "伊坂幸太郎",
+      "宫部美雪",
+      "凑佳苗"
+    ],
+    "opts_en": [
+      "Keigo Higashino",
+      "Kotaro Isaka",
+      "Miyuki Miyabe",
+      "Kanae Minato"
+    ],
+    "opts_ja": [
+      "東野圭吾",
+      "伊坂幸太郎",
+      "宮部みゆき",
+      "湊かなえ"
+    ],
+    "ans": 0,
+    "note_zh": "东野圭吾！他大学学的是电气工程、毕业后当过汽车零件工程师，所以书里经常巧妙融入理科诡计！",
+    "note_en": "Keigo Higashino — a former electrical engineer who weaves clever science tricks into his mysteries!",
+    "note_ja": "東野圭吾！元エンジニアという経歴を活かした理系トリック（ガリレオシリーズ等）も大人気です。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "以《睡莲》闻名的是莫奈，那用华丽金色金箔画出举世闻名油画《吻（The Kiss）》的奥地利维也纳分离派画家是谁？",
+    "q_en": "Which Austrian painter created the shimmering gold-leaf masterpiece 'The Kiss' (1907–1908)?",
+    "q_ja": "きらびやかな金箔を用いた名画『接吻（ザ・キス）』で有名なオーストリアの画家は？",
+    "opts_zh": [
+      "古斯塔夫·克里姆特 (Gustav Klimt)",
+      "埃贡·席勒",
+      "马蒂斯",
+      "夏加尔"
+    ],
+    "opts_en": [
+      "Gustav Klimt",
+      "Egon Schiele",
+      "Henri Matisse",
+      "Marc Chagall"
+    ],
+    "opts_ja": [
+      "グスタフ・クリムト",
+      "エゴン・シーレ",
+      "アンリ・マティス",
+      "マルク・シャガール"
+    ],
+    "ans": 0,
+    "note_zh": "克里姆特！他的父亲原本就是金银雕刻师，所以他极其擅长把真金箔融入华丽的装饰油画中。",
+    "note_en": "Gustav Klimt — son of a gold engraver, whose 'Golden Phase' paintings literally incorporate real gold leaf!",
+    "note_ja": "グスタフ・クリムト！父が金銀彫金師だった影響で、本物の金箔を使った華麗な画風を確立しました。"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "著名魔术大师大卫·科波菲尔（David Copperfield）曾在 1983 年电视直播里把哪一座美国超级地标当众「变没了」？",
+    "q_en": "In a legendary 1983 live TV illusion, magician David Copperfield famously made which colossal American landmark 'vanish'?",
+    "q_ja": "世界的マジシャン、デビッド・カッパーフィールドが1983年のテレビ生放送で「消してみせた」アメリカの巨大名所は？",
+    "opts_zh": [
+      "自由女神像",
+      "金门大桥",
+      "白宫",
+      "拉什莫尔山总统像"
+    ],
+    "opts_en": [
+      "The Statue of Liberty",
+      "The Golden Gate Bridge",
+      "The White House",
+      "Mount Rushmore"
+    ],
+    "opts_ja": [
+      "自由の女神像",
+      "ゴールデン・ゲート・ブリッジ",
+      "ホワイトハウス",
+      "ラシュモア山"
+    ],
+    "ans": 0,
+    "note_zh": "他靠旋转观众席平台 + 同步熄灭雕像照明灯，让现场和电视机前千万观众惊掉了下巴！",
+    "note_en": "The Statue of Liberty — accomplished by imperceptibly rotating the entire audience platform and cutting the spotlights!",
+    "note_ja": "自由の女神！実は観客席ごとステージをゆっくり回転させ、ライトを消すという超大型トリックでした！"
+  },
+  {
+    "cat": "celebs",
+    "q_zh": "被公认为「现代时尚女王」、创造了小黑裙（LBD）和经典 5 号香水的法国传奇设计师是谁？",
+    "q_en": "Which legendary French fashion designer revolutionized women's style with the 'Little Black Dress' and Chanel No. 5?",
+    "q_ja": "「リトル・ブラック・ドレス」や伝説の香水「No.5」を生み出したフランスのファッション界の巨匠は？",
+    "opts_zh": [
+      "可可·香奈儿 (Coco Chanel)",
+      "克里斯汀·迪奥",
+      "伊夫·圣罗兰",
+      "乔治·阿玛尼"
+    ],
+    "opts_en": [
+      "Coco Chanel",
+      "Christian Dior",
+      "Yves Saint Laurent",
+      "Giorgio Armani"
+    ],
+    "opts_ja": [
+      "ココ・シャネル",
+      "クリスチャン・ディオール",
+      "イヴ・サンローラン",
+      "ジョルジオ・アルマーニ"
+    ],
+    "ans": 0,
+    "note_zh": "可可·香奈儿！据说 5 号香水之所以叫 No. 5，是因为调香师拿来一堆试香瓶，她一眼选中了第 5 号样品，而且 5 正好是她的幸运数！",
+    "note_en": "Coco Chanel — No. 5 got its name simply because she picked sample #5 from her perfumer (and 5 was her lucky number)!",
+    "note_ja": "ココ・シャネル！5番目の試作品を選んだことと、5が彼女のラッキーナンバーだったことが由来です。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "华语乐坛铁肺天后邓紫棋（G.E.M.）在 2014 年《我是歌手》一唱惊艳全网的原创抒情代表作、歌词唱着「阳光下的____，是彩色的」是哪一首？",
+    "q_en": "What is the title of Mandopop powerhouse G.E.M.'s (邓紫棋) iconic ballad about fragile colorful '____' under the sunlight?",
+    "q_ja": "中華圏の歌姫G.E.M.（鄧紫棋）の大ヒットバラードで、太陽の下で儚く消える虹色の「____」を歌った名曲は？",
+    "opts_zh": [
+      "《泡沫 (Bubble)》",
+      "《光年之外》",
+      "《喜欢你》",
+      "《倒数》"
+    ],
+    "opts_en": [
+      "Bubble (泡沫)",
+      "Light Years Away",
+      "Like You",
+      "Tik Tok"
+    ],
+    "opts_ja": [
+      "泡沫 (Bubble)",
+      "光年之外",
+      "好きだよ",
+      "カウントダウン"
+    ],
+    "ans": 0,
+    "note_zh": "《泡沫》由邓紫棋包办词曲，从轻声低吟一路飙到震撼高音，是华语 KTV 难度天花板之一！",
+    "note_en": "'Bubble' (Pào Mò) — written and composed by G.E.M. herself, famous for its soaring vocal climax!",
+    "note_ja": "自身で作詞作曲を手がけた名曲『泡沫』！圧巻のハイトーンボイスでアジア中を魅了しました。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "华语疗愈天后梁静茹传唱度极高、歌词里唱着「爱真的需要____，来面对流言蜚语」的国民金曲是哪一首？",
+    "q_en": "Complete the iconic Mandopop karaoke classic by Fish Leong (梁静茹): 'Love really takes ____ to face the rumors.'",
+    "q_ja": "中華圏バラードの女王・梁静茹（フィッシュ・リョン）のカラオケ超定番曲『____（愛には本当にそれが必要）』は？",
+    "opts_zh": [
+      "《勇气》",
+      "《可惜不是你》",
+      "《暖暖》",
+      "《宁夏》"
+    ],
+    "opts_en": [
+      "Courage (勇气)",
+      "Unfortunately Not You",
+      "Warm",
+      "Ningxia"
+    ],
+    "opts_ja": [
+      "勇気（ユンチー）",
+      "惜しくもあなたじゃない",
+      "暖暖",
+      "寧夏"
+    ],
+    "ans": 0,
+    "note_zh": "“梁静茹给你的勇气吗？”这句歌名已经彻底融入华语日常网络流行语！",
+    "note_en": "'Courage' (Yǒng Qì) — so iconic that 'Did Fish Leong give you the courage?' is a permanent Chinese meme!",
+    "note_ja": "「梁静茹に勇気をもらったの？」というネットミームまで生まれた不朽の名バラードです！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "田馥甄（Hebe）单飞后推出的现象级青春校园神曲、曾成为 YouTube 首支破亿点击华语 MV 的是哪一首？",
+    "q_en": "Which smash-hit theme song from 'Our Times' by Hebe Tien (田馥甄) became the first Mandopop MV to pass 100 million YouTube views?",
+    "q_ja": "台湾の歌姫Hebe（田馥甄）が歌い、中華圏MV初のYouTube1億回再生を突破した青春映画主題歌は？",
+    "opts_zh": [
+      "《小幸运》",
+      "《寂寞寂寞就好》",
+      "《你就不要想起我》",
+      "《悬日》"
+    ],
+    "opts_en": [
+      "A Little Happiness (小幸运)",
+      "Leave Me Alone",
+      "You Better Not Think About Me",
+      "Hovering Sun"
+    ],
+    "opts_ja": [
+      "小幸運 (A Little Happiness)",
+      "寂寞寂寞就好",
+      "你就不要想起我",
+      "懸日"
+    ],
+    "ans": 0,
+    "note_zh": "电影《我的少女时代》主题曲《小幸运》！旋律一响瞬间回到高中时代。",
+    "note_en": "'A Little Happiness' (Xiǎo Xìng Yùn) from 'Our Times' — an instant nostalgia trigger across Asia!",
+    "note_ja": "映画『私の少女時代』の主題歌『小幸運』！切ないメロディは中華圏カラオケの大定番。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "华语天后蔡依林（Jolin）2003 年大热舞曲《布拉格广场》中，负责作曲并亲自献声说唱的是哪位音乐才子？",
+    "q_en": "Which Mandopop superstar composed and rapped on Jolin Tsai's iconic 2003 hit 'Prague Square' (布拉格广场)?",
+    "q_ja": "台湾の歌姫ジョリン・ツァイの2003年大ヒット曲『プラハ広場（布拉格広場）』で作曲とラップを担当したスーパースターは？",
+    "opts_zh": [
+      "周杰伦",
+      "王力宏",
+      "林俊杰",
+      "陶喆"
+    ],
+    "opts_en": [
+      "Jay Chou",
+      "Wang Leehom",
+      "JJ Lin",
+      "David Tao"
+    ],
+    "opts_ja": [
+      "ジェイ・チョウ（周杰倫）",
+      "ワン・リーホン",
+      "JJリン",
+      "デヴィッド・タオ"
+    ],
+    "ans": 0,
+    "note_zh": "周杰伦作曲 + 方文山作词 + 蔡依林演唱！有趣的是，真正的布拉格老城广场其实并没有歌词里唱的“许愿池”！",
+    "note_en": "Jay Chou! Fun fact: Real-life Prague Old Town Square doesn't actually have a wishing fountain like the lyrics say!",
+    "note_ja": "ジェイ・チョウ作曲＆ラップ！ちなみに実際のプラハ旧市街広場には歌詞のような「願いの泉」はありません！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "K-pop 女团 TWICE 在 2016 年凭借哪首神曲横扫韩国各大音源年榜冠军、让「Shy Shy Shy」手势火遍全亚洲？",
+    "q_en": "Which 2016 mega-hit by K-pop girl group TWICE sparked the viral 'Shy Shy Shy' dance craze across Asia?",
+    "q_ja": "TWICEが2016年に年間チャートを席巻し、サナの「Shy Shy Shy」ポーズが大流行した代表曲は？",
+    "opts_zh": [
+      "《CHEER UP》",
+      "《TT》",
+      "《Fancy》",
+      "《What is Love?》"
+    ],
+    "opts_en": [
+      "CHEER UP",
+      "TT",
+      "Fancy",
+      "What is Love?"
+    ],
+    "opts_ja": [
+      "CHEER UP",
+      "TT",
+      "Fancy",
+      "What is Love?"
+    ],
+    "ans": 0,
+    "note_zh": "日本成员 Sana 的一句可爱发音「샤샤샤（Shy Shy Shy）」直接把《CHEER UP》推成年度国民神曲！",
+    "note_en": "Sana's adorable 'Shy Shy Shy' line turned 'CHEER UP' into Song of the Year across Korea!",
+    "note_ja": "サナの「シャシャシャ」が社会現象になり、韓国の主要音楽賞で大賞を総なめにした名曲です！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "K-pop 二代女团少女时代（Girls' Generation）2009 年发行、身穿彩色紧身牛仔裤跳螃蟹步的国民级代表神曲是？",
+    "q_en": "Which iconic 2009 K-pop anthem by Girls' Generation (SNSD) featured colorful skinny jeans and nine consecutive Music Bank wins?",
+    "q_ja": "少女時代（SNSD）が2009年に大ブレイクし、カラフルなスキニーパンツで踊った伝説の代表曲は？",
+    "opts_zh": [
+      "《Gee》",
+      "《Genie (说出你的愿望)》",
+      "《Oh!》",
+      "《I Got a Boy》"
+    ],
+    "opts_en": [
+      "Gee",
+      "Genie",
+      "Oh!",
+      "I Got a Boy"
+    ],
+    "opts_ja": [
+      "Gee",
+      "Genie",
+      "Oh!",
+      "I Got a Boy"
+    ],
+    "ans": 0,
+    "note_zh": "“Gee Gee Gee Gee Baby Baby Baby~”连霸韩国音乐银行 9 周冠军，被公认为 K-pop 史上最具标志性的女团金曲之一！",
+    "note_en": "'Gee Gee Gee Gee Baby Baby Baby!' — named Song of the Decade in South Korea!",
+    "note_ja": "「Gee Gee Gee Gee Baby Baby Baby」——K-POPの歴史を塗り替えた不滅のガールズグループ神曲！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "以《Bad Guy》横扫第 62 届格莱美全部四大通类奖项、创下最年轻得主纪录的美国 00 后流行女歌手是谁？",
+    "q_en": "Which Gen-Z pop star swept all four major Grammy categories in 2020 with 'Bad Guy' and her debut album at just age 18?",
+    "q_ja": "『Bad Guy』で2020年グラミー賞の主要4部門を史上最年少で独占したアメリカの歌姫は？",
+    "opts_zh": [
+      "比莉·艾利什 (Billie Eilish)",
+      "奥莉维亚·罗德里戈",
+      "杜阿·利帕",
+      "爱莉安娜·格兰德"
+    ],
+    "opts_en": [
+      "Billie Eilish",
+      "Olivia Rodrigo",
+      "Dua Lipa",
+      "Ariana Grande"
+    ],
+    "opts_ja": [
+      "ビリー・アイリッシュ",
+      "オリヴィア・ロドリゴ",
+      "デュア・リパ",
+      "アリアナ・グランデ"
+    ],
+    "ans": 0,
+    "note_zh": "碧梨（Billie Eilish）和哥哥 Finneas 居然是在自家卧室里用极简设备录出了这张横扫格莱美的专辑！",
+    "note_en": "Billie Eilish — recorded right inside a tiny bedroom with her brother Finneas!",
+    "note_ja": "ビリー・アイリッシュ！兄のフィニアスと自宅の寝室で録音したアルバムで世界を制しました。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "日本摇滚乐队 RADWIMPS 凭借《前前前世》火遍全球，同时另一支以主唱大森元贵惊人高音闻名、凭《ケセラセラ》《ライラック》连霸日本唱片大赏的乐队是？",
+    "q_en": "Which wildly popular Japanese pop-rock trio won back-to-back Japan Record Awards with hits like 'Que Sera Sera' and 'Lilac'?",
+    "q_ja": "『ケセラセラ』や『ライラック』で日本レコード大賞を連覇し、現在日本トップクラスの人気を誇る3人組バンドは？",
+    "opts_zh": [
+      "Mrs. GREEN APPLE",
+      "ONE OK ROCK",
+      "King Gnu",
+      "back number"
+    ],
+    "opts_en": [
+      "Mrs. GREEN APPLE",
+      "ONE OK ROCK",
+      "King Gnu",
+      "back number"
+    ],
+    "opts_ja": [
+      "Mrs. GREEN APPLE",
+      "ONE OK ROCK",
+      "King Gnu",
+      "back number"
+    ],
+    "ans": 0,
+    "note_zh": "Mrs. GREEN APPLE（俗称青苹果 / ミセス）！《青と夏》《点描の唄》《ダンスホール》首首都是日本流媒体神曲。",
+    "note_en": "Mrs. GREEN APPLE — dominating Japan's streaming charts with infectious hooks and soaring vocals!",
+    "note_ja": "ミセスことMrs. GREEN APPLE！『青と夏』『ダンスホール』などヒット曲を連発しています。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "英国流行创作天王艾德·希兰（Ed Sheeran）习惯用什么数学符号给自己的多张录音室专辑命名（如 +、×、÷）？",
+    "q_en": "British hitmaker Ed Sheeran famously named his first five studio albums after what kind of symbols (+, ×, ÷, =, −)?",
+    "q_ja": "イギリスの世界的シンガー、エド・シーランが初期5枚のアルバムタイトルに一貫して使っていた記号は？",
+    "opts_zh": [
+      "数学运算符号",
+      "十二星座符号",
+      "希腊字母",
+      "音乐休止符"
+    ],
+    "opts_en": [
+      "Math symbols (+, ×, ÷, =, −)",
+      "Zodiac signs",
+      "Greek letters",
+      "Musical rests"
+    ],
+    "opts_ja": [
+      "数学の演算記号（＋・×・÷・＝・−）",
+      "星座マーク",
+      "ギリシャ文字",
+      "休符マーク"
+    ],
+    "ans": 0,
+    "note_zh": "加（+）、乘（×）、除（÷）、等号（=）、减（−）整整集齐一套数学系列！《Shape of You》就收录在《÷》里。",
+    "note_en": "Plus (+), Multiply (×), Divide (÷), Equals (=), and Subtract (−) — 'Shape of You' lives on Divide!",
+    "note_ja": "＋、×、÷、＝、−の数学シリーズ！『Shape of You』は『÷（ディバイド）』に収録されています。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "经典欧美迪斯科舞曲《YMCA》里，演唱这首歌的 70 年代标志性变装男团组合叫什么名字？",
+    "q_en": "Which flamboyant 1970s disco group created the eternal wedding-and-stadium dance hit 'Y.M.C.A.'?",
+    "q_ja": "運動会やパーティの定番ディスコ名曲『Y.M.C.A.』を歌った1970年代のアメリカのグループは？",
+    "opts_zh": [
+      "村民乐队 (Village People)",
+      "ABBA",
+      "比吉斯 (Bee Gees)",
+      "地球风与火"
+    ],
+    "opts_en": [
+      "Village People",
+      "ABBA",
+      "Bee Gees",
+      "Earth, Wind & Fire"
+    ],
+    "opts_ja": [
+      "ヴィレッジ・ピープル",
+      "ABBA",
+      "ビージーズ",
+      "アース・ウィンド＆ファイアー"
+    ],
+    "ans": 0,
+    "note_zh": "Village People（村民乐队）！在日语世界里，西城秀树翻唱的日文版《YOUNG MAN (Y.M.C.A.)》同样是全民金曲！",
+    "note_en": "Village People! (And in Japan, Hideki Saijo's Japanese cover 'YOUNG MAN' is equally iconic!)",
+    "note_ja": "ヴィレッジ・ピープル！日本では西城秀樹さんのカバー『YOUNG MAN (Y.M.C.A.)』も国民的ヒット！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "瑞典传奇流行四人组合 ABBA 创作的《Dancing Queen》《Mamma Mia》风靡全球，组合名字「ABBA」四个字母其实来自哪里？",
+    "q_en": "Where did the legendary Swedish pop group ABBA get their four-letter name?",
+    "q_ja": "スウェーデンの伝説的グループ「ABBA（アバ）」のグループ名の由来は何？",
+    "opts_zh": [
+      "四位成员名字的首字母缩写",
+      "瑞典一座海岛名字",
+      "四种乐器的英文缩写",
+      "一首古老瑞典民歌名"
+    ],
+    "opts_en": [
+      "The first initials of the 4 members' names",
+      "A Swedish island",
+      "Four musical instruments",
+      "An old Swedish folk song"
+    ],
+    "opts_ja": [
+      "メンバー4人の名前の頭文字",
+      "スウェーデンの島の名前",
+      "4つの楽器の頭文字",
+      "古い民謡のタイトル"
+    ],
+    "ans": 0,
+    "note_zh": "Agnetha、Björn、Benny、Anni-Frid 四位成员名字首字母拼成了 ABBA，而且原本还是两对夫妻！",
+    "note_en": "Agnetha, Björn, Benny, and Anni-Frid — originally two married couples!",
+    "note_ja": "アグネッタ・ビョルン・ベニー・アンニ＝フリッドの4人の頭文字から名付けられました！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "古典音乐神童莫扎特（Wolfgang Amadeus Mozart）出生在今天的哪一个欧洲国家？",
+    "q_en": "Musical prodigy Wolfgang Amadeus Mozart was born in Salzburg, located in which modern-day European country?",
+    "q_ja": "音楽の神童モーツァルトが生まれた都市ザルツブルクは、現在のヨーロッパのどの国にある？",
+    "opts_zh": [
+      "奥地利",
+      "德国",
+      "意大利",
+      "瑞士"
+    ],
+    "opts_en": [
+      "Austria",
+      "Germany",
+      "Italy",
+      "Switzerland"
+    ],
+    "opts_ja": [
+      "オーストリア",
+      "ドイツ",
+      "イタリア",
+      "スイス"
+    ],
+    "ans": 0,
+    "note_zh": "奥地利萨尔茨堡！他 5 岁就开始作曲，短短 35 年人生写下了超过 600 部传世作品！",
+    "note_en": "Salzburg, Austria! He started composing at age 5 and wrote over 600 works before age 35.",
+    "note_ja": "オーストリアのザルツブルク！5歳で作曲を始め、35年の生涯で600曲以上を遺しました。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "在标准现代「88 键」钢琴上，全部白键和黑键加起来分别是多少个？",
+    "q_en": "On a standard full-size 88-key piano, how many white keys and black keys are there?",
+    "q_ja": "標準的な88鍵のピアノで、白い鍵盤（白鍵）と黒い鍵盤（黒鍵）の数はそれぞれいくつ？",
+    "opts_zh": [
+      "52 个白键 + 36 个黑键",
+      "44 个白键 + 44 个黑键",
+      "60 个白键 + 28 个黑键",
+      "50 个白键 + 38 个黑键"
+    ],
+    "opts_en": [
+      "52 white keys & 36 black keys",
+      "44 white & 44 black",
+      "60 white & 28 black",
+      "50 white & 38 black"
+    ],
+    "opts_ja": [
+      "白鍵52個 ＋ 黒鍵36個",
+      "白鍵44個 ＋ 黒鍵44個",
+      "白鍵60個 ＋ 黒鍵28個",
+      "白鍵50個 ＋ 黒鍵38個"
+    ],
+    "ans": 0,
+    "note_zh": "52 白 + 36 黑 = 88 键！恰好 52 也等于一年的周数，很好记！",
+    "note_en": "52 white keys + 36 black keys = 88 keys total!",
+    "note_ja": "白鍵52＋黒鍵36＝合計88鍵！ちなみに白鍵の52は1年の週数と同じで覚えやすいです。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "日本歌姬中岛美雪（Miyuki Nakajima）被称为「养活大半个华语乐坛的女人」，以下哪首经典华语金曲**正是**翻唱自她的作品？",
+    "q_en": "Legendary Japanese singer-songwriter Miyuki Nakajima's melodies inspired dozens of Cantopop/Mandopop classics — which hit below is a cover of her song?",
+    "q_ja": "中華圏で数十曲もカバーされた日本のシンガーソングライター中島みゆき！次のうち彼女の曲が原曲の中華ヒット曲は？",
+    "opts_zh": [
+      "王菲《容易受伤的女人》（原曲《ルージュ》）",
+      "周杰伦《七里香》",
+      "林俊杰《江南》",
+      "陈奕迅《浮夸》"
+    ],
+    "opts_en": [
+      "Faye Wong's 'Fragile Woman' (from 'Rouge')",
+      "Jay Chou's 'Common Jasmin Orange'",
+      "JJ Lin's 'River South'",
+      "Eason Chan's 'Kua Zhang'"
+    ],
+    "opts_ja": [
+      "フェイ・ウォン『容易受傷的女人』（原曲：ルージュ）",
+      "ジェイ・チョウ『七里香』",
+      "JJリン『江南』",
+      "イーソン・チャン『浮誇』"
+    ],
+    "ans": 0,
+    "note_zh": "还有邓丽君《漫步人生路》、任贤齐《天涯》、范玮琪《最初的梦想》全都是中岛美雪原曲！",
+    "note_en": "Faye Wong's 1992 breakout hit 'Fragile Woman' (plus Teresa Teng's 'Walk of Life' & many more) came from Miyuki Nakajima!",
+    "note_ja": "フェイ・ウォンの出世作は『ルージュ』のカバー！テレサ・テンなど数多くの名曲の原曲を生みました。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "香港摇滚殿堂乐队 Beyond 传唱整个华语圈、鼓励无数人追逐梦想的粤语神曲《海阔天空》的主唱兼词曲作者是谁？",
+    "q_en": "Who was the lead vocalist and songwriter behind Hong Kong rock band Beyond's immortal Cantonese anthem 'Boundless Oceans, Vast Skies' (海阔天空)?",
+    "q_ja": "香港の伝説的ロックバンドBeyondの不朽の名曲『海闊天空』のボーカル兼作詞作曲者は誰？",
+    "opts_zh": [
+      "黄家驹",
+      "陈奕迅",
+      "张学友",
+      "谭咏麟"
+    ],
+    "opts_en": [
+      "Wong Ka Kui",
+      "Eason Chan",
+      "Jacky Cheung",
+      "Alan Tam"
+    ],
+    "opts_ja": [
+      "ウォン・カークイ（黄家駒）",
+      "イーソン・チャン",
+      "ジャッキー・チュン",
+      "アラン・タム"
+    ],
+    "ans": 0,
+    "note_zh": "“原谅我这一生不羁放纵爱自由！”1993 年发布至今，无论在哪个角落的华人 KTV 都是终极压轴大合唱。",
+    "note_en": "Wong Ka Kui — 'Boundless Oceans, Vast Skies' (1993) remains the ultimate Cantonese sing-along anthem worldwide!",
+    "note_ja": "黄家駒！1993年リリースの『海闊天空』は今も中華圏のカラオケで最後を飾る伝説の名曲です。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "经典摇滚乐队 Linkin Park（林肯公园）为 2007 年好莱坞大片《变形金刚（Transformers）》献唱的经典片尾神曲叫什么？",
+    "q_en": "Which iconic Linkin Park rock anthem blasted over the ending credits of the 2007 'Transformers' movie?",
+    "q_ja": "2007年の映画『トランスフォーマー』の主題歌として大ヒットしたリンキン・パークの名曲は？",
+    "opts_zh": [
+      "《What I've Done》",
+      "《Numb》",
+      "《In the End》",
+      "《Faint》"
+    ],
+    "opts_en": [
+      "What I've Done",
+      "Numb",
+      "In the End",
+      "Faint"
+    ],
+    "opts_ja": [
+      "What I've Done",
+      "Numb",
+      "In the End",
+      "Faint"
+    ],
+    "ans": 0,
+    "note_zh": "擎天柱说完最后一句独白，画面切黑瞬间响起《What I've Done》前奏，如今已经成为短视频神级转场梗！",
+    "note_en": "Optimus Prime's speech cutting straight to black into 'What I've Done' became an internet-legendary ending!",
+    "note_ja": "オプティマス・プライムの決め台詞から暗転して流れる『What I've Done』は永遠の名演出！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "日本国宝级电子音乐先驱坂本龙一（Ryuichi Sakamoto）在 1987 年凭借哪一部史诗电影配乐成为首位拿下奥斯卡最佳原创配乐的日本人？",
+    "q_en": "Ryuichi Sakamoto became the first Japanese composer to win the Oscar for Best Original Score for which 1987 epic film?",
+    "q_ja": "坂本龍一が日本人として初めてアカデミー作曲賞を受賞した1987年の歴史大作映画は？",
+    "opts_zh": [
+      "《末代皇帝 (The Last Emperor)》",
+      "《战场上的快乐圣诞》",
+      "《荒野猎人》",
+      "《卧虎藏龙》"
+    ],
+    "opts_en": [
+      "The Last Emperor",
+      "Merry Christmas, Mr. Lawrence",
+      "The Revenant",
+      "Crouching Tiger, Hidden Dragon"
+    ],
+    "opts_ja": [
+      "ラストエンペラー",
+      "戦場のメリークリスマス",
+      "レヴェナント",
+      "グリーン・デスティニー"
+    ],
+    "ans": 0,
+    "note_zh": "他在《末代皇帝》里不仅亲自出演甘粕正彦，还在短短两周内赶出了震撼影史的原声配乐！",
+    "note_en": "He both acted in 'The Last Emperor' and composed its sweeping, Oscar-winning score in just two weeks!",
+    "note_ja": "『ラストエンペラー』！出演もしながらわずか2週間で映画史に残る名スコアを書き上げました。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "K-pop 女团 (G)I-DLE 在 2022 年强势逆袭登顶各大榜单、反击偏见的硬核摇滚神曲《TOMBOY》之后，同年推出的红发金发复古风爆款歌叫什么？",
+    "q_en": "Right after dominating 2022 with 'TOMBOY', what Marilyn Monroe-inspired smash hit did (G)I-DLE release later that same year?",
+    "q_ja": "2022年に『TOMBOY』で大ヒットした(G)I-DLEが、同年秋にマリリン・モンロー風のビジュアルで発表した大ヒット曲は？",
+    "opts_zh": [
+      "《Nxde》",
+      "《Queencard》",
+      "《LATATA》",
+      "《Super Lady》"
+    ],
+    "opts_en": [
+      "Nxde",
+      "Queencard",
+      "LATATA",
+      "Super Lady"
+    ],
+    "opts_ja": [
+      "Nxde",
+      "Queencard",
+      "LATATA",
+      "Super Lady"
+    ],
+    "ans": 0,
+    "note_zh": "《Nxde》巧妙采样了歌剧《卡门》的《哈巴涅拉舞曲》，用全员金发玛丽莲·梦露造型打破刻板偏见！",
+    "note_en": "'Nxde' brilliantly samples Bizet's opera 'Carmen' (Habanera) to flip stereotypes on their head!",
+    "note_ja": "ビゼーのオペラ『カルメン（ハバネラ）』を大胆にサンプリングした『Nxde』！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "韩国大热男团 BIGBANG 的 2012 年夜店炸场经典神曲、副歌高喊「Wow, ____ Baby!」的歌名是？",
+    "q_en": "Complete the title of BIGBANG's 2012 K-pop party anthem famous for the hook 'Wow, ____ Baby!'",
+    "q_ja": "BIGBANGが2012年に発表し、「Wow, ____ Baby!」のサビで世界を熱狂させたパーティー定番曲は？",
+    "opts_zh": [
+      "《Fantastic Baby》",
+      "《Bang Bang Bang》",
+      "《Haru Haru》",
+      "《Lies》"
+    ],
+    "opts_en": [
+      "Fantastic Baby",
+      "Bang Bang Bang",
+      "Haru Haru",
+      "Lies"
+    ],
+    "opts_ja": [
+      "FANTASTIC BABY",
+      "BANG BANG BANG",
+      "HARU HARU",
+      "LIES"
+    ],
+    "ans": 0,
+    "note_zh": "“BOOM SHAKALAKA！”副歌一响根本坐不住，是二代团时期最具代表性的电子舞曲之一！",
+    "note_en": "'BOOM SHAKALAKA!' — one of the most iconic K-pop club anthems of the 2nd generation!",
+    "note_ja": "「BOOM SHAKALAKA!」イントロからサビまで盛り上がり確定の伝説のパーティ曲です！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "美国传奇摇滚乐队老鹰乐队（Eagles）1976 年发行、拥有史上最经典双吉他 Solo 之一的传世金曲叫什么？",
+    "q_en": "What is the Eagles' 1976 rock masterpiece featuring one of the most famous twin-guitar solos in history?",
+    "q_ja": "イーグルスが1976年に発表し、歴史上最も有名なツインギターソロで知られるロックの金字塔は？",
+    "opts_zh": [
+      "《加州旅馆 (Hotel California)》",
+      "《天国阶梯》",
+      "《甜蜜的孩子》",
+      "《想象》"
+    ],
+    "opts_en": [
+      "Hotel California",
+      "Stairway to Heaven",
+      "Sweet Child O' Mine",
+      "Imagine"
+    ],
+    "opts_ja": [
+      "ホテル・カリフォルニア",
+      "天国への階段",
+      "スウィート・チャイルド・オブ・マイン",
+      "イマジン"
+    ],
+    "ans": 0,
+    "note_zh": "“你可以随时退房，但永远无法离开（You can check out any time you like, but you can never leave）！”",
+    "note_en": "'You can check out any time you like, but you can never leave!'",
+    "note_ja": "「いつでもチェックアウトできるが、二度とここからは出られない」——不朽の名曲です！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "世界名曲《致爱丽丝》《月光奏鸣曲》都出自贝多芬，那优雅动听的《天鹅湖》《胡桃夹子》芭蕾舞剧配乐出自哪位俄罗斯作曲大师？",
+    "q_en": "Which Russian Romantic composer wrote the beloved ballet scores 'Swan Lake' and 'The Nutcracker'?",
+    "q_ja": "名作バレエ音楽『白鳥の湖』や『くるみ割り人形』を生み出したロシアの作曲家は？",
+    "opts_zh": [
+      "柴可夫斯基 (Tchaikovsky)",
+      "肖邦 (Chopin)",
+      "拉赫玛尼诺夫",
+      "维瓦尔第"
+    ],
+    "opts_en": [
+      "Pyotr Ilyich Tchaikovsky",
+      "Frédéric Chopin",
+      "Sergei Rachmaninoff",
+      "Antonio Vivaldi"
+    ],
+    "opts_ja": [
+      "チャイコフスキー",
+      "ショパン",
+      "ラフマニノフ",
+      "ヴィヴァルディ"
+    ],
+    "ans": 0,
+    "note_zh": "柴可夫斯基！他在《1812 序曲》里甚至疯狂到直接把真实大炮（Cannons）写进了交响乐总谱里！",
+    "note_en": "Tchaikovsky — who was even bold enough to score actual live artillery cannons into his '1812 Overture!'",
+    "note_ja": "チャイコフスキー！『1812年』では本物の大砲を楽器として楽譜に組み込んだことでも有名です。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "2020 年代席卷日本与亚洲的新生代实力女歌手 Ado，出道即爆红、怒吼着吐槽社会规训的成名曲叫什么？",
+    "q_en": "What was Japanese vocal powerhouse Ado's explosive 2020 debut smash hit (released when she was still a high-school student)?",
+    "q_ja": "圧倒的な歌唱力で人気の歌い手Adoが、現役高校生時代にリリースして社会現象となったメジャーデビュー曲は？",
+    "opts_zh": [
+      "《うっせぇわ (烦死了)》",
+      "《新時代》",
+      "《唱 (Show)》",
+      "《踊 (Odo)》"
+    ],
+    "opts_en": [
+      "Usseewa",
+      "New Genesis",
+      "Show",
+      "Odo"
+    ],
+    "opts_ja": [
+      "うっせぇわ",
+      "新時代",
+      "唱",
+      "踊"
+    ],
+    "ans": 0,
+    "note_zh": "当年年仅 17 岁还在念高中就凭《うっせぇわ》一炮而红，后来还为《海贼王：红发歌姬》的乌塔献唱全部歌曲！",
+    "note_en": "'Usseewa' launched 17-year-old Ado to instant stardom before she voiced Uta's songs in 'One Piece Film: Red!'",
+    "note_ja": "当時17歳で放った『うっせぇわ』で衝撃デビュー！『ONE PIECE FILM RED』のウタ歌唱でも世界的人気に。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "风靡 2000 年代华语 KTV、陈小春（Jordan Chan）演唱的深情苦情代表作不包括以下哪一首？",
+    "q_en": "Which of these Mandopop karaoke classics is NOT sung by Hong Kong singer-actor Jordan Chan (陈小春)?",
+    "q_ja": "香港のスター・陳小春（ジョーダン・チャン）の代表曲ではない中華ポップス定番曲はどれ？",
+    "opts_zh": [
+      "《单身情歌》（林志炫）",
+      "《独家记忆》",
+      "《算你狠》",
+      "《没那种命》"
+    ],
+    "opts_en": [
+      "Single's Love Song (Terry Lin)",
+      "Exclusive Memory",
+      "You're Ruthless",
+      "No Such Luck"
+    ],
+    "opts_ja": [
+      "単身情歌（林志炫）",
+      "独家記憶",
+      "算你狠",
+      "没那种命"
+    ],
+    "ans": 0,
+    "note_zh": "《单身情歌》原唱是“鸡尾酒唱法”大神林志炫！《独家记忆》《算你狠》《没那种命》才是陈小春的 KTV 必点！",
+    "note_en": "'Single's Love Song' is by Terry Lin (林志炫)! The other three are Jordan Chan's signature karaoke bangers.",
+    "note_ja": "『単身情歌』は美声の林志炫（テリー・リン）！あとの3曲は陳小春のカラオケ鉄板曲です。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "知名拉丁流行乐歌手、连续演唱过《Waka Waka (This Time for Africa)》等世界杯主题曲的哥伦比亚天后是谁？",
+    "q_en": "Which Colombian pop superstar sang 'Hips Don't Lie' and the iconic 2010 FIFA World Cup anthem 'Waka Waka'?",
+    "q_ja": "2010年南アフリカW杯公式ソング『Waka Waka』や『Hips Don't Lie』で知られるコロンビア出身の歌姫は？",
+    "opts_zh": [
+      "夏奇拉 (Shakira)",
+      "詹妮弗·洛佩兹",
+      "卡米拉·卡贝洛",
+      "蕾哈娜"
+    ],
+    "opts_en": [
+      "Shakira",
+      "Jennifer Lopez",
+      "Camila Cabello",
+      "Rihanna"
+    ],
+    "opts_ja": [
+      "シャキーラ (Shakira)",
+      "ジェニファー・ロペス",
+      "カミラ・カベロ",
+      "リアーナ"
+    ],
+    "ans": 0,
+    "note_zh": "夏奇拉！她同时还在迪士尼动画《疯狂动物城（Zootopia）》里给大明星羚羊「夏奇羊（Gazelle）」配音并唱了《Try Everything》！",
+    "note_en": "Shakira — who also voiced pop star Gazelle and sang 'Try Everything' in Disney's 'Zootopia!'",
+    "note_ja": "シャキーラ！ディズニー映画『ズートピア』の歌姫ガゼル役＆主題歌『トライ・エヴリシング』も担当！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "西方交响乐团弦乐家族（小提琴、中提琴、大提琴、低音提琴）中，体型最大、音域最低沉的是哪一种？",
+    "q_en": "Which instrument in the orchestral string family is the largest and plays the deepest, lowest notes?",
+    "q_ja": "オーケストラの弦楽器（バイオリン・ビオラ・チェロ・コントラバス）の中で、最も大きく低い音が出る楽器は？",
+    "opts_zh": [
+      "低音提琴 (Double Bass / 贝斯提琴)",
+      "大提琴 (Cello)",
+      "中提琴 (Viola)",
+      "竖琴 (Harp)"
+    ],
+    "opts_en": [
+      "Double Bass (Contrabass)",
+      "Cello",
+      "Viola",
+      "Harp"
+    ],
+    "opts_ja": [
+      "コントラバス（ウッドベース）",
+      "チェロ",
+      "ビオラ",
+      "ハープ"
+    ],
+    "ans": 0,
+    "note_zh": "低音提琴（Double Bass）站起来高达 1.8~2 米，演奏者通常得站着或者坐在高脚凳上拉奏！",
+    "note_en": "The Double Bass stands around 6 feet tall — played standing up or perched on a tall stool!",
+    "note_ja": "コントラバスは全長約2メートル！立って弾くか高い椅子に座って演奏する重低音の要です。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "80 年代英国双人组合 Wham!（威猛乐队）唱红了《Last Christmas》，而另一首同样在 1987 年发布、如今成了全网恶搞「骗你点链接（Rickrolling）」神曲的是哪首？",
+    "q_en": "Which 1987 Rick Astley pop song became the internet's eternal prank anthem known as 'Rickrolling'?",
+    "q_ja": "1987年のリック・アストリーのヒット曲で、海外ネットで「釣りリンク（リックロール）」の定番として愛される曲は？",
+    "opts_zh": [
+      "《Never Gonna Give You Up》",
+      "《Take On Me》",
+      "《Careless Whisper》",
+      "《Sweet Dreams》"
+    ],
+    "opts_en": [
+      "Never Gonna Give You Up",
+      "Take On Me",
+      "Careless Whisper",
+      "Sweet Dreams"
+    ],
+    "opts_ja": [
+      "Never Gonna Give You Up",
+      "Take On Me",
+      "Careless Whisper",
+      "Sweet Dreams"
+    ],
+    "ans": 0,
+    "note_zh": "“Never gonna give you up, never gonna let you down~”被全网恶搞点击超 15 亿次，连本人都乐在其中！",
+    "note_en": "'Never gonna give you up, never gonna let you down!' — over 1.5 billion YouTube views powered by internet pranks!",
+    "note_ja": "「騙された！」でおなじみの『Never Gonna Give You Up』！釣り動画の定番で再生数15億回超え！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "华语乐坛极具才华的「创作才子」林俊杰（JJ Lin）出生于哪一个东南亚国家？",
+    "q_en": "Mandopop singer-songwriter JJ Lin (林俊杰, famous for 'Jiang Nan' and 'Practice Love') was born in which country?",
+    "q_ja": "中華圏の大人気シンガーソングライターJJリン（林俊傑）の出身国はどこ？",
+    "opts_zh": [
+      "新加坡",
+      "马来西亚",
+      "中国台湾",
+      "泰国"
+    ],
+    "opts_en": [
+      "Singapore",
+      "Malaysia",
+      "Taiwan",
+      "Thailand"
+    ],
+    "opts_ja": [
+      "シンガポール",
+      "マレーシア",
+      "台湾",
+      "タイ"
+    ],
+    "ans": 0,
+    "note_zh": "新加坡！与孙燕姿、阿杜、蔡健雅一样，都是新加坡输送给华语乐坛的顶级实力唱将！",
+    "note_en": "Singapore — alongside Mandopop greats Stefanie Sun and Tanya Chua!",
+    "note_ja": "シンガポール出身！孫燕姿（ステファニー・スン）と同じくシンガポールが誇る実力派スターです。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "日本视觉系与摇滚传奇乐队 X JAPAN 的灵魂队长、以惊人高速打鼓与深情钢琴双绝闻名世界的是谁？",
+    "q_en": "Who is the legendary leader of Japanese rock icons X JAPAN, famous for both thunderous drumming and classical piano?",
+    "q_ja": "日本の伝説的ロックバンドX JAPANのリーダーで、超高速ドラムと繊細なピアノの両刀で世界的に有名な人物は？",
+    "opts_zh": [
+      "YOSHIKI",
+      "HYDE",
+      "Taka",
+      "GACKT"
+    ],
+    "opts_en": [
+      "YOSHIKI",
+      "HYDE",
+      "Taka",
+      "GACKT"
+    ],
+    "opts_ja": [
+      "YOSHIKI",
+      "HYDE",
+      "Taka",
+      "GACKT"
+    ],
+    "ans": 0,
+    "note_zh": "YOSHIKI！《Endless Rain》《Forever Love》《红》每一首都是亚洲摇滚史诗级神曲。",
+    "note_en": "YOSHIKI — composer of rock ballads like 'Endless Rain' and 'Forever Love'!",
+    "note_ja": "YOSHIKI！『紅』『Endless Rain』『Forever Love』など日本ロック史に残る名曲を生み出しました。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "2023–2024 年席卷欧美榜单、因一首《Espresso》唱红夏天的美国甜酷流行女歌手是谁？",
+    "q_en": "Which pop star dominated the summer of 2024 with the irresistibly catchy hit 'Espresso'?",
+    "q_ja": "2024年夏に『Espresso』で世界中のチャートを席巻したアメリカのポップスターは？",
+    "opts_zh": [
+      "萨布丽娜·卡彭特 (Sabrina Carpenter)",
+      "杜阿·利帕",
+      "查普尔·罗恩",
+      "赛琳娜·戈麦斯"
+    ],
+    "opts_en": [
+      "Sabrina Carpenter",
+      "Dua Lipa",
+      "Chappell Roan",
+      "Selena Gomez"
+    ],
+    "opts_ja": [
+      "サブリナ・カーペンター",
+      "デュア・リパ",
+      "チャペル・ローン",
+      "セレーナ・ゴメス"
+    ],
+    "ans": 0,
+    "note_zh": "“That's that me espresso~”从迪士尼童星一路蜕变为全球顶流复古甜心！",
+    "note_en": "'Working late, 'cause I'm a singer!' — Sabrina Carpenter turned 'Espresso' into a global summer anthem!",
+    "note_ja": "「That's that me espresso♪」サブリナ・カーペンターの世界的大ヒット曲です！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "欧美摇滚史诗乐队「酷玩乐队（Coldplay）」的代表神曲《Viva la Vida》的歌名是西班牙语，它的中文意思是？",
+    "q_en": "Coldplay's Grammy-winning anthem 'Viva la Vida' takes its Spanish title from a Frida Kahlo painting — what does it mean?",
+    "q_ja": "コールドプレイの名曲『Viva la Vida』はスペイン語のタイトルですが、日本語でどういう意味？",
+    "opts_zh": [
+      "生命万岁 / 活出精彩",
+      "再见青春",
+      "星光闪耀",
+      "永恒之城"
+    ],
+    "opts_en": [
+      "Long Live Life",
+      "Goodbye Youth",
+      "Shining Stars",
+      "Eternal City"
+    ],
+    "opts_ja": [
+      "美しき生命（人生万歳）",
+      "青春よさようなら",
+      "輝く星々",
+      "永遠の都"
+    ],
+    "ans": 0,
+    "note_zh": "源自墨西哥传奇女画家弗里达·卡罗（Frida Kahlo）临终前画下的最后一幅西瓜静物画题字「Viva la Vida」！",
+    "note_en": "Inspired by Mexican painter Frida Kahlo's final painting of watermelons inscribed 'Viva la Vida' ('Long Live Life')!",
+    "note_ja": "メキシコの画家フリーダ・カーロの遺作に記された言葉「Viva la Vida（人生万歳）」が由来です！"
+  },
+  {
+    "cat": "music",
+    "q_zh": "经典韩国流行乐里，被韩国网友封为“春天一到自动回榜的樱花养老金神曲”《樱花结局（Cherry Blossom Ending）》是由哪支乐队演唱的？",
+    "q_en": "Which South Korean indie-rock band sings 'Cherry Blossom Ending' — the famous 'spring pension' song that re-enters the charts every April?",
+    "q_ja": "韓国で「春になると必ずチャートに復活する桜年金ソング」として有名な『桜エンディング』を歌うバンドは？",
+    "opts_zh": [
+      "Busker Busker",
+      "DAY6",
+      "FTISLAND",
+      "CNBLUE"
+    ],
+    "opts_en": [
+      "Busker Busker",
+      "DAY6",
+      "FTISLAND",
+      "CNBLUE"
+    ],
+    "opts_ja": [
+      "Busker Busker（バスカー・バスカー）",
+      "DAY6",
+      "FTISLAND",
+      "CNBLUE"
+    ],
+    "ans": 0,
+    "note_zh": "被称为“韩国春天的玛丽亚·凯莉”——每年樱花一开，首尔街头咖啡馆就会自动循环播放这首歌！",
+    "note_en": "Known as 'Korea's spring Mariah Carey' — the second cherry blossoms bloom, Busker Busker shoots back up the charts!",
+    "note_ja": "「春のゾンビ曲」「桜年金」と呼ばれる韓国の春の絶対定番！毎年桜の季節になると街中に流れます。"
+  },
+  {
+    "cat": "music",
+    "q_zh": "在音乐乐理中，用来把一个音符「升高半个音」的符号 `#` 在中文和英文里叫什么？",
+    "q_en": "In music notation, what is the `#` symbol that raises a note by one half-step (semitone) called?",
+    "q_ja": "楽譜で音の高さを半音上げる記号「♯」の呼び名は？",
+    "opts_zh": [
+      "升号 (Sharp)",
+      "降号 (Flat)",
+      "还原号 (Natural)",
+      "附点 (Dot)"
+    ],
+    "opts_en": [
+      "Sharp",
+      "Flat",
+      "Natural",
+      "Fermata"
+    ],
+    "opts_ja": [
+      "シャープ（嬰記号）",
+      "フラット（変記号）",
+      "ナチュラル",
+      "フェルマータ"
+    ],
+    "ans": 0,
+    "note_zh": "`#` 是升号（Sharp），`b` 是降号（Flat），`♮` 是还原号！顺带一提，编程语言 C# 读作 C-Sharp 也是借用了音乐升号！",
+    "note_en": "Sharp (`#`) raises a pitch by a semitone; Flat (`♭`) lowers it — and the coding language C# ('C-Sharp') borrowed the same symbol!",
+    "note_ja": "半音上げるのがシャープ（♯）、下げるのがフラット（♭）！プログラミング言語「C#」も同じ読み方です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "著名地理防坑题：非洲国家「埃及」的首都并不是亚历山大，而是尼罗河三角洲顶端的哪座千年古城？",
+    "q_en": "What is the capital city of Egypt, located near the Giza Pyramids at the apex of the Nile Delta?",
+    "q_ja": "ギザのピラミッドの近くに位置する、エジプトの首都はどの都市？",
+    "opts_zh": [
+      "开罗 (Cairo)",
+      "亚历山大",
+      "卢克索",
+      "卡萨布兰卡"
+    ],
+    "opts_en": [
+      "Cairo",
+      "Alexandria",
+      "Luxor",
+      "Casablanca"
+    ],
+    "opts_ja": [
+      "カイロ",
+      "アレクサンドリア",
+      "ルクソール",
+      "カサブランカ"
+    ],
+    "ans": 0,
+    "note_zh": "开罗！胡夫金字塔和狮身人面像就在开罗近郊的吉萨高原，从市区高楼阳台甚至能直接远眺金字塔！",
+    "note_en": "Cairo! The Great Pyramids of Giza sit right on the southwestern edge of Greater Cairo!",
+    "note_ja": "カイロ！ギザの大ピラミッドはカイロ市街のすぐ隣にあり、街のレストランから見えるほど近いです。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "著名地理冷知识：土耳其的正式首都并不是最大的城市伊斯坦布尔，而是内陆的哪一座城市？",
+    "q_en": "Classic geography trap: What is the official capital of Turkey (NOT Istanbul)?",
+    "q_ja": "ひっかけ地理クイズ！イスタンブールではない「トルコ」の正式な首都は？",
+    "opts_zh": [
+      "安卡拉 (Ankara)",
+      "伊兹密尔",
+      "安塔利亚",
+      "布达佩斯"
+    ],
+    "opts_en": [
+      "Ankara",
+      "Izmir",
+      "Antalya",
+      "Budapest"
+    ],
+    "opts_ja": [
+      "アンカラ",
+      "イズミル",
+      "アンタルヤ",
+      "ブダペスト"
+    ],
+    "ans": 0,
+    "note_zh": "安卡拉！1923 年土耳其共和国建立时，凯末尔将首都从伊斯坦布尔迁到了位于安纳托利亚中心、易守难攻的安卡拉。",
+    "note_en": "Ankara! Chosen as the capital in 1923 for its central, defensible inland location.",
+    "note_ja": "アンカラ！1923年の共和国建国時にイスタンブールから内陸のアンカラへ遷都されました。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "世界上唯一一个拥有「三个正式首都」（行政、立法、司法各设一城）的非洲国家是？",
+    "q_en": "Which country uniquely has THREE official capital cities (executive, legislative, and judicial)?",
+    "q_ja": "行政・立法・司法の役割を分けて、世界で唯一「3つの首都」を持つ国はどこ？",
+    "opts_zh": [
+      "南非",
+      "肯尼亚",
+      "摩洛哥",
+      "尼日利亚"
+    ],
+    "opts_en": [
+      "South Africa",
+      "Kenya",
+      "Morocco",
+      "Nigeria"
+    ],
+    "opts_ja": [
+      "南アフリカ共和国",
+      "ケニア",
+      "モロッコ",
+      "ナイジェリア"
+    ],
+    "ans": 0,
+    "note_zh": "南非！行政首都比勒陀利亚、立法首都开普敦、司法首都布隆方丹，一国三都举世无双！",
+    "note_en": "South Africa — Pretoria (executive), Cape Town (legislative), and Bloemfontein (judicial)!",
+    "note_ja": "南アフリカ！プレトリア（行政）・ケープタウン（立法）・ブルームフォンテーン（司法）の3首都制です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "欧洲著名的高山永久中立国「瑞士」，其事实上承担首都职能（联邦政府所在地）的城市并不是苏黎世或日内瓦，而是？",
+    "q_en": "Switzerland's de facto capital (federal city) is NEITHER Zurich NOR Geneva — what city is it?",
+    "q_ja": "チューリッヒでもジュネーブでもない、スイスの事実上の首都（連邦都市）はどこ？",
+    "opts_zh": [
+      "伯尔尼 (Bern)",
+      "巴塞尔 (Basel)",
+      "洛桑 (Lausanne)",
+      "卢塞恩 (Lucerne)"
+    ],
+    "opts_en": [
+      "Bern",
+      "Basel",
+      "Lausanne",
+      "Lucerne"
+    ],
+    "opts_ja": [
+      "ベルン",
+      "バーゼル",
+      "ローザンヌ",
+      "ルツェルン"
+    ],
+    "ans": 0,
+    "note_zh": "伯尔尼（Bern）！城名源自德语的“熊（Bär）”，古城至今还养着可爱的城市吉祥物棕熊，而且爱因斯坦正是在伯尔尼写出了相对论！",
+    "note_en": "Bern! Named after bears ('Bären') — and it's where Albert Einstein worked at the patent office while writing Relativity!",
+    "note_ja": "ベルン！名前の由来は「熊（ベル）」で、アインシュタインが相対性理論を発表した街でもあります。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "南美洲最大国家「巴西」的首都并不是里约热内卢，也不是圣保罗，而是 1960 年专门在高原新建的哪座现代城市？",
+    "q_en": "Not Rio de Janeiro and not São Paulo — what planned modernist city became Brazil's capital in 1960?",
+    "q_ja": "リオでもサンパウロでもない、1960年に計画都市として建設されたブラジルの首都は？",
+    "opts_zh": [
+      "巴西利亚 (Brasília)",
+      "布宜诺斯艾利斯",
+      "利马",
+      "波哥大"
+    ],
+    "opts_en": [
+      "Brasília",
+      "Buenos Aires",
+      "Lima",
+      "Bogotá"
+    ],
+    "opts_ja": [
+      "ブラジリア",
+      "ブエノスアイレス",
+      "リマ",
+      "ボゴタ"
+    ],
+    "ans": 0,
+    "note_zh": "巴西利亚！从高空俯瞰，整座城市的街道规划形状竟然酷似一架展翅飞翔的大飞机！",
+    "note_en": "Brasília — famously designed from above to look like a giant airplane (or bird) spreading its wings!",
+    "note_ja": "ブラジリア！空から見るとまるで巨大な飛行機のような形に設計された世界遺産の計画都市です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "世界上最深的海洋海沟（深度约 10,900 多米，把珠穆朗玛峰整座塞进去上面还有两公里海水）叫什么名字？",
+    "q_en": "What is the deepest known trench in Earth's oceans (~11 km deep — deeper than Mount Everest is tall)?",
+    "q_ja": "水深約1万900m、エベレスト山がすっぽり沈んでもまだ余裕がある地球最深の海溝は？",
+    "opts_zh": [
+      "马里亚纳海沟",
+      "波多黎各海沟",
+      "日本海沟",
+      "爪哇海沟"
+    ],
+    "opts_en": [
+      "Mariana Trench",
+      "Puerto Rico Trench",
+      "Japan Trench",
+      "Java Trench"
+    ],
+    "opts_ja": [
+      "マリアナ海溝",
+      "プエルトリコ海溝",
+      "日本海溝",
+      "ジャワ海溝"
+    ],
+    "ans": 0,
+    "note_zh": "位于西太平洋的马里亚纳海沟，最深点叫「挑战者深渊（Challenger Deep）」，水压超过 1,000 个大气压！",
+    "note_en": "The Mariana Trench in the western Pacific — home to Challenger Deep at ~1,086 atmospheres of pressure!",
+    "note_ja": "西太平洋のマリアナ海溝（チャレンジャー海淵）！水圧は地上の1,000倍以上にもなります。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "世界著名的「大堡礁（Great Barrier Reef）」——连宇航员在太空都能用肉眼看到的地球最大珊瑚礁群位于哪国东北海岸？",
+    "q_en": "Off the northeast coast of which country lies the Great Barrier Reef, the world's largest coral reef system?",
+    "q_ja": "宇宙からも見える世界最大のサンゴ礁群「グレート・バリア・リーフ」がある国は？",
+    "opts_zh": [
+      "澳大利亚",
+      "印度尼西亚",
+      "菲律宾",
+      "墨西哥"
+    ],
+    "opts_en": [
+      "Australia",
+      "Indonesia",
+      "Philippines",
+      "Mexico"
+    ],
+    "opts_ja": [
+      "オーストラリア",
+      "インドネシア",
+      "フィリピン",
+      "メキシコ"
+    ],
+    "ans": 0,
+    "note_zh": "澳大利亚昆士兰州外海！绵延超过 2,300 公里，由近 3,000 个独立珊瑚礁和 900 座小岛组成。",
+    "note_en": "Australia (off Queensland) — stretching over 2,300 km and visible from low Earth orbit!",
+    "note_ja": "オーストラリア北東岸！全長2,300km以上に及ぶ世界自然遺産です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "世界上面积最大的岛屿（注意：澳大利亚算大陆不算岛屿）是位于北极圈附近的哪一座冰雪巨岛？",
+    "q_en": "Excluding Australia (a continent), what is the largest island in the world by land area?",
+    "q_ja": "オーストラリア大陸を除くと、世界で最も面積が広い「島」はどこ？",
+    "opts_zh": [
+      "格陵兰岛 (Greenland)",
+      "新几内亚岛",
+      "婆罗洲",
+      "马达加斯加岛"
+    ],
+    "opts_en": [
+      "Greenland",
+      "New Guinea",
+      "Borneo",
+      "Madagascar"
+    ],
+    "opts_ja": [
+      "グリーンランド",
+      "ニューギニア島",
+      "ボルネオ島",
+      "マダガスカル島"
+    ],
+    "ans": 0,
+    "note_zh": "格陵兰岛（面积约 216 万平方公里，属丹麦自治领土）！虽然名字叫“绿地”，其实 80% 都被厚厚冰盖覆盖。",
+    "note_en": "Greenland (2.16 million km²) — ironically ~80% covered in ice despite its 'green' name!",
+    "note_ja": "グリーンランド！名前に反して国土の約80％が氷床に覆われています。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "流经法国巴黎市区、两岸矗立着埃菲尔铁塔、卢浮宫和巴黎圣母院的著名河流叫什么？",
+    "q_en": "What famous river winds through the heart of Paris past the Eiffel Tower, the Louvre, and Notre-Dame?",
+    "q_ja": "パリの中心を流れ、エッフェル塔やルーヴル美術館、ノートルダム大聖堂が沿う有名な川は？",
+    "opts_zh": [
+      "塞纳河 (Seine)",
+      "泰晤士河",
+      "莱茵河",
+      "多瑙河"
+    ],
+    "opts_en": [
+      "The Seine",
+      "The Thames",
+      "The Rhine",
+      "The Danube"
+    ],
+    "opts_ja": [
+      "セーヌ川",
+      "テムズ川",
+      "ライン川",
+      "ドナウ川"
+    ],
+    "ans": 0,
+    "note_zh": "塞纳河！2024 年巴黎奥运会甚至打破百年传统，把开幕式直接搬到了塞纳河游船上举办！",
+    "note_en": "The Seine — which even served as the floating stage for the 2024 Paris Olympics Opening Ceremony!",
+    "note_ja": "セーヌ川！2024年パリ五輪では史上初めて河川上での開会式が行われました。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "世界著名的「尼亚加拉大瀑布（Niagara Falls）」正好横跨哪两个国家的国境线上？",
+    "q_en": "The roaring Niagara Falls sit right on the international border between which two countries?",
+    "q_ja": "世界三大瀑布のひとつ「ナイアガラの滝」は、どの2つの国の国境にまたがっている？",
+    "opts_zh": [
+      "美国与加拿大",
+      "巴西与阿根廷",
+      "赞比亚与津巴布韦",
+      "挪威与瑞典"
+    ],
+    "opts_en": [
+      "United States & Canada",
+      "Brazil & Argentina",
+      "Zambia & Zimbabwe",
+      "Norway & Sweden"
+    ],
+    "opts_ja": [
+      "アメリカとカナダ",
+      "ブラジルとアルゼンチン",
+      "ザンビアとジンバブエ",
+      "ノルウェーとスウェーデン"
+    ],
+    "ans": 0,
+    "note_zh": "位于美国纽约州与加拿大安大略省交界处，由马蹄瀑布、美国瀑布和新娘面纱瀑布组成！",
+    "note_en": "Between New York (USA) and Ontario (Canada) — best viewed from the Maid of the Mist boat!",
+    "note_ja": "アメリカ（NY州）とカナダ（オンタリオ州）の国境！霧の乙女号で間近まで迫る体験は大迫力です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "日本国土主要由四大岛屿组成，从北到南分别是北海道、本州、四国和哪一座以拉面、温泉和火山闻名的岛屿？",
+    "q_en": "Japan's four main islands are Hokkaido, Honshu, Shikoku, and which southernmost main island famous for tonkotsu ramen and hot springs?",
+    "q_ja": "日本の主要4島は北海道・本州・四国と、ラーメンや温泉・火山で有名な最南のどの島？",
+    "opts_zh": [
+      "九州 (Kyushu)",
+      "冲绳",
+      "佐渡岛",
+      "淡路岛"
+    ],
+    "opts_en": [
+      "Kyushu",
+      "Okinawa",
+      "Sado Island",
+      "Awaji Island"
+    ],
+    "opts_ja": [
+      "九州（きゅうしゅう）",
+      "沖縄本島",
+      "佐渡島",
+      "淡路島"
+    ],
+    "ans": 0,
+    "note_zh": "九州！福冈博多拉面、别府地狱温泉、熊本部长和阿苏火山全在九州岛上！",
+    "note_en": "Kyushu — home to Fukuoka's Hakata ramen, Beppu hot springs, Kumamoto, and Mount Aso!",
+    "note_ja": "九州！博多ラーメン、別府温泉、阿蘇山、くまモンなど魅力満載の島です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "位于美国犹他州与内华达州周边之外，美国本土人口最多的第一大州（也是好莱坞和硅谷所在地）是哪个州？",
+    "q_en": "Which US state has the largest population in the country (home to both Hollywood and Silicon Valley)?",
+    "q_ja": "ハリウッドやシリコンバレーを擁し、アメリカ50州の中で最も人口が多い州は？",
+    "opts_zh": [
+      "加利福尼亚州 (California)",
+      "得克萨斯州",
+      "纽约州",
+      "佛罗里达州"
+    ],
+    "opts_en": [
+      "California",
+      "Texas",
+      "New York",
+      "Florida"
+    ],
+    "opts_ja": [
+      "カリフォルニア州",
+      "テキサス州",
+      "ニューヨーク州",
+      "フロリダ州"
+    ],
+    "ans": 0,
+    "note_zh": "加州人口近 3,900 万！如果把加州单独算成一个国家，它的 GDP 能稳居全球前五！",
+    "note_en": "California (~39 million people) — if it were an independent country, it would be a top-5 global economy!",
+    "note_ja": "カリフォルニア州（人口約3,900万人）！1つの州だけで世界トップ5級の経済規模を誇ります。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "著名的世界新七大奇迹之一「泰姬陵（Taj Mahal）」纯白大理石建筑位于印度的哪座城市？",
+    "q_en": "In which Indian city does the gleaming white marble Taj Mahal stand?",
+    "q_ja": "真っ白な大理石の霊廟「タージ・マハル」が建っているインドの都市は？",
+    "opts_zh": [
+      "阿格拉 (Agra)",
+      "新德里",
+      "孟买",
+      "斋浦尔"
+    ],
+    "opts_en": [
+      "Agra",
+      "New Delhi",
+      "Mumbai",
+      "Jaipur"
+    ],
+    "opts_ja": [
+      "アグラ (Agra)",
+      "ニューデリー",
+      "ムンバイ",
+      "ジャイプル"
+    ],
+    "ans": 0,
+    "note_zh": "印度阿格拉（距离新德里约 200 公里），是莫卧儿皇帝沙贾汗为纪念挚爱皇后耗费 22 年修建的！",
+    "note_en": "Agra, India — built over 22 years by Mughal Emperor Shah Jahan in memory of his wife Mumtaz Mahal.",
+    "note_ja": "インドのアグラ！ムガル帝国皇帝が愛妻のために22年かけて建てた究極の愛の建築です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "闻名世界的「金字塔」不只是埃及的专利——实际上全世界现存金字塔数量**最多**的国家，是埃及正南方的哪一个邻国？",
+    "q_en": "Surprise geography fact: Which country directly south of Egypt actually has MORE ancient pyramids than Egypt itself?",
+    "q_ja": "意外な地理トリビア！実はエジプトよりも多くの古代ピラミッドが現存している、エジプトの南の隣国は？",
+    "opts_zh": [
+      "苏丹 (Sudan)",
+      "利比亚",
+      "埃塞俄比亚",
+      "墨西哥"
+    ],
+    "opts_en": [
+      "Sudan",
+      "Libya",
+      "Ethiopia",
+      "Mexico"
+    ],
+    "opts_ja": [
+      "スーダン",
+      "リビア",
+      "エチオピア",
+      "メキシコ"
+    ],
+    "ans": 0,
+    "note_zh": "苏丹境内留存着 200~250 座努比亚/麦罗埃金字塔，数量几乎是埃及（约 118 座）的两倍，只是个头比埃及的更尖更小巧！",
+    "note_en": "Sudan has over 200–250 steeper Nubian pyramids — roughly double Egypt's ~118!",
+    "note_ja": "スーダンには約200〜250基ものヌビア・ピラミッドがあり、数はエジプトの約2倍もあります！"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "地球上唯一一个同时横跨「东、西、南、北」全部四个半球的神奇国家是哪个太平洋岛国？",
+    "q_en": "Which Pacific island nation is the ONLY country on Earth located in all four hemispheres (North, South, East, and West)?",
+    "q_ja": "地球上で唯一、北半球・南半球・東半球・西半球の「4つすべての半球」にまたがる太平洋の島国は？",
+    "opts_zh": [
+      "基里巴斯 (Kiribati)",
+      "斐济",
+      "萨摩亚",
+      "帕劳"
+    ],
+    "opts_en": [
+      "Kiribati",
+      "Fiji",
+      "Samoa",
+      "Palau"
+    ],
+    "opts_ja": [
+      "キリバス",
+      "フィジー",
+      "サモア",
+      "パラオ"
+    ],
+    "ans": 0,
+    "note_zh": "基里巴斯！它由 33 座环礁散落在赤道与 180° 经线交汇处，同时也是全世界每天最早迎接新年日出的国家（UTC+14）！",
+    "note_en": "Kiribati! Straddling both the Equator and the 180th meridian — and the very first country to ring in the New Year (UTC+14)!",
+    "note_ja": "キリバス共和国！赤道と180度線にまたがり、世界で一番早く新年を迎える国（UTC+14）でもあります。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "以极其壮观的「峡湾（Fjords）」海岸线、午夜太阳和三文鱼闻名全球的北欧国家是？",
+    "q_en": "Which Nordic country is world-famous for its dramatic glacial fjords, Midnight Sun, and Atlantic salmon?",
+    "q_ja": "氷河が削った壮大な「フィヨルド」や白夜、サーモンで世界的に有名な北欧の国は？",
+    "opts_zh": [
+      "挪威 (Norway)",
+      "丹麦",
+      "芬兰",
+      "爱沙尼亚"
+    ],
+    "opts_en": [
+      "Norway",
+      "Denmark",
+      "Finland",
+      "Estonia"
+    ],
+    "opts_ja": [
+      "ノルウェー",
+      "デンマーク",
+      "フィンランド",
+      "エストニア"
+    ],
+    "ans": 0,
+    "note_zh": "挪威！冰雪奇缘里的阿伦黛尔王国（Arendelle）风景与建筑原型就大量取材自挪威峡湾小镇！",
+    "note_en": "Norway — whose stunning fjords directly inspired the kingdom of Arendelle in Disney's 'Frozen!'",
+    "note_ja": "ノルウェー！『アナと雪の女王』のアレンデール王国のモデルになった絶景フィヨルドの国です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "中国四大古都之一、拥有举世闻名的「兵马俑」和完整明代古城墙的历史名城是？",
+    "q_en": "Which ancient Chinese capital (starting point of the Silk Road) is home to the world-famous Terracotta Army?",
+    "q_ja": "シルクロードの起点であり、世界遺産「兵馬俑（へいばよう）」で有名な中国の古都は？",
+    "opts_zh": [
+      "西安 (Xi'an)",
+      "南京",
+      "洛阳",
+      "成都"
+    ],
+    "opts_en": [
+      "Xi'an",
+      "Nanjing",
+      "Luoyang",
+      "Chengdu"
+    ],
+    "opts_ja": [
+      "西安（シーアン）",
+      "南京",
+      "洛陽",
+      "成都"
+    ],
+    "ans": 0,
+    "note_zh": "古称长安的西安！秦始皇兵马俑是 1974 年当地农民打井时意外挖出来的世界第八大奇迹！",
+    "note_en": "Xi'an (ancient Chang'an)! Local farmers accidentally discovered the Terracotta Warriors while digging a well in 1974!",
+    "note_ja": "かつての長安・西安！兵馬俑は1974年に地元の農民が井戸を掘っていて偶然発見した大奇跡です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "世界上海拔最高的淡水通航大湖「的的喀喀湖（Lake Titicaca）」位于秘鲁与哪个南美国家交界处？",
+    "q_en": "Lake Titicaca, the world's highest navigable lake (3,812 m), sits on the border between Peru and which country?",
+    "q_ja": "標高3,812m、世界最高所の航行可能な湖「チチカカ湖」はペルーとどの国の国境にある？",
+    "opts_zh": [
+      "玻利维亚 (Bolivia)",
+      "智利",
+      "哥伦比亚",
+      "阿根廷"
+    ],
+    "opts_en": [
+      "Bolivia",
+      "Chile",
+      "Colombia",
+      "Argentina"
+    ],
+    "opts_ja": [
+      "ボリビア",
+      "チリ",
+      "コロンビア",
+      "アルゼンチン"
+    ],
+    "ans": 0,
+    "note_zh": "秘鲁与玻利维亚交界！湖上还居住着纯用芦苇编织浮岛生活的古老乌鲁斯族（Uros）居民。",
+    "note_en": "Peru and Bolivia — famous for the Uros people who live on hand-woven floating reed islands!",
+    "note_ja": "ペルーとボリビアの国境！トトラ（葦）で作られた浮島に暮らすウル族でも有名です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "世界公认国土形状最像一只「高跟长靴」在踢足球（西西里岛）的欧洲国家是？",
+    "q_en": "Which European country is unmistakably shaped like a high-heeled boot kicking the island of Sicily?",
+    "q_ja": "地図上で「ブーツ（長靴）」がシチリア島を蹴っているような形をしていることで有名なヨーロッパの国は？",
+    "opts_zh": [
+      "意大利",
+      "希腊",
+      "克罗地亚",
+      "葡萄牙"
+    ],
+    "opts_en": [
+      "Italy",
+      "Greece",
+      "Croatia",
+      "Portugal"
+    ],
+    "opts_ja": [
+      "イタリア",
+      "ギリシャ",
+      "クロアチア",
+      "ポルトガル"
+    ],
+    "ans": 0,
+    "note_zh": "意大利！几乎全世界小学生学看世界地图时，第一个一眼认出来的国家就是这只“意大利大靴子”！",
+    "note_en": "Italy — the most instantly recognizable country silhouette on any world map!",
+    "note_ja": "イタリア！世界地図で誰もが真っ先に覚える「長靴の国」ですね。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "横跨欧亚两洲、世界上国土面积**最大**的国家俄罗斯，其国土从西到东一共横跨了多少个时区？",
+    "q_en": "Spanning both Europe and Asia, how many time zones does Russia (the world's largest country) stretch across?",
+    "q_ja": "世界最大の国土面積を誇るロシアは、西から東まで全部でいくつのタイムゾーン（時間帯）にまたがっている？",
+    "opts_zh": [
+      "11 个时区",
+      "4 个时区",
+      "6 个时区",
+      "24 个时区"
+    ],
+    "opts_en": [
+      "11 time zones",
+      "4 time zones",
+      "6 time zones",
+      "24 time zones"
+    ],
+    "opts_ja": [
+      "11個",
+      "4個",
+      "6個",
+      "24個"
+    ],
+    "ans": 0,
+    "note_zh": "足足 11 个时区！当莫斯科早上 8 点准备上班时，远东堪察加半岛已经是晚上 5 点准备下班吃晚饭了！",
+    "note_en": "11 consecutive time zones — when Moscow is waking up at 8 AM, Kamchatka is finishing work at 5 PM!",
+    "note_ja": "なんと11個！モスクワが朝8時のとき、極東カムチャツカはもう夕方5時です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "美国首都华盛顿特区（Washington, D.C.）里，那片汇聚了林肯纪念堂、华盛顿纪念碑与史密森尼各大免费博物馆（含国家美术馆）的中轴草坪大道叫什么？",
+    "q_en": "What is the famous open green esplanade in Washington, D.C. lined by the Lincoln Memorial, Washington Monument, and Smithsonian museums?",
+    "q_ja": "ワシントンD.C.の中心にあり、リンカーン記念堂やスミソニアン博物館群が並ぶ壮大な公園エリアの名前は？",
+    "opts_zh": [
+      "国家广场 (National Mall)",
+      "中央公园",
+      "时代广场",
+      "独立广场"
+    ],
+    "opts_en": [
+      "The National Mall",
+      "Central Park",
+      "Times Square",
+      "Independence Mall"
+    ],
+    "opts_ja": [
+      "ナショナル・モール (National Mall)",
+      "セントラル・パーク",
+      "タイムズ・スクエア",
+      "インディペンデンス・モール"
+    ],
+    "ans": 0,
+    "note_zh": "国家广场（National Mall）！虽然名字带 Mall，但这里没有购物商场，而是全美最浓缩的免费艺术与历史博物馆天堂！",
+    "note_en": "The National Mall — no shopping stores here, just America's grandest stretch of free museums and monuments!",
+    "note_ja": "ナショナル・モール！ショッピングモールではなく、世界有数の無料美術館・博物館が並ぶ絶景公園です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "欧洲著名的「莱茵河」之外，流经维也纳、布拉迪斯拉发、布达佩斯和贝尔格莱德 4 座国家首都、也是全世界流经国家最多的河流是？",
+    "q_en": "Flowing through 10 countries and 4 national capitals (Vienna, Bratislava, Budapest, Belgrade), what is the most international river on Earth?",
+    "q_ja": "10か国・4つの首都（ウィーン、ブダペストなど）を流れ、世界で最も多くの国を通る川は？",
+    "opts_zh": [
+      "多瑙河 (Danube)",
+      "尼罗河",
+      "莱茵河",
+      "伏尔加河"
+    ],
+    "opts_en": [
+      "The Danube",
+      "The Nile",
+      "The Rhine",
+      "The Volga"
+    ],
+    "opts_ja": [
+      "ドナウ川",
+      "ナイル川",
+      "ライン川",
+      "ヴォルガ川"
+    ],
+    "ans": 0,
+    "note_zh": "多瑙河！施特劳斯那首著名的圆舞曲《蓝色多瑙河》更是让这条河名扬世界！",
+    "note_en": "The Danube — passing through 10 countries, immortalized by Johann Strauss's 'Blue Danube' waltz!",
+    "note_ja": "ドナウ川！ヨハン・シュトラウスのワルツ『美しく青きドナウ』でもおなじみです。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "被誉为「千湖之国」、同时也是圣诞老人官方故乡（拉普兰罗瓦涅米）和桑拿文化发源地的北欧国家是？",
+    "q_en": "Known as the 'Land of a Thousand Lakes', sauna culture, and Santa's official hometown (Rovaniemi), which Nordic country is this?",
+    "q_ja": "「森と湖の国」と呼ばれ、サウナ発祥の地やサンタクロース村で有名な北欧の国は？",
+    "opts_zh": [
+      "芬兰 (Finland)",
+      "瑞典",
+      "冰岛",
+      "丹麦"
+    ],
+    "opts_en": [
+      "Finland",
+      "Sweden",
+      "Iceland",
+      "Denmark"
+    ],
+    "opts_ja": [
+      "フィンランド",
+      "スウェーデン",
+      "アイスランド",
+      "デンマーク"
+    ],
+    "ans": 0,
+    "note_zh": "芬兰！全国其实有超过 18 万个湖泊，还有超过 300 万间桑拿房（平均不到 2 个人就拥有一间桑拿房）！",
+    "note_en": "Finland — actually home to ~188,000 lakes and over 3 million saunas for a population of 5.5 million!",
+    "note_ja": "フィンランド！人口550万人に対しサウナが300万個以上ある究極のサウナ大国です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "世界上面积最大的高原、平均海拔超过 4,000 米、被称作「世界屋脊」的是哪座高原？",
+    "q_en": "With an average elevation above 4,000 meters, which plateau is famously nicknamed the 'Roof of the World'?",
+    "q_ja": "平均標高4,000m以上を誇り、「世界の屋根」と呼ばれる世界最大・最高の高原は？",
+    "opts_zh": [
+      "青藏高原 (Tibetan Plateau)",
+      "巴西高原",
+      "德干高原",
+      "科罗拉多高原"
+    ],
+    "opts_en": [
+      "Tibetan Plateau",
+      "Brazilian Highlands",
+      "Deccan Plateau",
+      "Colorado Plateau"
+    ],
+    "opts_ja": [
+      "チベット高原",
+      "ブラジル高原",
+      "デカン高原",
+      "コロラド高原"
+    ],
+    "ans": 0,
+    "note_zh": "青藏高原！长江、黄河、澜沧江（湄公河）、雅鲁藏布江等亚洲众多大河都发源于这里，被称为“亚洲水塔”！",
+    "note_en": "The Tibetan Plateau — the headwaters of Asia's mightiest rivers, including the Yangtze, Yellow, and Mekong!",
+    "note_ja": "チベット高原！長江・黄河・メコン川などアジアの大河の源流が集まる「アジアの給水塔」です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "位于非洲东南海面、因岛上 90% 以上的野生动植物（尤其是萌萌的环尾狐猴和猴面包树）全世界独一无二而闻名的世界第四大岛是？",
+    "q_en": "Off Africa's southeast coast, which massive island is famous for lemurs, baobab trees, and wildlife found nowhere else on Earth?",
+    "q_ja": "キツネザルやバオバブの木など、固有種が9割以上を占めるアフリカ南東沖の世界第4位の大きな島（国）は？",
+    "opts_zh": [
+      "马达加斯加 (Madagascar)",
+      "斯里兰卡",
+      "冰岛",
+      "古巴"
+    ],
+    "opts_en": [
+      "Madagascar",
+      "Sri Lanka",
+      "Iceland",
+      "Cuba"
+    ],
+    "opts_ja": [
+      "マダガスカル",
+      "スリランカ",
+      "アイスランド",
+      "キューバ"
+    ],
+    "ans": 0,
+    "note_zh": "马达加斯加！因为早在约 8,800 万年前就与印度/非洲板块分离，独立演化出了一个宛如外星球的生态奇迹！",
+    "note_en": "Madagascar — isolated for ~88 million years, creating a one-of-a-kind biological wonderland!",
+    "note_ja": "マダガスカル！約8,800万年前に大陸から切り離され、独自の進化を遂げた生き物の楽園です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "韩国著名旅游蜜月海岛、以汉拿山、橘子、黑猪肉和「石头爷爷」雕像闻名的是哪一座岛？",
+    "q_en": "Which volcanic South Korean resort island is famous for Hallasan mountain, tangerines, and carved stone grandfather statues?",
+    "q_ja": "漢拏山（ハルラサン）やみかん、石像「トルハルバン」で有名な韓国最大のリゾート島は？",
+    "opts_zh": [
+      "济州岛 (Jeju Island)",
+      "釜山岛",
+      "郁陵岛",
+      "江华岛"
+    ],
+    "opts_en": [
+      "Jeju Island",
+      "Busan Island",
+      "Ulleungdo",
+      "Ganghwa Island"
+    ],
+    "opts_ja": [
+      "済州島（チェジュとう）",
+      "釜山島",
+      "鬱陵島",
+      "江華島"
+    ],
+    "ans": 0,
+    "note_zh": "济州岛！首尔金浦飞往济州岛的航线，竟然常年蝉联「全世界最繁忙的航空客运航线」第 1 名！",
+    "note_en": "Jeju Island! Fun fact: Seoul–Jeju is consistently the #1 busiest airline route on planet Earth!",
+    "note_ja": "済州島！実はソウル〜済州線は世界で最も飛行便数が多い超人気航空路線です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "世界上最狭长（南北长度超过 4,300 公里，平均宽度却只有不到 180 公里）的国家是南美洲的？",
+    "q_en": "Stretching over 4,300 km from north to south while averaging less than 180 km wide, what is the world's skinniest long country?",
+    "q_ja": "南北約4,300kmに対して東西の平均幅はわずか約180km！世界で最も細長い南米の国は？",
+    "opts_zh": [
+      "智利 (Chile)",
+      "秘鲁",
+      "阿根廷",
+      "越南"
+    ],
+    "opts_en": [
+      "Chile",
+      "Peru",
+      "Argentina",
+      "Vietnam"
+    ],
+    "opts_ja": [
+      "チリ",
+      "ペルー",
+      "アルゼンチン",
+      "ベトナム"
+    ],
+    "ans": 0,
+    "note_zh": "智利！从北边地球最干的阿塔卡马沙漠一直延伸到南边冰川遍布的巴塔哥尼亚，还坐拥遥远的复活节岛！",
+    "note_en": "Chile — stretching from the bone-dry Atacama Desert to Patagonian glaciers (plus Easter Island out in the Pacific)!",
+    "note_ja": "チリ！北はアタカマ砂漠、南はパタゴニアの氷河、さらにモアイ像のイースター島もチリ領です。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "连接欧洲大陆（法国）与大不列颠岛（英国）、全长约 50 公里的海底铁路隧道穿越的是哪一条海峡？",
+    "q_en": "The 50 km Channel Tunnel (Eurostar) connecting France and the UK runs deep beneath which body of water?",
+    "q_ja": "フランスとイギリスを高速列車ユーロスターで結ぶ英仏海峡トンネルは、どの海峡の海底を通っている？",
+    "opts_zh": [
+      "英吉利海峡 (多佛尔海峡)",
+      "直布罗陀海峡",
+      "马六甲海峡",
+      "白令海峡"
+    ],
+    "opts_en": [
+      "The English Channel (Strait of Dover)",
+      "Strait of Gibraltar",
+      "Strait of Malacca",
+      "Bering Strait"
+    ],
+    "opts_ja": [
+      "ドーバー海峡（イギリス海峡）",
+      "ジブラルタル海峡",
+      "マラッカ海峡",
+      "ベーリング海峡"
+    ],
+    "ans": 0,
+    "note_zh": "坐欧洲之星（Eurostar）高铁，从伦敦市中心钻过海底只要大约 2 小时 15 分钟就直达巴黎北站！",
+    "note_en": "The English Channel — Eurostar zips passengers from central London to central Paris in ~2 hours 15 minutes!",
+    "note_ja": "ドーバー海峡の海底！ユーロスターを使えばロンドン〜パリ間を約2時間15分で直通移動できます。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "美国面积最小、但名字里居然带有「Island（岛）」的东北部州是哪一个？",
+    "q_en": "Which tiny New England state is the smallest US state by area — even though most of it is actually on the mainland?",
+    "q_ja": "アメリカ50州の中で最も面積が小さい、北東部の州はどれ？",
+    "opts_zh": [
+      "罗得岛州 (Rhode Island)",
+      "特拉华州",
+      "康涅狄格州",
+      "夏威夷州"
+    ],
+    "opts_en": [
+      "Rhode Island",
+      "Delaware",
+      "Connecticut",
+      "Hawaii"
+    ],
+    "opts_ja": [
+      "ロードアイランド州",
+      "デラウェア州",
+      "コネチカット州",
+      "ハワイ州"
+    ],
+    "ans": 0,
+    "note_zh": "罗得岛州（面积仅约 3,144 平方公里）！最大州阿拉斯加竟然足足能装下 400 多个罗得岛州！",
+    "note_en": "Rhode Island! Alaska is so huge you could fit more than 425 Rhode Islands inside it!",
+    "note_ja": "ロードアイランド州！最大のアラスカ州の中にはロードアイランド州が400個以上すっぽり入ります。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "以巨大神秘的石像群「摩艾石像（Moai）」闻名全球的复活节岛（Easter Island）位于哪一个大洋之中？",
+    "q_en": "Remote Easter Island (Rapa Nui), famous for its giant carved Moai stone heads, sits in which ocean?",
+    "q_ja": "巨大な「モアイ像」で世界的に有名な絶海の孤島・イースター島が浮かんでいる大洋は？",
+    "opts_zh": [
+      "太平洋",
+      "大西洋",
+      "印度洋",
+      "南冰洋"
+    ],
+    "opts_en": [
+      "Pacific Ocean",
+      "Atlantic Ocean",
+      "Indian Ocean",
+      "Southern Ocean"
+    ],
+    "opts_ja": [
+      "太平洋",
+      "大西洋",
+      "インド洋",
+      "南極海"
+    ],
+    "ans": 0,
+    "note_zh": "东南太平洋的绝海孤岛（距离智利本土超过 3,500 公里）！而且冷知识：摩艾石像其实并不是只有头，土下面全埋着完整的身体！",
+    "note_en": "The southeastern Pacific Ocean! Fun fact: The Moai aren't just heads — they have full carved torsos buried underground!",
+    "note_ja": "南太平洋！ちなみにモアイ像は顔だけでなく、土の下にちゃんと胴体まで彫られているんですよ！"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "世界上跨度最大的著名火山与地震活跃带、围绕着整个太平洋边缘形成马蹄形并集中了全球 75% 活火山的地区叫什么？",
+    "q_en": "What horseshoe-shaped zone circling the Pacific Ocean contains roughly 75% of all active volcanoes on Earth?",
+    "q_ja": "太平洋をぐるりと囲み、世界の活火山の約75％と大地震の約90％が集中する馬蹄形の地帯は？",
+    "opts_zh": [
+      "环太平洋火山带 (Ring of Fire)",
+      "东非大裂谷",
+      "大西洋中脊",
+      "阿尔卑斯带"
+    ],
+    "opts_en": [
+      "The Ring of Fire",
+      "East African Rift",
+      "Mid-Atlantic Ridge",
+      "Alpine Belt"
+    ],
+    "opts_ja": [
+      "環太平洋造山帯（リング・オブ・ファイア）",
+      "大地溝帯",
+      "大西洋中央海嶺",
+      "アルプス・ヒマラヤ造山帯"
+    ],
+    "ans": 0,
+    "note_zh": "火环（Ring of Fire）！日本、印尼、菲律宾、新西兰、智利、加州与阿拉斯加全都在这条巨环上。",
+    "note_en": "The Pacific Ring of Fire — linking Japan, Indonesia, New Zealand, Chile, California, and Alaska!",
+    "note_ja": "リング・オブ・ファイア（環太平洋火山帯）！日本列島もまさにこの真上に位置しています。"
+  },
+  {
+    "cat": "geo",
+    "q_zh": "著名东南亚古城「吴哥窟（Angkor Wat）」——全世界面积最大的宗教建筑群（还印在该国国旗正中央）位于哪一个国家？",
+    "q_en": "Angkor Wat — the world's largest religious monument, featured right on its nation's flag — is located in which country?",
+    "q_ja": "世界最大の宗教遺跡であり、その国の国旗の中央にも描かれている「アンコール・ワット」がある国は？",
+    "opts_zh": [
+      "柬埔寨 (Cambodia)",
+      "泰国",
+      "缅甸",
+      "老挝"
+    ],
+    "opts_en": [
+      "Cambodia",
+      "Thailand",
+      "Myanmar",
+      "Laos"
+    ],
+    "opts_ja": [
+      "カンボジア",
+      "タイ",
+      "ミャンマー",
+      "ラオス"
+    ],
+    "ans": 0,
+    "note_zh": "柬埔寨暹粒！建于 12 世纪初的高棉帝国时期，清晨日出倒映在莲花池里的剪影美得震撼人心。",
+    "note_en": "Cambodia (Siem Reap) — built in the early 12th century by the Khmer Empire and breathtaking at sunrise!",
+    "note_ja": "カンボジアのシェムリアップ！12世紀クメール王朝の至宝で、朝焼けのシルエットは一生に一度の絶景です。"
   }
 ]
