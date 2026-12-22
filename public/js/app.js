@@ -71,7 +71,10 @@
     color: storeGet('pb_color') || randAv.bg
   };
 
-  let view = 'HOME'; // HOME | SETUP | QUICK_JOIN | ROOM
+  let view = 'HOME'; // HOME | SETUP | QUICK_JOIN | ROOM | SOLO_QUIZ
+  let quizPlayMode = 'multi'; // 'multi' | 'solo'
+  let soloFormat = 'survival'; // 'survival' | 'sprint'
+  let soloState = null;
   let selectedGame = 'quiz_show';
   let setupSettings = {};
   let quickJoinCode = '';
@@ -81,7 +84,7 @@
   let chosenIp = '';
   let qrCache = {};
   let qrCollapsed = false;
-  let statsInfo = { undercover: 72, number_master: 56, word_bomb: 130, wavelength: 60, quiz_show: 78 };
+  let statsInfo = { undercover: 144, number_master: 112, word_bomb: 220, wavelength: 120, quiz_show: 168 };
   let wasDisconnected = false;
   let isDraggingDial = false;
   let prevScores = {};
@@ -265,12 +268,12 @@
       if (tick) tick.innerHTML = isAct ? Ico.get('check', 14) : '';
     });
 
-    const activeGameType = room ? room.gameType : (view === 'SETUP' ? selectedGame : null);
+    const activeGameType = room ? room.gameType : (view === 'SOLO_QUIZ' ? 'quiz_show' : (view === 'SETUP' ? selectedGame : null));
     document.body.classList.toggle('in-subview', Boolean(activeGameType || view === 'QUICK_JOIN'));
 
     if (activeGameType) {
       const g = window.I18N[lang].games[activeGameType];
-      $navCrumbText.textContent = room ? `${room.code} · ${g.name}` : g.name;
+      $navCrumbText.textContent = view === 'SOLO_QUIZ' ? t('soloCrumb') : (room ? `${room.code} · ${g.name}` : g.name);
       $navCrumb.classList.remove('hidden');
       $btnRules.classList.remove('hidden');
     } else {
@@ -329,6 +332,14 @@
 
   $btnHome.addEventListener('click', () => {
     window.SoundFX.click();
+    if (view === 'SOLO_QUIZ' && soloState) {
+      if (soloState.stage !== 'GAME_OVER' && !confirm(t('soloExitConfirm'))) return;
+      clearSoloTimer();
+      soloState = null;
+      view = 'HOME';
+      render();
+      return;
+    }
     if (room) {
       const msg = lang === 'ja' ? '現在のルームを退出してホームに戻りますか？'
         : lang === 'en' ? 'Leave current room and return home?'
@@ -350,7 +361,7 @@
 
   $btnRules.addEventListener('click', () => {
     window.SoundFX.click();
-    const gType = room ? room.gameType : selectedGame;
+    const gType = room ? room.gameType : (view === 'SOLO_QUIZ' ? 'quiz_show' : selectedGame);
     const g = window.I18N[lang].games[gType];
     if (!g) return;
     $modalTitle.innerHTML = `${Ico.get('book', 20)} <span>${esc(g.name)} · ${esc(t('rules'))}</span>`;
@@ -532,6 +543,25 @@
   // LIVE TIMER LOOP
   // ==========================================
   setInterval(() => {
+    // Live timer for Solo Quiz Show
+    if (view === 'SOLO_QUIZ' && soloState && (soloState.stage === 'PREVIEW' || soloState.stage === 'QUESTION') && soloState.phaseEndsAt) {
+      const totalMs = (soloState.phaseDuration || 18) * 1000;
+      const remainMs = Math.max(0, soloState.phaseEndsAt - Date.now());
+      const sec = Math.ceil(remainMs / 1000);
+      const pct = Math.min(100, (remainMs / totalMs) * 100);
+      const fill = document.getElementById('solo-timer-fill');
+      const num = document.getElementById('solo-timer-num');
+      if (fill) {
+        fill.style.width = pct + '%';
+        fill.className = 'timer-fill' + (sec <= 4 ? ' danger' : sec <= 8 ? ' warn' : '');
+      }
+      if (num) num.textContent = sec + 's';
+      if (soloState.stage === 'QUESTION' && sec <= 4 && sec > 0 && sec !== lastBeepSec) {
+        lastBeepSec = sec;
+        window.SoundFX.urgentTick();
+      }
+      return;
+    }
     if (!room || room.phase !== 'PLAYING' || !room.gameState) return;
     const gs = room.gameState;
     const now = Date.now() + serverOffset;
@@ -600,6 +630,7 @@
     if (view === 'HOME') renderHome();
     else if (view === 'SETUP') renderSetup();
     else if (view === 'QUICK_JOIN') renderQuickJoin();
+    else if (view === 'SOLO_QUIZ') renderSoloQuiz();
     else if (view === 'ROOM' && room) {
       if (room.phase === 'LOBBY') renderLobby();
       else if (room.gameType === 'undercover') renderUndercover();
@@ -650,6 +681,7 @@
                 <div class="tag-row">
                   ${g.tags.map((tg, i) => `<span class="pill pill-static ${i === 0 ? 'pill-yellow' : i === 2 ? 'pill-mint' : ''}">${esc(tg)}</span>`).join('')}
                   <span class="pill pill-static pill-sky">${esc(countBadge)}</span>
+                  ${gKey === 'quiz_show' ? `<span class="pill pill-static pill-pink">${Ico.get('user', 12)} ${esc(t('soloBadge'))}</span>` : ''}
                 </div>
               </div>
             </button>`;
@@ -1028,18 +1060,53 @@
   }
 
   // ==========================================
-  // VIEW 3: GAME SETUP
+  // VIEW 3: GAME SETUP (Supports Solo Mode for Quiz Show!)
   // ==========================================
+  function getSoloBest(fmt) {
+    return Number(storeGet(fmt === 'sprint' ? 'pb_solo_best_sprint' : 'pb_solo_best_survival') || 0);
+  }
+  function getSoloBestStreak() {
+    return Number(storeGet('pb_solo_best_streak') || 0);
+  }
+
   function renderSetup() {
     const g = window.I18N[lang].games[selectedGame];
-    $app.innerHTML = `
-      <div class="setup-banner">${window.GameCovers.render(selectedGame)}</div>
-      <h1 class="sheet-title">${esc(g.name)} <span style="font-size:15px;font-weight:700;color:#64748B;">${esc(g.subTitle)}</span></h1>
-      <p class="sheet-sub" style="margin-bottom:10px;">${esc(g.short)}</p>
-      <div class="tag-row" style="margin-bottom:16px;">
-        ${g.tags.map((tg, i) => `<span class="pill pill-static ${i === 0 ? 'pill-yellow' : ''}">${esc(tg)}</span>`).join('')}
+    const isQuiz = selectedGame === 'quiz_show';
+    const isSolo = isQuiz && quizPlayMode === 'solo';
+
+    const soloControlsHtml = isSolo ? `
+      <div class="section-label">${esc(t('soloFormatLabel'))}</div>
+      <div class="mode-grid">
+        <button type="button" class="mode-card ${soloFormat === 'survival' ? 'active-mint' : ''}" data-solo-fmt="survival">
+          ${soloFormat === 'survival' ? `<span class="mode-check">${Ico.get('check', 13)}</span>` : ''}
+          <span class="mode-icon" style="color:#EF4444;">${Ico.get('heart', 17)}</span>
+          <span class="mode-title">${esc(t('soloSurvival'))}</span>
+          <span class="mode-sub">${esc(t('soloSurvivalSub'))}</span>
+        </button>
+        <button type="button" class="mode-card ${soloFormat === 'sprint' ? 'active' : ''}" data-solo-fmt="sprint">
+          ${soloFormat === 'sprint' ? `<span class="mode-check">${Ico.get('check', 13)}</span>` : ''}
+          <span class="mode-icon" style="color:#E54D2E;">${Ico.get('bolt', 17)}</span>
+          <span class="mode-title">${esc(t('soloSprint'))}</span>
+          <span class="mode-sub">${esc(t('soloSprintSub'))}</span>
+        </button>
       </div>
 
+      <div class="solo-records-bar">
+        <div class="solo-stat-card">
+          <div class="solo-stat-label">🏆 ${esc(t('soloBestScore'))}</div>
+          <div class="solo-stat-val">${formatNum(getSoloBest(soloFormat))}</div>
+        </div>
+        <div class="solo-stat-card">
+          <div class="solo-stat-label">🔥 ${esc(t('soloBestStreak'))}</div>
+          <div class="solo-stat-val">${getSoloBestStreak()}</div>
+        </div>
+      </div>
+
+      ${renderQuizSoloTopicAndTimer(setupSettings)}
+
+      <div class="divider"></div>
+      <button id="btn-start-solo" class="btn btn-primary btn-full">${Ico.get('play', 18)} ${esc(t('soloStartBtn'))}</button>
+    ` : `
       ${renderSettingsControls(selectedGame, setupSettings, true)}
 
       <div class="divider"></div>
@@ -1056,13 +1123,69 @@
       </div>
     `;
 
-    bindProfileEvents();
+    $app.innerHTML = `
+      <div class="setup-banner">${window.GameCovers.render(selectedGame)}</div>
+      <h1 class="sheet-title">${esc(g.name)} <span style="font-size:15px;font-weight:700;color:#64748B;">${esc(g.subTitle)}</span></h1>
+      <p class="sheet-sub" style="margin-bottom:10px;">${esc(g.short)}</p>
+      <div class="tag-row" style="margin-bottom:14px;">
+        ${g.tags.map((tg, i) => `<span class="pill pill-static ${i === 0 ? 'pill-yellow' : ''}">${esc(tg)}</span>`).join('')}
+        ${isQuiz ? `<span class="pill pill-static pill-pink">${Ico.get('user', 12)} ${esc(t('soloBadge'))}</span>` : ''}
+      </div>
+
+      ${isQuiz ? `
+        <div class="section-label" style="margin-top:6px;">${esc(t('playStyleLabel'))}</div>
+        <div class="mode-grid" style="margin-bottom:6px;">
+          <button type="button" class="mode-card ${quizPlayMode === 'multi' ? 'active' : ''}" data-quiz-play="multi">
+            ${quizPlayMode === 'multi' ? `<span class="mode-check">${Ico.get('check', 13)}</span>` : ''}
+            <span class="mode-icon">${Ico.get('users', 18)}</span>
+            <span class="mode-title">${esc(t('modeMultiTitle'))}</span>
+            <span class="mode-sub">${esc(t('modeMultiSub'))}</span>
+          </button>
+          <button type="button" class="mode-card ${quizPlayMode === 'solo' ? 'active-mint' : ''}" data-quiz-play="solo">
+            ${quizPlayMode === 'solo' ? `<span class="mode-check">${Ico.get('check', 13)}</span>` : ''}
+            <span class="mode-icon">${Ico.get('user', 18)}</span>
+            <span class="mode-title">${esc(t('modeSoloTitle'))}</span>
+            <span class="mode-sub">${esc(t('modeSoloSub'))}</span>
+          </button>
+        </div>
+      ` : ''}
+
+      ${soloControlsHtml}
+    `;
+
+    $app.querySelectorAll('[data-quiz-play]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.SoundFX.click();
+        quizPlayMode = btn.dataset.quizPlay;
+        render();
+      });
+    });
+
+    $app.querySelectorAll('[data-solo-fmt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.SoundFX.click();
+        soloFormat = btn.dataset.soloFmt;
+        render();
+      });
+    });
+
     bindSettingsEvents((k, v) => {
       setupSettings[k] = v;
       render();
     }, setupSettings);
 
-    document.getElementById('btn-create-room').addEventListener('click', () => {
+    if (isSolo) {
+      document.getElementById('btn-start-solo')?.addEventListener('click', () => {
+        applyLang(lang, true);
+        window.SoundFX.pop();
+        startSoloQuiz();
+      });
+      return;
+    }
+
+    bindProfileEvents();
+
+    document.getElementById('btn-create-room')?.addEventListener('click', () => {
       applyLang(lang, true);
       const defHost = lang === 'ja' ? 'ホスト' : lang === 'zh' ? '房主' : 'Host';
       const name = (profile.name || '').trim() || defHost;
@@ -1081,24 +1204,56 @@
     });
 
     const codeInput = document.getElementById('setup-join-code');
-    codeInput.addEventListener('input', (e) => {
-      drafts.joinCode = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
-      e.target.value = drafts.joinCode;
-    });
-    document.getElementById('setup-join-btn').addEventListener('click', () => {
-      const code = (codeInput.value || '').trim().toUpperCase();
-      if (code.length < 4) return toast(t('errNotFound'));
-      const defP = lang === 'ja' ? 'プレイヤー' : lang === 'zh' ? '玩家' : 'Player';
-      const name = (profile.name || '').trim() || (defP + Math.floor(10 + Math.random() * 89));
-      profile.name = name;
-      saveProfile();
-      socket.emit('join_room', { code, playerId, name, avatar: profile.avatar, color: profile.color, lang }, (res) => {
-        if (!res || !res.ok) {
-          window.SoundFX.error();
-          toast(res?.error === 'GAME_IN_PROGRESS' ? t('errInProgress') : res?.error === 'ROOM_FULL' ? t('errFull') : t('errNotFound'));
-        }
+    if (codeInput) {
+      codeInput.addEventListener('input', (e) => {
+        drafts.joinCode = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+        e.target.value = drafts.joinCode;
       });
-    });
+      document.getElementById('setup-join-btn')?.addEventListener('click', () => {
+        const code = (codeInput.value || '').trim().toUpperCase();
+        if (code.length < 4) return toast(t('errNotFound'));
+        const defP = lang === 'ja' ? 'プレイヤー' : lang === 'zh' ? '玩家' : 'Player';
+        const name = (profile.name || '').trim() || (defP + Math.floor(10 + Math.random() * 89));
+        profile.name = name;
+        saveProfile();
+        socket.emit('join_room', { code, playerId, name, avatar: profile.avatar, color: profile.color, lang }, (res) => {
+          if (!res || !res.ok) {
+            window.SoundFX.error();
+            toast(res?.error === 'GAME_IN_PROGRESS' ? t('errInProgress') : res?.error === 'ROOM_FULL' ? t('errFull') : t('errNotFound'));
+          }
+        });
+      });
+    }
+  }
+
+  function renderQuizSoloTopicAndTimer(settings) {
+    const selCats = Array.isArray(settings.categories) ? settings.categories : ['all'];
+    const isAll = selCats.includes('all') || selCats.length === 0;
+    const qCats = [
+      ['all', t('catAll')],
+      ['anime', t('qsCatAnime')],
+      ['games', t('qsCatGames')],
+      ['movies', t('qsCatMovies')],
+      ['celebs', t('qsCatCelebs')],
+      ['music', t('qsCatMusic')],
+      ['geo', t('qsCatGeo')]
+    ];
+    return `
+      <div class="section-label">${esc(t('qsCategories'))}</div>
+      <div class="option-pills">
+        ${qCats.map(([val, lbl]) => {
+          const active = val === 'all' ? isAll : (!isAll && selCats.includes(val));
+          return `<button type="button" class="opt-pill ${active ? 'active' : ''}" data-qs-cat="${val}">${esc(lbl)}</button>`;
+        }).join('')}
+      </div>
+
+      <div class="section-label">${esc(t('qsAnswerTime'))}</div>
+      <div class="option-pills">
+        ${[12, 18, 25].map(v => `
+          <button type="button" class="opt-pill ${Number(settings.answerTime || 18) === v ? 'active' : ''}" data-set-key="answerTime" data-set-val="${v}" data-set-type="num">${v}s</button>
+        `).join('')}
+      </div>
+    `;
   }
 
   // ==========================================
@@ -2776,6 +2931,455 @@
     bindReactionButtons();
     document.getElementById('btn-again')?.addEventListener('click', () => { window.SoundFX.pop(); socket.emit('start_game'); });
     document.getElementById('btn-to-lobby')?.addEventListener('click', () => { window.SoundFX.click(); socket.emit('back_to_lobby'); });
+  }
+
+
+  // ==========================================
+  // QUIZ SHOW SOLO MODE ENGINE & VIEW
+  // ==========================================
+  function clearSoloTimer() {
+    if (soloState && soloState.timer) {
+      clearTimeout(soloState.timer);
+      soloState.timer = null;
+    }
+  }
+
+  async function startSoloQuiz() {
+    clearSoloTimer();
+    const cats = Array.isArray(setupSettings.categories) && setupSettings.categories.length ? setupSettings.categories : ['all'];
+    const limit = soloFormat === 'sprint' ? 10 : 999;
+    const url = `/api/quiz/solo?categories=${encodeURIComponent(cats.join(','))}&limit=${limit}`;
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Failed to load questions');
+      const data = await res.json();
+      if (!data.questions || !data.questions.length) throw new Error('Empty pool');
+
+      soloState = {
+        format: soloFormat,
+        answerTime: Number(setupSettings.answerTime) || 18,
+        questions: data.questions,
+        index: -1,
+        stage: 'PREVIEW', // PREVIEW | QUESTION | REVEAL | GAME_OVER
+        score: 0,
+        prevScore: 0,
+        hearts: 3,
+        maxHearts: 3,
+        streak: 0,
+        maxStreak: 0,
+        correctCount: 0,
+        doubleCardsLeft: 1,
+        doubleActive: false,
+        isFinalDouble: false,
+        myAnswer: null,
+        lastResult: null,
+        history: [], // 'hit' | 'streak' | 'miss'
+        clearedAll: false,
+        isNewRecord: false,
+        phaseDuration: 4,
+        phaseEndsAt: 0,
+        questionStartedAt: 0,
+        timer: null
+      };
+      view = 'SOLO_QUIZ';
+      nextSoloQuestion();
+    } catch (err) {
+      window.SoundFX.error();
+      toast('Error loading quiz pool');
+    }
+  }
+
+  function nextSoloQuestion() {
+    clearSoloTimer();
+    if (!soloState) return;
+    soloState.index += 1;
+
+    if (soloState.index >= soloState.questions.length) {
+      soloState.clearedAll = true;
+      finishSoloQuiz();
+      return;
+    }
+
+    soloState.doubleActive = false;
+    soloState.myAnswer = null;
+    soloState.lastResult = null;
+    soloState.isFinalDouble = (soloState.format === 'sprint' && soloState.index === soloState.questions.length - 1);
+
+    // Show category preview if player has a boost card or it's the final double round
+    if (soloState.doubleCardsLeft > 0 || soloState.isFinalDouble) {
+      soloState.stage = 'PREVIEW';
+      soloState.phaseDuration = 4;
+      soloState.phaseEndsAt = Date.now() + 4000;
+      window.SoundFX.pop();
+      render();
+      soloState.timer = setTimeout(() => beginSoloQuestion(), 4100);
+    } else {
+      beginSoloQuestion();
+    }
+  }
+
+  function beginSoloQuestion() {
+    clearSoloTimer();
+    if (!soloState) return;
+    soloState.stage = 'QUESTION';
+    soloState.phaseDuration = soloState.answerTime;
+    soloState.questionStartedAt = Date.now();
+    soloState.phaseEndsAt = soloState.questionStartedAt + soloState.answerTime * 1000;
+    lastBeepSec = -1;
+    window.SoundFX.pop();
+    render();
+    soloState.timer = setTimeout(() => submitSoloAnswer(null), soloState.answerTime * 1000 + 150);
+  }
+
+  function submitSoloAnswer(optIdx) {
+    clearSoloTimer();
+    if (!soloState || soloState.stage !== 'QUESTION') return;
+
+    const q = soloState.questions[soloState.index];
+    const correct = optIdx !== null && optIdx === q.correctIdx;
+    soloState.myAnswer = optIdx;
+    soloState.prevScore = soloState.score;
+
+    let pts = 0;
+    let speedBonus = 0;
+    let boostRecharged = false;
+
+    if (correct) {
+      soloState.correctCount += 1;
+      soloState.streak += 1;
+      if (soloState.streak > soloState.maxStreak) soloState.maxStreak = soloState.streak;
+
+      const totalMs = soloState.answerTime * 1000;
+      const elapsed = Math.max(0, Date.now() - soloState.questionStartedAt);
+      const remainRatio = Math.max(0, Math.min(1, 1 - elapsed / totalMs));
+      speedBonus = Math.round(remainRatio * 50);
+      const streakBonus = soloState.streak >= 2 ? Math.min(soloState.streak - 1, 3) * 25 : 0;
+      pts = 100 + speedBonus + streakBonus;
+      if (soloState.doubleActive) pts *= 2;
+      if (soloState.isFinalDouble) pts *= 2;
+
+      soloState.score += pts;
+      soloState.history.push(soloState.doubleActive || soloState.streak >= 3 ? 'streak' : 'hit');
+
+      // In survival mode, every 5-streak earns +1 bonus x2 card!
+      if (soloState.format === 'survival' && soloState.streak > 0 && soloState.streak % 5 === 0) {
+        soloState.doubleCardsLeft += 1;
+        boostRecharged = true;
+      }
+
+      window.SoundFX.success();
+      window.FX.edgeFlash('success');
+      if (soloState.streak >= 3 || soloState.doubleActive || boostRecharged) window.FX.miniPop();
+    } else {
+      soloState.streak = 0;
+      soloState.history.push('miss');
+      if (soloState.format === 'survival') {
+        soloState.hearts = Math.max(0, soloState.hearts - 1);
+      }
+      window.SoundFX.error();
+      window.FX.edgeFlash('danger');
+      window.FX.shakeSheet();
+    }
+
+    soloState.lastResult = {
+      correct,
+      timedOut: optIdx === null,
+      pts,
+      speedBonus,
+      streak: soloState.streak,
+      usedDouble: soloState.doubleActive,
+      boostRecharged
+    };
+    soloState.stage = 'REVEAL';
+    soloState.phaseEndsAt = 0;
+    render();
+    window.FX.animateCounters($app);
+  }
+
+  function finishSoloQuiz() {
+    clearSoloTimer();
+    if (!soloState) return;
+    soloState.stage = 'GAME_OVER';
+    soloState.phaseEndsAt = 0;
+
+    const bestKey = soloState.format === 'sprint' ? 'pb_solo_best_sprint' : 'pb_solo_best_survival';
+    const prevBest = Number(storeGet(bestKey) || 0);
+    if (soloState.score > prevBest) {
+      storeSet(bestKey, String(soloState.score));
+      soloState.isNewRecord = true;
+    }
+    const prevBestStreak = Number(storeGet('pb_solo_best_streak') || 0);
+    if (soloState.maxStreak > prevBestStreak) {
+      storeSet('pb_solo_best_streak', String(soloState.maxStreak));
+    }
+
+    window.SoundFX.fanfare();
+    if (soloState.isNewRecord || soloState.clearedAll || soloState.correctCount >= 7) {
+      window.FX.confetti(100);
+    }
+    render();
+  }
+
+  function renderSoloHearts(hearts, maxHearts = 3) {
+    let html = '<span class="hearts-row">';
+    for (let i = 0; i < maxHearts; i++) {
+      html += `<span class="heart-pip ${i >= hearts ? 'lost' : ''}">${Ico.get('heart', 15)}</span>`;
+    }
+    html += '</span>';
+    return html;
+  }
+
+  function getSoloRank(score, accuracy, format) {
+    if (format === 'sprint') {
+      if (score >= 1650 || accuracy >= 95) return { letter: 'S+', cls: 'tier-s' };
+      if (score >= 1200 || accuracy >= 80) return { letter: 'S', cls: 'tier-s' };
+      if (score >= 850 || accuracy >= 65) return { letter: 'A', cls: 'tier-a' };
+      if (score >= 500 || accuracy >= 45) return { letter: 'B', cls: 'tier-b' };
+      return { letter: 'C', cls: 'tier-c' };
+    }
+    if (score >= 2800) return { letter: 'S+', cls: 'tier-s' };
+    if (score >= 1800) return { letter: 'S', cls: 'tier-s' };
+    if (score >= 1000) return { letter: 'A', cls: 'tier-a' };
+    if (score >= 500) return { letter: 'B', cls: 'tier-b' };
+    return { letter: 'C', cls: 'tier-c' };
+  }
+
+  function renderSoloQuiz() {
+    const s = soloState;
+    if (!s) { view = 'HOME'; render(); return; }
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const q = s.questions[s.index];
+    const [catIcon, catLabel] = q ? quizCatMeta(q.cat) : ['🧠', ''];
+    const qCounterText = s.format === 'sprint'
+      ? t('roundOf')(s.index + 1, s.questions.length)
+      : `#${s.index + 1}`;
+
+    if (s.stage === 'PREVIEW') {
+      $app.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="pill pill-static pill-yellow">${esc(qCounterText)}</span>
+            ${s.format === 'survival' ? renderSoloHearts(s.hearts, s.maxHearts) : ''}
+          </div>
+          <span class="pill pill-static pill-mint" style="font-family:var(--font-display);">${formatNum(s.score)} pts</span>
+        </div>
+
+        <div class="timer-bar-wrap">
+          <div class="timer-track"><div id="solo-timer-fill" class="timer-fill" style="width:100%;"></div></div>
+          <div id="solo-timer-num" class="timer-num">${s.phaseDuration}s</div>
+        </div>
+
+        <div class="qs-cat-hero ${s.isFinalDouble ? 'final-round' : ''}">
+          ${s.isFinalDouble ? `<div class="pill pill-static pill-red" style="margin-bottom:10px;font-size:13px;">${esc(t('qsFinalBanner'))}</div>` : ''}
+          <div class="qs-cat-icon">${catIcon}</div>
+          <div class="qs-cat-name">${esc(catLabel)}</div>
+        </div>
+
+        ${s.doubleActive ? `
+          <div class="double-card-btn activated">${esc(t('qsDoubleActivated'))}</div>
+        ` : s.doubleCardsLeft > 0 ? `
+          <button id="solo-use-double" class="double-card-btn">${esc(t('soloDoubleLeft')(s.doubleCardsLeft))}</button>
+        ` : `
+          <div style="text-align:center;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:12px;">
+            ${esc(s.format === 'survival' ? t('soloDoubleNone') : t('soloDoubleNoneSprint'))}
+          </div>
+        `}
+
+        <button id="solo-skip-preview" class="btn btn-sm btn-yellow btn-full">${esc(t('qsSkipPreview'))}</button>
+      `;
+
+      document.getElementById('solo-use-double')?.addEventListener('click', () => {
+        if (s.doubleCardsLeft <= 0 || s.doubleActive) return;
+        s.doubleCardsLeft -= 1;
+        s.doubleActive = true;
+        window.SoundFX.fanfare();
+        render();
+      });
+      document.getElementById('solo-skip-preview')?.addEventListener('click', () => {
+        window.SoundFX.click();
+        beginSoloQuestion();
+      });
+      return;
+    }
+
+    if (s.stage === 'QUESTION') {
+      const qText = q[`q_${lang}`] || q.q_en;
+      const opts = q[`opts_${lang}`] || q.opts_en;
+
+      $app.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="pill pill-static pill-yellow">${esc(qCounterText)}</span>
+            <span class="pill pill-static pill-mint">${esc(catLabel)}</span>
+            ${s.format === 'survival' ? renderSoloHearts(s.hearts, s.maxHearts) : ''}
+            ${s.isFinalDouble ? `<span class="pill pill-static pill-red">×2 FINAL</span>` : ''}
+            ${s.doubleActive ? `<span class="pill pill-static pill-pink">⚡ ×2 ON</span>` : ''}
+            ${s.streak >= 2 ? `<span class="streak-badge">🔥 ${s.streak}</span>` : ''}
+          </div>
+          <span class="pill pill-static pill-sky" style="font-family:var(--font-display);">${formatNum(s.score)} pts</span>
+        </div>
+
+        <div class="timer-bar-wrap">
+          <div class="timer-track"><div id="solo-timer-fill" class="timer-fill" style="width:100%;"></div></div>
+          <div id="solo-timer-num" class="timer-num">${s.phaseDuration}s</div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-text" style="margin:2px 0;">${esc(qText)}</div>
+        </div>
+
+        <div class="qs-options-grid">
+          ${opts.map((optText, i) => `
+            <button type="button" class="qs-opt-btn opt-${i}" data-solo-opt="${i}">
+              <span class="qs-letter">${LETTERS[i]}</span>
+              <span>${esc(optText)}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      $app.querySelectorAll('[data-solo-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          submitSoloAnswer(Number(btn.dataset.soloOpt));
+        });
+      });
+      return;
+    }
+
+    if (s.stage === 'REVEAL') {
+      const r = s.lastResult;
+      const qText = q[`q_${lang}`] || q.q_en;
+      const opts = q[`opts_${lang}`] || q.opts_en;
+      const note = q[`note_${lang}`] || q.note_en;
+      const isRunEnded = (s.format === 'survival' && s.hearts <= 0) || (s.index >= s.questions.length - 1);
+
+      $app.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="pill pill-static pill-yellow">${esc(qCounterText)}</span>
+            ${s.format === 'survival' ? renderSoloHearts(s.hearts, s.maxHearts) : ''}
+            <span class="pill pill-static ${r.correct ? 'pill-mint' : 'pill-pink'}">
+              ${esc(r.correct ? t('qsCorrectNote') : (r.timedOut ? t('soloNoTime') : t('qsWrongNote')))}
+            </span>
+          </div>
+          <div style="text-align:right;">
+            <span style="font-family:var(--font-display);font-size:20px;font-weight:700;" data-count-from="${s.prevScore}" data-count-to="${s.score}">${s.score}</span>
+            <span style="font-size:12px;font-weight:800;color:var(--muted);"> pts</span>
+            ${r.pts > 0 ? `<span style="font-size:13px;font-weight:900;color:#16A34A;margin-left:4px;">+${r.pts}</span>` : ''}
+          </div>
+        </div>
+
+        <div class="tag-row" style="margin-top:0;margin-bottom:10px;">
+          ${r.correct && r.speedBonus >= 15 ? `<span class="mini-badge sky">${esc(t('qsSpeedBonus')(r.speedBonus))}</span>` : ''}
+          ${r.streak >= 2 ? `<span class="mini-badge gold">${esc(t('qsStreakBonus')(r.streak))}</span>` : ''}
+          ${r.usedDouble ? `<span class="mini-badge pink">⚡ ×2</span>` : ''}
+          ${!r.correct && s.format === 'survival' ? `<span class="mini-badge pink">${esc(t('soloHeartLost'))}</span>` : ''}
+        </div>
+
+        ${r.boostRecharged ? `
+          <div class="question-card" style="padding:10px 14px;background:var(--mint-soft);font-size:13.5px;font-weight:900;margin-bottom:10px;">
+            ${esc(t('soloBoostRecharged'))}
+          </div>
+        ` : ''}
+
+        <div style="font-size:15.5px;font-weight:800;margin-bottom:10px;">${esc(qText)}</div>
+
+        <div class="qs-options-grid">
+          ${opts.map((optText, i) => {
+            const isCorrect = i === q.correctIdx;
+            const isMyWrong = s.myAnswer === i && !isCorrect;
+            return `
+              <div class="qs-opt-btn opt-${i} ${isCorrect ? 'correct' : isMyWrong ? 'wrong-pick' : 'dimmed'}" style="cursor:default;">
+                <span class="qs-letter">${isCorrect ? '✓' : LETTERS[i]}</span>
+                <span>${esc(optText)}</span>
+              </div>`;
+          }).join('')}
+        </div>
+
+        <div class="fact-box" style="margin-bottom:16px;">💡 ${esc(note)}</div>
+
+        <button id="solo-next" class="btn btn-primary btn-full">
+          ${isRunEnded ? '🏆 ' + esc(t('viewFinal')) : esc(t('nextQuestion')) + ' →'}
+        </button>
+      `;
+
+      document.getElementById('solo-next')?.addEventListener('click', () => {
+        window.SoundFX.click();
+        if (isRunEnded) {
+          if (s.index >= s.questions.length - 1 && (s.format !== 'survival' || s.hearts > 0)) {
+            s.clearedAll = (s.format === 'survival');
+          }
+          finishSoloQuiz();
+        } else {
+          nextSoloQuestion();
+        }
+      });
+      return;
+    }
+
+    // GAME_OVER
+    const answeredTotal = s.history.length;
+    const accuracy = answeredTotal > 0 ? Math.round((s.correctCount / answeredTotal) * 100) : 0;
+    const rank = getSoloRank(s.score, accuracy, s.format);
+    const emojiBlocks = s.history.map(h => h === 'streak' ? '🔥' : h === 'hit' ? '🟩' : '🟥').join('');
+    const bestScore = getSoloBest(s.format);
+
+    $app.innerHTML = `
+      <div class="solo-rank-hero">
+        <div class="solo-rank-badge ${rank.cls}">${rank.letter}</div>
+        <h2 style="margin:4px 0 4px;font-family:var(--font-display);font-size:24px;">
+          ${esc(s.clearedAll ? t('soloClearedTitle') : t('soloGameOverTitle'))}
+        </h2>
+        <div style="font-family:var(--font-display);font-size:40px;font-weight:700;line-height:1.1;">${formatNum(s.score)} <span style="font-size:16px;">pts</span></div>
+        ${s.isNewRecord ? `<div style="margin-top:8px;"><span class="pill pill-static pill-red">${esc(t('soloNewRecord'))}</span></div>` : `<div style="margin-top:6px;font-size:12.5px;font-weight:800;opacity:0.75;">🏆 ${esc(t('soloBestScore'))}: ${formatNum(bestScore)}</div>`}
+      </div>
+
+      <div class="solo-summary-grid">
+        <div class="solo-stat-card">
+          <div class="solo-stat-label">${esc(t('soloAnswered'))}</div>
+          <div class="solo-stat-val">${s.correctCount}/${answeredTotal}</div>
+        </div>
+        <div class="solo-stat-card">
+          <div class="solo-stat-label">${esc(t('soloAccuracy'))}</div>
+          <div class="solo-stat-val">${accuracy}%</div>
+        </div>
+        <div class="solo-stat-card">
+          <div class="solo-stat-label">${esc(t('soloMaxStreak'))}</div>
+          <div class="solo-stat-val">🔥 ${s.maxStreak}</div>
+        </div>
+      </div>
+
+      ${emojiBlocks ? `<div class="solo-emoji-grid">${emojiBlocks}</div>` : ''}
+
+      <button id="solo-share" class="btn btn-mint btn-full" style="margin-bottom:10px;">
+        ${Ico.get('share', 17)} ${esc(t('soloShareBtn'))}
+      </button>
+
+      <div class="btn-row">
+        <button id="solo-again" class="btn btn-primary">${Ico.get('refresh', 17)} ${esc(t('soloPlayAgain'))}</button>
+        <button id="solo-setup" class="btn btn-yellow">${esc(t('soloChangeSetup'))}</button>
+      </div>
+    `;
+
+    document.getElementById('solo-share')?.addEventListener('click', () => {
+      window.SoundFX.pop();
+      const modeName = s.format === 'sprint' ? t('soloSprint') : t('soloSurvival');
+      const shareText = `🎲 Party Box · ${t('games').quiz_show.name} (${modeName})\n🏆 ${s.score} pts [${rank.letter}] | ${s.correctCount}/${answeredTotal} (${accuracy}%) | 🔥${s.maxStreak}\n${emojiBlocks}\n${location.origin}`;
+      navigator.clipboard?.writeText(shareText).then(() => toast(t('soloShareCopied'))).catch(() => toast(shareText));
+    });
+    document.getElementById('solo-again')?.addEventListener('click', () => {
+      window.SoundFX.pop();
+      startSoloQuiz();
+    });
+    document.getElementById('solo-setup')?.addEventListener('click', () => {
+      window.SoundFX.click();
+      soloState = null;
+      selectedGame = 'quiz_show';
+      quizPlayMode = 'solo';
+      view = 'SETUP';
+      render();
+    });
   }
 
   // ==========================================

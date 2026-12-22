@@ -1,7 +1,7 @@
 {
   "name": "party-box",
-  "version": "4.0.0",
-  "description": "破冰桌游 Party Box v4 - 5合1高颜值桌面App级中英日三语聚会游戏",
+  "version": "5.0.0",
+  "description": "破冰桌游 Party Box v5 - 764组超级三语题库 + 智力积分赛单人模式",
   "main": "server.js",
   "engines": {
     "node": ">=18.0.0"

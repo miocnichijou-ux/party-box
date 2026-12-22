@@ -59,7 +59,7 @@ function getLanIps() {
 app.get('/health', (req, res) => {
   res.json({
     ok: true,
-    version: '4.0.0',
+    version: '5.0.0',
     uptime: Math.floor(process.uptime()),
     activeRooms: rooms.size
   });
@@ -102,6 +102,36 @@ app.get('/api/covers', (req, res) => {
     }
   }
   res.json(result);
+});
+
+
+app.get('/api/quiz/solo', (req, res) => {
+  const rawCats = String(req.query.categories || 'all')
+    .split(',')
+    .map(s => s.trim())
+    .filter(Boolean);
+
+  let pool = DATA.quiz_show;
+  if (!rawCats.includes('all') && rawCats.length > 0) {
+    const filtered = pool.filter(q => rawCats.includes(q.cat));
+    if (filtered.length) pool = filtered;
+  }
+
+  const limit = Math.min(pool.length, Math.max(1, Number(req.query.limit) || pool.length));
+  const picked = shuffle(pool).slice(0, limit).map(raw => {
+    const perm = shuffle([0, 1, 2, 3]);
+    return {
+      cat: raw.cat,
+      q_zh: raw.q_zh, q_en: raw.q_en, q_ja: raw.q_ja,
+      opts_zh: perm.map(i => raw.opts_zh[i]),
+      opts_en: perm.map(i => raw.opts_en[i]),
+      opts_ja: perm.map(i => raw.opts_ja[i]),
+      correctIdx: perm.indexOf(raw.ans),
+      note_zh: raw.note_zh, note_en: raw.note_en, note_ja: raw.note_ja
+    };
+  });
+
+  res.json({ totalPool: pool.length, questions: picked });
 });
 
 app.get('/api/stats', (req, res) => {
@@ -1608,7 +1638,7 @@ server.listen(PORT, '0.0.0.0', () => {
   const ips = getLanIps();
   const wb = DATA.word_bomb;
   console.log('\n=============================================================');
-  console.log('  🎲 Party Box v4 破冰桌游 (5合1 中/英/日三语云端版) 已启动!');
+  console.log('  🎲 Party Box v5 破冰桌游 (5合1 中/英/日三语云端版) 已启动!');
   console.log('=============================================================');
   console.log(`  Port: ${PORT}  |  Health: /health`);
   console.log(`  本机访问 / Local:   http://localhost:${PORT}`);
