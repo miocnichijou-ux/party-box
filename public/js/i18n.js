@@ -105,7 +105,7 @@ window.I18N = {
       quiz_show: {
         name: '智力积分赛',
         subTitle: 'Quiz Show · クイズ王決定戦',
-        short: '动漫、游戏、影视、名人、音乐、地理、脑筋急转弯、古诗词 8 大题库！含英雄技能、单人挑战与翻倍卡博弈！',
+        short: '动漫、游戏、影视、名人、音乐、地理、反常识冷知识、历史名著、古诗词 9 大题库！含英雄技能、单人挑战与翻倍卡博弈！',
         tags: ['2 到 10 人', '8 到 12 分钟', '知识竞速'],
         rulesHtml: `
           <p><strong>高燃个人积分竞速赛：</strong>四选一秒抢答题，手速、连击与策略一样重要！</p>
@@ -276,7 +276,8 @@ window.I18N = {
     qsCatCelebs: '🌟 名人',
     qsCatMusic: '🎵 音乐',
     qsCatGeo: '🌍 地理',
-    qsCatRiddles: '🧠 脑筋急转弯',
+    qsCatTrivia: '🔬 反常识冷知识',
+    qsCatHistory: '⚔️ 历史名著',
     qsCatPoetry: '📜 古诗词',
     qsAnswerTime: '每题限时',
     qsDoubleCard: '×2 翻倍卡',
@@ -691,7 +692,8 @@ window.I18N = {
     qsCatCelebs: '🌟 Celebs',
     qsCatMusic: '🎵 Music',
     qsCatGeo: '🌍 Geography',
-    qsCatRiddles: '🧠 Riddles (ZH)',
+    qsCatTrivia: '🔬 Wild Trivia',
+    qsCatHistory: '⚔️ History & Classics (ZH)',
     qsCatPoetry: '📜 Classical Poetry (ZH)',
     qsAnswerTime: 'Time per Q',
     qsDoubleCard: '×2 Boost Card',
@@ -1106,7 +1108,8 @@ window.I18N = {
     qsCatCelebs: '🌟 著名人',
     qsCatMusic: '🎵 音楽',
     qsCatGeo: '🌍 地理',
-    qsCatRiddles: '🧠 なぞなぞ (中国語)',
+    qsCatTrivia: '🔬 意外な豆知識',
+    qsCatHistory: '⚔️ 中国歴史・名著 (中国語)',
     qsCatPoetry: '📜 漢詩・古詩詞 (中国語)',
     qsAnswerTime: '1問の制限時間',
     qsDoubleCard: '×2 ブーストカード',

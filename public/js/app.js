@@ -61,7 +61,7 @@
     if (isExplicit) storeSet('pb_lang_explicit', '1');
     document.documentElement.lang = lang === 'ja' ? 'ja' : lang === 'en' ? 'en' : 'zh-CN';
     if (lang !== 'zh' && Array.isArray(setupSettings?.categories)) {
-      const cleaned = setupSettings.categories.filter(c => c !== 'riddles' && c !== 'poetry');
+      const cleaned = setupSettings.categories.filter(c => c !== 'history' && c !== 'poetry');
       setupSettings.categories = cleaned.length ? cleaned : ['all'];
     }
     if (room) socket.emit('set_lang', { lang });
@@ -92,7 +92,7 @@
   let chosenIp = '';
   let qrCache = {};
   let qrCollapsed = false;
-  let statsInfo = { undercover: 144, number_master: 112, word_bomb: 220, wavelength: 120, quiz_show: 640, quiz_show_global: 480 };
+  let statsInfo = { undercover: 144, number_master: 112, word_bomb: 220, wavelength: 120, quiz_show: 720, quiz_show_global: 560 };
   let wasDisconnected = false;
   let isDraggingDial = false;
   let prevScores = {};
@@ -712,7 +712,7 @@
             : gKey === 'wavelength'
             ? (lang === 'ja' ? `${statsInfo.wavelength}組 (3言語)` : lang === 'zh' ? `${statsInfo.wavelength} 组三语光谱` : `${statsInfo.wavelength} Spectrums`)
             : gKey === 'quiz_show'
-            ? (lang === 'ja' ? `${statsInfo.quiz_show_global || 480}問 (6ジャンル)` : lang === 'zh' ? `${statsInfo.quiz_show} 题 · 8大领域` : `${statsInfo.quiz_show_global || 480} Qs · 6 Topics`)
+            ? (lang === 'ja' ? `${statsInfo.quiz_show_global || 560}問 (7ジャンル)` : lang === 'zh' ? `${statsInfo.quiz_show} 题 · 9大领域` : `${statsInfo.quiz_show_global || 560} Qs · 7 Topics`)
             : (lang === 'ja' ? `${statsInfo.word_bomb}題 (4モード)` : lang === 'zh' ? `${statsInfo.word_bomb} 组炸弹题库` : `${statsInfo.word_bomb} Prompts`);
           return `
             <button class="game-card ${idx === 0 ? 'featured' : ''}" data-pick-game="${gKey}">
@@ -1224,7 +1224,8 @@
         ['celebs', t('qsCatCelebs')],
         ['music', t('qsCatMusic')],
         ['geo', t('qsCatGeo')],
-        ...(lang === 'zh' ? [['riddles', t('qsCatRiddles')], ['poetry', t('qsCatPoetry')]] : [])
+        ['trivia', t('qsCatTrivia')],
+        ...(lang === 'zh' ? [['history', t('qsCatHistory')], ['poetry', t('qsCatPoetry')]] : [])
       ];
       return `
         <div class="section-label">${esc(t('qsCategories'))}</div>
@@ -1355,7 +1356,7 @@
         }
         const prev = Array.isArray(currentSettings?.categories) ? currentSettings.categories.filter(x => x !== 'all') : [];
         let next = prev.includes(val) ? prev.filter(x => x !== val) : [...prev, val];
-        const totalVisibleCats = lang === 'zh' ? 8 : 6;
+        const totalVisibleCats = lang === 'zh' ? 9 : 7;
         if (next.length === 0 || next.length >= totalVisibleCats) next = ['all'];
         onChange('categories', next);
       });
@@ -1546,7 +1547,8 @@
       ['celebs', t('qsCatCelebs')],
       ['music', t('qsCatMusic')],
       ['geo', t('qsCatGeo')],
-      ...(lang === 'zh' ? [['riddles', t('qsCatRiddles')], ['poetry', t('qsCatPoetry')]] : [])
+      ['trivia', t('qsCatTrivia')],
+      ...(lang === 'zh' ? [['history', t('qsCatHistory')], ['poetry', t('qsCatPoetry')]] : [])
     ];
     return `
       <div class="section-label">${esc(t('qsCategories'))}</div>
@@ -3079,7 +3081,8 @@
       celebs: ['🌟', t('qsCatCelebs')],
       music: ['🎵', t('qsCatMusic')],
       geo: ['🌍', t('qsCatGeo')],
-      riddles: ['🧠', t('qsCatRiddles')],
+      trivia: ['🔬', t('qsCatTrivia')],
+      history: ['⚔️', t('qsCatHistory')],
       poetry: ['📜', t('qsCatPoetry')]
     };
     return map[cat] || ['🧠', cat];

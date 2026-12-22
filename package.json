@@ -1,7 +1,7 @@
 {
   "name": "party-box",
-  "version": "6.3.0",
-  "description": "破冰桌游 Party Box v6.3 - 640题8大领域智力问答（含中文专属脑筋急转弯与古诗词）+ 12英雄技能",
+  "version": "6.4.0",
+  "description": "破冰桌游 Party Box v6.4 - 720题9大领域智力问答（含反常识冷知识、历史名著与古诗词）+ 12英雄技能",
   "main": "server.js",
   "engines": {
     "node": ">=18.0.0"

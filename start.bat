@@ -1,9 +1,9 @@
 @echo off
 chcp 65001 >nul
-title Party Box v6.3 破冰桌游 - 640题8大领域版
+title Party Box v6.4 破冰桌游 - 720题9大领域版
 echo.
 echo ===================================================
-echo   Party Box v6.3 破冰桌游 (12英雄 + 1236总题库)
+echo   Party Box v6.4 破冰桌游 (12英雄 + 1316总题库)
 echo ===================================================
 echo.
 
@@ -24,7 +24,7 @@ if not exist "node_modules" (
     )
 )
 
-echo [2/2] 正在启动破冰桌游 v6.3 服务...
+echo [2/2] 正在启动破冰桌游 v6.4 服务...
 start "" http://localhost:3000
 node server.js
 pause

@@ -36,7 +36,7 @@ window.GameCovers = (() => {
           <rect x="6" y="7" width="392" height="82" rx="20" fill="#18181B"/>
           <rect width="392" height="82" rx="20" fill="#FFFFFF" stroke="#18181B" stroke-width="4"/>
           <rect x="14" y="12" width="110" height="22" rx="11" fill="#FDE68A" stroke="#18181B" stroke-width="2.2"/>
-          <text x="69" y="27" text-anchor="middle" font-size="11" font-weight="900" fill="#18181B">6 TOPICS</text>
+          <text x="69" y="27" text-anchor="middle" font-size="11" font-weight="900" fill="#18181B">9 TOPICS</text>
           <text x="196" y="61" text-anchor="middle" font-size="29" font-weight="900" fill="#18181B" letter-spacing="1">QUIZ SHOW</text>
           <!-- Mini sparkle -->
           <path d="M356 22 L360 31 L369 35 L360 39 L356 48 L352 39 L343 35 L352 31 Z" fill="#E54D2E"/>

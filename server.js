@@ -69,7 +69,7 @@ function pickAvailableHero(room, preferredRaw, excludePlayerId = null) {
 }
 
 const ALL_GAMES = ['undercover', 'number_master', 'word_bomb', 'wavelength', 'quiz_show'];
-const ZH_ONLY_QUIZ_CATS = new Set(['riddles', 'poetry']);
+const ZH_ONLY_QUIZ_CATS = new Set(['history', 'poetry']);
 
 // ==========================================
 // NETWORK, HEALTH & UTILITY HELPERS
@@ -99,7 +99,7 @@ function getLanIps() {
 app.get('/health', (req, res) => {
   res.json({
     ok: true,
-    version: '6.3.0',
+    version: '6.4.0',
     uptime: Math.floor(process.uptime()),
     activeRooms: rooms.size
   });
@@ -188,7 +188,7 @@ function handleSoloQuizRequest(req, res) {
 
   // Keep stable global index (id) for every question so deduplication works across runs & category filters!
   let indexedPool = DATA.quiz_show.map((raw, id) => ({ id, raw }));
-  // Chinese-only categories (riddles & poetry) are strictly gated to Chinese mode!
+  // Chinese-only categories (history & poetry) are strictly gated to Chinese mode!
   if (reqLang !== 'zh') {
     indexedPool = indexedPool.filter(x => !ZH_ONLY_QUIZ_CATS.has(x.raw.cat));
   }
@@ -1281,7 +1281,7 @@ function nextQuizShowRound(room) {
     const filtered = indexedPool.filter(x => selectedCats.includes(x.item.cat));
     if (filtered.length) indexedPool = filtered;
   } else if (!allZhPlayers) {
-    // In mixed-language or non-Chinese rooms, 'all' automatically excludes Chinese-only riddles & poetry!
+    // In mixed-language or non-Chinese rooms, 'all' automatically excludes Chinese-only history & poetry!
     indexedPool = indexedPool.filter(x => !ZH_ONLY_QUIZ_CATS.has(x.item.cat));
   }
 
@@ -2299,7 +2299,7 @@ server.listen(PORT, '0.0.0.0', () => {
   const ips = getLanIps();
   const wb = DATA.word_bomb;
   console.log('\n=============================================================');
-  console.log('  🎲 Party Box v6.3 破冰桌游 (12英雄技能 + 764题库) 已启动!');
+  console.log('  🎲 Party Box v6.4 破冰桌游 (12英雄技能 + 764题库) 已启动!');
   console.log('=============================================================');
   console.log(`  Port: ${PORT}  |  Health: /health`);
   console.log(`  本机访问 / Local:   http://localhost:${PORT}`);
